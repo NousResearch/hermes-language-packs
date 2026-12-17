@@ -3,6 +3,7 @@
 import pytest
 import yaml
 
+import regenerate_desktop
 import sync
 from packs import english_hash, load_pack, load_state, save_pack, save_state
 
@@ -155,6 +156,25 @@ def test_locale_only_redesign_wording_tracks_underlying_english(env):
     assert result.deleted == [f"desktop:{key}"]
     assert load_pack(pack, "de", "desktop") == {"agents.close": "DE(Exit)"}
     assert sum(map(len, calls["translate"])) == 1
+
+
+def test_desktop_export_fills_only_missing_keys_and_keeps_the_slot(env):
+    pack, _, _ = env
+    save_pack(pack, "de", "desktop", {"agents.close": "Schließen"})
+    head = {"agents.close": "Close", "sidebar.projects.branchOffBase": "branch off {0}", "statusStack.from": "from {0}"}
+    exported = {"agents.close": "Zu", "sidebar.projects.branchOffBase": "abzweigen von {0}", "statusStack.from": "von"}
+    stats = regenerate_desktop.merge("de", exported, head)
+    assert load_pack(pack, "de", "desktop") == {"agents.close": "Schließen", "sidebar.projects.branchOffBase": "abzweigen von {0}"}
+    assert stats == {"exported": 3, "added": 1, "invalid": 1, "untracked": 0}
+
+
+def test_imported_desktop_copy_new_to_the_english_is_not_retranslated(env):
+    pack, calls, _ = env
+    key = "sidebar.projects.branchOffBase"
+    save_pack(pack, "de", "desktop", {key: "abzweigen von {0}"})
+    result, _, _ = run(pack, surfaces() | {"desktop": {key: "branch off {0}"}}, surfaces())
+    assert load_pack(pack, "de", "desktop") == {key: "abzweigen von {0}"}
+    assert not calls["translate"] and not result.deleted
 
 
 def test_reference_languages_reach_the_prompt(env):

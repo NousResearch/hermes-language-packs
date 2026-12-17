@@ -6121,6 +6121,7 @@ sidebar.projects.autoDiscovered: 自動検出
 sidebar.projects.baseBranchNone: ブランチが見つかりません
 sidebar.projects.baseBranchPlaceholder: ブランチを検索…
 sidebar.projects.branchCreateWorktree: 新しいワークツリー
+sidebar.projects.branchOffBase: '{0} から分岐'
 sidebar.projects.branchOpenExisting: 開く
 sidebar.projects.branchPlaceholder: '例: my-feature'
 sidebar.projects.branchSwitchHome: ホームを切替

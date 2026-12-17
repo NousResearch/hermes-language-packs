@@ -45,6 +45,8 @@ cd <pack>/tools/language-packs && python scripts/regenerate_desktop.py --core ..
 
 Use a fresh export directory and the same clean Desktop revision for both steps. Only missing keys with a known English source and valid formatting are imported. Existing translations stay; remaining gaps can reuse translations of identical English. `.source-sha` does not move.
 
+A Desktop function is exported only as a pure `{0}`/`{1}` template. The exporter counts the rest by reason: `plural` (plural forms, conditionals), `typed` (needs its own argument type, such as `.toLowerCase()` or a lookup by id) and `structured` (returns an object or list, named on stderr). Copy that wraps a styled element in words is a plain slot string in Desktop, such as `sidebar.projects.branchOffBase: "branch off {0}"`, and is exported like any other string.
+
 The sync reads the copy modules' English with `bun` from a `git archive` and no `node_modules`. Every third-party import is replaced by an inert stub. A copy module that needs a real package at import time fails the extraction, and the sync stops.
 
 ## Fixing a translation by hand

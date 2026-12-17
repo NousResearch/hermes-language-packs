@@ -6009,6 +6009,7 @@ sidebar.projects.back: Все проекты
 sidebar.projects.baseBranchNone: Ветки не найдены
 sidebar.projects.baseBranchPlaceholder: Поиск веток…
 sidebar.projects.branchCreateWorktree: новый worktree
+sidebar.projects.branchOffBase: от ветки {0}
 sidebar.projects.branchOpenExisting: открыть
 sidebar.projects.branchPlaceholder: например, my-feature
 sidebar.projects.branchSwitchHome: сменить home

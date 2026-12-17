@@ -6823,6 +6823,7 @@ sidebar.projects.back: Todos los proyectos
 sidebar.projects.baseBranchNone: No se encontraron ramas
 sidebar.projects.baseBranchPlaceholder: Buscar ramas…
 sidebar.projects.branchCreateWorktree: nuevo worktree
+sidebar.projects.branchOffBase: ramificar desde {0}
 sidebar.projects.branchOpenExisting: abrir
 sidebar.projects.branchPlaceholder: p.ej. mi-característica
 sidebar.projects.branchSwitchHome: cambiar al principal

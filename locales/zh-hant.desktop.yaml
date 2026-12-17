@@ -6434,6 +6434,7 @@ sidebar.projects.autoDiscovered: 自動探索
 sidebar.projects.baseBranchNone: 未找到分支
 sidebar.projects.baseBranchPlaceholder: 搜尋分支…
 sidebar.projects.branchCreateWorktree: 新增工作樹
+sidebar.projects.branchOffBase: 從 {0} 分支
 sidebar.projects.branchOpenExisting: 開啟
 sidebar.projects.branchPlaceholder: 例如 my-feature
 sidebar.projects.branchSwitchHome: 切回主簽出

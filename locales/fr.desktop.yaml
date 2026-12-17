@@ -6827,6 +6827,7 @@ sidebar.projects.back: Tous les projets
 sidebar.projects.baseBranchNone: Aucune branche trouvée
 sidebar.projects.baseBranchPlaceholder: Rechercher des branches…
 sidebar.projects.branchCreateWorktree: nouveau worktree
+sidebar.projects.branchOffBase: à partir de {0}
 sidebar.projects.branchOpenExisting: ouverte
 sidebar.projects.branchPlaceholder: ex. ma-fonctionnalité
 sidebar.projects.branchSwitchHome: basculer l'accueil
