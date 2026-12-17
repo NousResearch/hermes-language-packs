@@ -36,14 +36,14 @@ A `<lang>.desktop.yaml` pack has three layers, all machine-translatable from Eng
 
 A former bundled language can also carry `redesign.catalog.<key>` where English has no redesign wording (its own overlay reworded that key). The sync keeps such a string while the English of `<key>` holds, removes it when that English changes, and never translates a missing one: every catalog key would qualify, and Desktop already falls back to `<key>`.
 
-Desktop compiles only English. The former bundled languages (`ar de es fr ja ru zh zh-hant`) keep their TypeScript sources in hermes-agent as exporter input. To refresh the packs from them without a model call:
+Desktop loads its main translated catalogs from packs. The former bundled languages (`ar de es fr ja ru zh zh-hant`) keep their TypeScript sources in hermes-agent as exporter input. To refresh the packs from them without a model call:
 
 ```bash
 cd ../../../hermes-agent/apps/desktop && npx tsx <pack>/tools/language-packs/scripts/export_desktop.mts --core ../.. --out /tmp/desktop-export
 cd <pack>/tools/language-packs && python scripts/regenerate_desktop.py --core ../../../hermes-agent --ref HEAD --exported /tmp/desktop-export
 ```
 
-Exported strings replace the pack's (unless a person fixed them), other pack strings stay, and missing keys reuse the language's translation of the same English. `.source-sha` does not move.
+Use a fresh export directory and the same clean Desktop revision for both steps. Only missing keys with a known English source and valid formatting are imported. Existing translations stay; remaining gaps can reuse translations of identical English. `.source-sha` does not move.
 
 The sync reads the copy modules' English with `bun` from a `git archive` and no `node_modules`. Every third-party import is replaced by an inert stub. A copy module that needs a real package at import time fails the extraction, and the sync stops.
 

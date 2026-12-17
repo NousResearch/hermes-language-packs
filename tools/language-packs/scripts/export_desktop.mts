@@ -27,7 +27,8 @@
  * the pack; this script only writes `<dir>/<lang>.desktop.yaml` and prints per-language counts.
  */
 
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { register } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -102,6 +103,10 @@ register(`data:text/javascript,${encodeURIComponent(ASSET_LOADER)}`)
 const core = resolve(arg('--core') ?? '.')
 const outDir = resolve(arg('--out') ?? '.')
 const langs = argList('--langs') ?? LANGS
+const git = (...args: string[]) => execFileSync('git', ['-C', core, ...args], { encoding: 'utf8' }).trim()
+if (git('status', '--porcelain', '--', 'apps/desktop', 'apps/shared')) throw Error('Export requires a clean Desktop checkout')
+if (existsSync(outDir) && readdirSync(outDir).length) throw Error('Use an empty export directory')
+const revision = git('rev-parse', 'HEAD')
 const i18n = join(core, 'apps/desktop/src/i18n')
 const load = (p: string) => import(pathToFileURL(join(i18n, p)).href)
 const camel = (lang: string) => lang.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
@@ -168,4 +173,5 @@ for (const lang of langs) {
   report[lang] = stats
 }
 
+writeFileSync(join(outDir, 'revision'), revision + '\n')
 console.log(JSON.stringify(report, null, 1))

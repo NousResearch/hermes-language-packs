@@ -142,7 +142,10 @@ def sync_language(lang: str, config: dict, head: dict[str, dict[str, str]], base
             return True
         if english_hash(head[surface][key]) == humans.get(f"{surface}:{key}"):
             return False  # a person fixed it against exactly this English
-        return base[surface].get(key) != head[surface][key] and key in base[surface]
+        previous = base[surface].get(key)
+        if previous is None and surface == "desktop":
+            previous = overlay_source(base[surface], key)
+        return previous is not None and previous != head[surface][key]
 
     # Up-to-date translations, by English text, for reuse.
     fresh_by_text: dict[str, str] = {}

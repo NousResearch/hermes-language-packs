@@ -1545,7 +1545,6 @@ desktop.handoff.pickPlatform: Choisissez une destination
 desktop.handoff.startMessaging: Démarrer la messagerie
 desktop.handoff.success: Transféré vers {0}. Reprenez ici à tout moment.
 desktop.handoff.systemNote: ↻ Transféré vers {0} — reprenez ici à tout moment.
-desktop.handoff.timedOut: Délai d'expiration en attendant la Gateway. `hermes gateway` est-il en cours d'exécution ?
 desktop.hydrationSyncing: Synchronisation de {0}…
 desktop.imageAttach: Image jointe
 desktop.imageAttachFailed: Échec de l'ajout de l'image
@@ -2288,7 +2287,7 @@ notifications.errors.elevenLabsNeedsKey: STT ElevenLabs nécessite ELEVENLABS_AP
 notifications.errors.elevenLabsRejectedKey: ElevenLabs a rejeté la clé API (401).
 notifications.errors.errorPage: Le serveur a renvoyé une erreur ({0}). Réessayez.
 notifications.errors.gatewayAuthFailed: Échec de l'authentification du gateway — vérifiez API_SERVER_KEY.
-notifications.errors.gatewayConnectionChanged: Hermes s'est reconnecté pendant l'opération. Réessayez.
+notifications.errors.gatewayConnectionChanged: Hermes s'est reconnecté pendant cette opération. Réessayez.
 notifications.errors.gatewayDisconnected: La connexion à Hermes a été perdue. Elle se rétablit d'elle-même ; réessayez dans un instant.
 notifications.errors.gatewayNoReply: Hermes met trop de temps à répondre. Il est peut-être occupé ; réessayez dans un instant.
 notifications.errors.gatewayNotConnected: Hermes n'est pas encore connecté. Réessayez dans un instant.
@@ -2883,12 +2882,10 @@ redesign.agentCapability.skills.bannerBody: '{0} compétences prêtes à l’emp
 redesign.agentCapability.skills.bannerTitle: Donnez de nouvelles compétences à cet agent
 redesign.agentCapability.skills.browse: Parcourir les compétences
 redesign.agentCapability.skills.builtIn: Intégrées
-redesign.agentCapability.skills.summary: '{0} compétence(s) active(s) pour cet agent. Désactivez celles qu’il ne doit pas utiliser.'
 redesign.agentCapability.tools.bannerBody: Recherche, médias, contrôle du bureau et plus. Tout est intégré.
 redesign.agentCapability.tools.bannerTitle: Plus d’outils dans le catalogue
 redesign.agentCapability.tools.onDesc: Un ensemble active ou désactive tous ses outils à la fois.
 redesign.agentCapability.tools.otherKeys: Autres
-redesign.agentCapability.tools.summary: '{0} ensemble(s) d’outils actif(s) · {1} outil(s). Désactivez ceux que cet agent ne doit pas utiliser.'
 redesign.agentDirectory.addSection: Ajouter une section
 redesign.agentDirectory.createAgent: Créer un agent
 redesign.agentDirectory.importAgent: Importer un agent depuis un fichier…
@@ -4355,9 +4352,7 @@ redesign.portalProjects.deletedToast: '{0} supprimé.'
 redesign.portalProjects.folderHint: Les nouvelles discussions de ce projet démarrent dans ce dossier avec Git et les outils fichiers.
 redesign.portalProjects.folderLabel: Dossier
 redesign.portalProjects.importDismiss: Ignorer
-redesign.portalProjects.importDone: 'Classements locaux synchronisés avec ce Hermes : {0}.'
 redesign.portalProjects.importNothing: Tous les classements locaux sont déjà synchronisés ou ne s’appliquent plus.
-redesign.portalProjects.importPartial: 'Discussions synchronisées : {0} ; échecs à réessayer : {1}.'
 redesign.portalProjects.importSync: Synchroniser
 redesign.portalProjects.importSyncing: Synchronisation…
 redesign.portalProjects.nameDuplicate: Un projet nommé « {0} » existe déjà pour cet agent.
@@ -4488,7 +4483,6 @@ redesign.routines.saveRoutine: Enregistrer la routine
 redesign.routines.savedPaused: En pause jusqu’à ce que vous la repreniez
 redesign.routines.schedule.custom: Selon un horaire personnalisé
 redesign.routines.schedule.daily: Tous les jours à {0}
-redesign.routines.schedule.everyMinutes: Toutes les {0} minutes
 redesign.routines.schedule.hourly: Toutes les heures
 redesign.routines.schedule.hourlyAt: Toutes les heures à :{0}
 redesign.routines.schedule.monthly: Le {0} de chaque mois à {1}

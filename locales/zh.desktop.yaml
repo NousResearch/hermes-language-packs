@@ -4,7 +4,6 @@ agents.ageHours: '{0} 小时前'
 agents.ageMinutes: '{0} 分钟前'
 agents.ageNow: 刚刚
 agents.ageSeconds: '{0} 秒前'
-agents.agentsCount: '{0} 个代理'
 agents.close: 关闭代理
 agents.delegation: 派发 {0}
 agents.done: 完成
@@ -842,7 +841,6 @@ commandCenter.settingsFields: 设置字段
 commandCenter.sharedGatewayRestartConfirm: 全部重启
 commandCenter.sharedGatewayRestartDescription: 此设备上的所有机器人都会重新连接：{0}
 commandCenter.sharedGatewayRestartTitle: 重启共享网关？
-commandCenter.sharedGatewayRestarted: 共享网关已重启（{0} 个机器人）
 commandCenter.startInBranch: 在 {0} 中开始新对话
 commandCenter.statApiCalls: API 调用
 commandCenter.statCost: 预估成本
@@ -911,10 +909,10 @@ composer.attachments: '{0} 个附件'
 composer.browseAllSessions: 浏览所有会话…
 composer.cancelDictation: 取消听写
 composer.changeModel: 切换模型
-composer.commandDescs./agents: 显示活跃代理与正在运行的任务
+composer.commandDescs./agents: 显示活跃的代理与运行中的任务
 composer.commandDescs./approvals: 显示或设置持久化的危险命令批准模式
 composer.commandDescs./bg: 在独立的后台会话中运行提示词
-composer.commandDescs./blueprint: 使用 blueprint 模板设置自动化
+composer.commandDescs./blueprint: 基于蓝图模板创建自动化
 composer.commandDescs./branch: 将最新消息分支到新对话
 composer.commandDescs./browser: 管理智能体浏览器 [connect|disconnect|status]
 composer.commandDescs./btw: 在不中断当前对话的情况下询问旁支问题
@@ -934,7 +932,7 @@ composer.commandDescs./help: 显示桌面端斜线命令
 composer.commandDescs./import: 将共享的配置档案归档文件导入为新的配置档案
 composer.commandDescs./init: 扫描仓库并生成或更新 AGENTS.md 项目指引
 composer.commandDescs./journey: 打开记忆图谱 — 查看技能与记忆随时间的变化
-composer.commandDescs./learn: 从你描述的任何内容（目录、URL、此聊天、笔记）学习可复用的技能
+composer.commandDescs./learn: 从你描述的任何内容学习可复用技能（目录、URL、本次聊天、笔记）
 composer.commandDescs./loop: 在此会话中以固定间隔重新运行提示词
 composer.commandDescs./memory: 查看待处理的记忆写入，或切换批准闸门
 composer.commandDescs./moa: 使用默认的 Mixture of Agents 组合运行提示词，完成后还原模型
@@ -953,8 +951,8 @@ composer.commandDescs./quit: 退出 hermes
 composer.commandDescs./reasoning: 管理推理强度和显示方式
 composer.commandDescs./refine: 立即检查此对话，并将心得保存到记忆或技能
 composer.commandDescs./resume: 恢复已保存的会话
-composer.commandDescs./retry: 重试最后一条消息（重新发送给代理）
-composer.commandDescs./review: 生成独立子代理，审查刚才讨论的工作（PR、代码、文档）
+composer.commandDescs./retry: 重试上一条消息（重新发送给代理）
+composer.commandDescs./review: 派出独立子代理审查刚讨论的工作（PR、代码、文档）
 composer.commandDescs./rollback: 列出或还原文件系统检查点（还原会保留你的手动编辑；--all 可覆盖此行为）
 composer.commandDescs./save: 将当前对话记录保存为 JSON
 composer.commandDescs./skin: 切换桌面主题，或切换到下一个主题
@@ -1311,7 +1309,6 @@ cron.control.nothingToStop: 没有正在进行的运行
 cron.control.stop: 停止
 cron.control.stopped: 运行已取消
 cron.control.stopping: 正在停止…
-cron.count: '{0} 个任务'
 cron.createAction: 创建定时任务
 cron.createDesc: 排程一个提示词以自动运行。使用 cron 语法或类似"每 15 分钟"的自然语言。
 cron.createTitle: 新建定时任务
@@ -1447,7 +1444,6 @@ desktop.handoff.failed: 移交失败：{0}
 desktop.handoff.pickPlatform: 选择目标平台
 desktop.handoff.success: 已移交到 {0}。随时可在此处恢复。
 desktop.handoff.systemNote: ↻ 已移交到 {0} — 随时可在此处恢复。
-desktop.handoff.timedOut: 等待网关超时。`hermes gateway` 是否正在运行？
 desktop.hydrationSyncing: 正在同步 {0}…
 desktop.imageAttach: 附加图片
 desktop.imageAttachFailed: 附加图片失败
@@ -2171,7 +2167,7 @@ notifications.errors.elevenLabsNeedsKey: ElevenLabs STT 需要 ELEVENLABS_API_KE
 notifications.errors.elevenLabsRejectedKey: ElevenLabs 拒绝了该 API key (401)。
 notifications.errors.errorPage: 服务器返回了错误 ({0})。请重试。
 notifications.errors.gatewayAuthFailed: 网关认证失败 — 请检查你的 API_SERVER_KEY。
-notifications.errors.gatewayConnectionChanged: 处理过程中 Hermes 重新连接了。请重试。
+notifications.errors.gatewayConnectionChanged: 此操作进行期间 Hermes 重新连接了。请重试。
 notifications.errors.gatewayDisconnected: 与 Hermes 的连接已断开。它会自动重新连接；请稍后重试。
 notifications.errors.gatewayNoReply: Hermes 响应时间过长，可能正忙。请稍后重试。
 notifications.errors.gatewayNotConnected: Hermes 尚未连接。请稍后重试。
@@ -2527,7 +2523,6 @@ profiles.colorFor: 颜色
 profiles.connectGateway: 管理网关…
 profiles.copySetup: 复制安装命令
 profiles.copying: 复制中…
-profiles.count: '{0} 个配置档案'
 profiles.createAction: 创建配置档案
 profiles.createDesc: 配置档案是相互独立的 Hermes 环境：各自拥有独立的配置、技能和 SOUL.md。
 profiles.created: 配置档案已创建
@@ -2776,12 +2771,10 @@ redesign.agentCapability.skills.bannerBody: '{0} 个现成技能，一键添加�
 redesign.agentCapability.skills.bannerTitle: 为此智能体增添新专长
 redesign.agentCapability.skills.browse: 浏览技能目录
 redesign.agentCapability.skills.builtIn: 内置
-redesign.agentCapability.skills.summary: 此智能体已开启 {0} 个技能。关闭它不该使用的技能。
 redesign.agentCapability.tools.bannerBody: 搜索、媒体、桌面控制等，全部内置。
 redesign.agentCapability.tools.bannerTitle: 目录中还有更多工具集
 redesign.agentCapability.tools.onDesc: 工具集会一起开启或关闭其中的所有工具。
 redesign.agentCapability.tools.otherKeys: 其他
-redesign.agentCapability.tools.summary: 已开启 {0} 个工具集 · {1} 个工具。关闭此智能体不该使用的工具。
 redesign.agentDirectory.addSection: 添加分区
 redesign.agentDirectory.createAgent: 创建智能体
 redesign.agentDirectory.importAgent: 从文件导入智能体…
@@ -2850,7 +2843,6 @@ redesign.agentOverview.retry: 重试
 redesign.agentOverview.routines: 例行任务
 redesign.agentOverview.routinesDescription: 它按计划运行的任务
 redesign.agentOverview.routinesFailing: '{0} 个失败'
-redesign.agentOverview.routinesValue: '{0} 个例行任务'
 redesign.agentOverview.runsInApp: 在应用中运行
 redesign.agentOverview.runsInAppHint: 在此切换或移除会应用于所有智能体。
 redesign.agentOverview.runtimeLimits: 运行与限制
@@ -3074,7 +3066,6 @@ redesign.appearanceTheme.sidebarViews.slim.1: 更窄的行，仍保留舒适的�
 redesign.capabilitiesPage.0: Hermes 能使用的一切：现有的、已允许的和已登录的。
 redesign.capabilitiesPage.1: 要为某个智能体开启或关闭某项内容，请打开
 redesign.capabilitiesPage.2: 。
-redesign.catalog.agents.agentsCount: '{0} 个智能体'
 redesign.catalog.agents.close: 关闭智能体
 redesign.catalog.agents.emptyDesc: 当某个回合派发任务时，子智能体会在此实时显示进度。
 redesign.catalog.agents.emptyTitle: 暂无活跃子智能体
@@ -3176,7 +3167,6 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: 机器状态、日�
 redesign.catalog.commandCenter.sections.sessions: 对话
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 此设备上的所有智能体都会重新连接：{0}
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: 为所有智能体重启 Hermes？
-redesign.catalog.commandCenter.sharedGatewayRestarted: Hermes 已重启（{0} 个智能体）
 redesign.catalog.commandCenter.statSessions: 对话
 redesign.catalog.common.bots: 智能体
 redesign.catalog.composer.attachUrlDesc: 智能体将抓取该页面并作为本回合的上下文。
@@ -3228,7 +3218,6 @@ redesign.catalog.cron.blueprints.emptyDesc: 此后端上没有可用的例行任
 redesign.catalog.cron.blueprints.scheduled: 已从蓝图创建例行任务
 redesign.catalog.cron.blueprints.subtitle: 现成的例行任务模板
 redesign.catalog.cron.close: 关闭例行任务
-redesign.catalog.cron.count: '{0} 个例行任务'
 redesign.catalog.cron.createAction: 创建例行任务
 redesign.catalog.cron.createDesc: 设置自动运行的提示词。运行时间可使用 Cron 语法或“每 15 分钟”这样的自然语言。
 redesign.catalog.cron.createTitle: 新建例行任务
@@ -3264,7 +3253,6 @@ redesign.catalog.cron.triggered: 例行任务已触发
 redesign.catalog.cron.updated: 例行任务已更新
 redesign.catalog.desktop.createSessionFailed: 无法创建新对话
 redesign.catalog.desktop.cwdStagedMessage: 重启桌面后端后，工作目录更改才会应用到当前活跃对话。
-redesign.catalog.desktop.handoff.timedOut: 等待 Hermes 超时。`hermes gateway` 是否正在运行？
 redesign.catalog.desktop.newChatsProfile: 新对话将使用智能体 {0}。
 redesign.catalog.desktop.noProfileNamed: 没有名为“{0}”的智能体。可用：{1}
 redesign.catalog.desktop.poolSlotTimeoutBody: 所有本地智能体后端槽位都在使用中。请在“设置”→“高级”中增加智能体后端预热数量，或等待空闲后端被驱逐后重试。
@@ -3391,7 +3379,6 @@ redesign.catalog.profiles.cloneFromDefaultDesc: 从你的默认智能体复制�
 redesign.catalog.profiles.cloneFromDesc: 从选中的智能体复制设置、技能和 SOUL.md。
 redesign.catalog.profiles.close: 关闭智能体
 redesign.catalog.profiles.connectGateway: 管理机器…
-redesign.catalog.profiles.count: '{0} 个智能体'
 redesign.catalog.profiles.createAction: 创建智能体
 redesign.catalog.profiles.createDesc: 每个智能体都有自己的指令、设置和对话，也可以使用不同的技能。
 redesign.catalog.profiles.created: 智能体已创建
@@ -3653,7 +3640,6 @@ redesign.catalog.shell.statusbar.gatewayTitle: 机器
 redesign.catalog.shell.statusbar.messagingStopped: 消息服务已停止
 redesign.catalog.shell.statusbar.openAgents: 打开智能体
 redesign.catalog.shell.statusbar.openCron: 打开例行任务
-redesign.catalog.shell.statusbar.subagents: '{0} 个子智能体'
 redesign.catalog.shell.statusbar.toggleSessionTimer: 对话计时
 redesign.catalog.sidebar.cronJobs: 例行任务
 redesign.catalog.sidebar.filter.profile: 智能体
@@ -3693,7 +3679,6 @@ redesign.catalog.sidebar.showPinnedDetails: 显示智能体和机器
 redesign.catalog.sidebar.showSessions: 显示对话
 redesign.catalog.skillDeepLink.installDescription: 此技能将在新对话中可用。请仅安装可信来源的内容。
 redesign.catalog.skills.appliesToNewSessions: '{0} 将应用于新对话。'
-redesign.catalog.skills.bulkUpdated: 已为新对话更新 {0} 项。
 redesign.catalog.skills.changesApplyNewSessions: 更改将应用于新对话。
 redesign.catalog.skills.openAgentSettings: 智能体设置
 redesign.catalog.skills.openToolLibrary: 浏览工具目录
@@ -3725,7 +3710,6 @@ redesign.catalog.statusStack.control.controlUnavailable: '对话控制不可用:
 redesign.catalog.statusStack.control.dueWaitingForIdle: 已到期，等待对话空闲
 redesign.catalog.statusStack.control.loopDeferredNotice: 活跃目标当前正在控制对话。
 redesign.catalog.statusStack.control.waitSession: 等待对话 {0}
-redesign.catalog.statusStack.subagents: '{0} 个子智能体'
 redesign.catalog.tips.items.artifacts.text: 所有对话里的图片、文件和链接，都汇总在资源库中。
 redesign.catalog.tips.items.artifacts.title: 智能体做过的一切
 redesign.catalog.tips.items.command-palette.text: 对话、设置、技能和命令都能从命令面板找到。
@@ -3735,7 +3719,6 @@ redesign.catalog.tips.items.profiles.text: 每个智能体都有自己的指令�
 redesign.catalog.tips.items.profiles.title: 智能体彼此独立
 redesign.catalog.tips.items.skills.text: 技能是一组说明文件，智能体会在需要时自行加载。
 redesign.catalog.titlebar.searchTitle: 搜索对话、视图与操作
-redesign.catalog.titlebar.unreadSessions: '{0} 个未读对话'
 redesign.catalog.updates.applyStatus.noReturn: 后端未恢复在线。更新可能未完成——请检查运行 Hermes 的机器。
 redesign.catalog.updates.bundleSwapPendingDesc: 更新后的应用已安装完成，只需重启 Hermes 即可加载新版本。对话记录和设置不会受到影响。
 redesign.catalog.webhooks.disabledBody: Webhook 独立于聊天渠道运作。在此启用以接受传入的 HTTP 事件；仅当订阅投递到 Telegram、Discord、Slack 或其他渠道时才需要聊天渠道。
@@ -3751,7 +3734,6 @@ redesign.chatItems.artifactsIntro: 此对话中生成的页面、图形和长代
 redesign.chatItems.close: 关闭
 redesign.chatItems.emptyDescription: 智能体在此对话中创建或找到的页面、文件和链接会显示在这里。
 redesign.chatItems.emptyTitle: 这里还没有内容
-redesign.chatItems.itemsButton: '{0} 项'
 redesign.chatItems.madeForYou: 为你制作
 redesign.chatItems.noChat: 打开一个对话即可查看它生成的内容。
 redesign.chatItems.pane: 项目
@@ -3847,8 +3829,6 @@ redesign.connections.card.reconnect: 重新连接
 redesign.connections.card.refreshTools: 刷新工具列表
 redesign.connections.card.remove: 移除
 redesign.connections.card.rename: 重命名
-redesign.connections.card.toolsOff: '{0} 个工具已关闭'
-redesign.connections.card.toolsOn: '{0} 个工具已开启'
 redesign.connections.card.toolsSomeOn: '{1} 个工具中有 {0} 个已开启'
 redesign.connections.card.waiting: 等待登录
 redesign.connections.categories.customers-growth.name: 客户与增长
@@ -3889,7 +3869,6 @@ redesign.connections.errors.tryAgain: 重试
 redesign.connections.facetTooltips.destructive: 破坏性：可以删除数据或撤销操作。
 redesign.connections.facetTooltips.read: 读取：可以查看你的数据，但不能更改。
 redesign.connections.facetTooltips.write: 写入：可以创建和更改数据。
-redesign.connections.filters.activeFilters: '{0} 个筛选条件'
 redesign.connections.filters.addMcpServer: 添加 MCP 服务器
 redesign.connections.filters.all: 全部
 redesign.connections.filters.allCategories: 所有类别
@@ -3905,7 +3884,6 @@ redesign.connections.filters.findCategory: 查找类别
 redesign.connections.filters.noResultsBody: 没有符合这些筛选条件的内容。清除筛选即可查看所有应用。
 redesign.connections.filters.noResultsQuery: 没有与“{0}”匹配的内容。请尝试其他搜索，或清除筛选条件。
 redesign.connections.filters.noResultsTitle: 没有匹配的连接
-redesign.connections.filters.resultCount: '{0} 个连接'
 redesign.connections.filters.searchCategory: 搜索 {0}
 redesign.connections.filters.selectedCount: 已选择 {0} 项
 redesign.connections.filters.showConnections: 显示 {0} 个连接
@@ -3972,7 +3950,6 @@ redesign.connections.sheet.startsOff: 默认关闭
 redesign.connections.sheet.startsOn: 默认开启
 redesign.connections.sheet.toolPermissions: 工具权限
 redesign.connections.sheet.tools: 工具
-redesign.connections.sheet.toolsCount: '{0} 个工具'
 redesign.connections.sheet.waiting: 等待登录
 redesign.connections.sheet.waitingFor: 正在等待 {0}…
 redesign.connections.subgroups.ai-media-presentations: AI、媒体与演示
@@ -4002,8 +3979,6 @@ redesign.connections.toast.connected: '{0} 已连接。'
 redesign.connections.toast.disconnected: '{0} 已断开连接。'
 redesign.connections.toast.removed: 已移除 {0}。
 redesign.connections.toast.renamed: 已重命名为 {0}。
-redesign.connections.toast.toolsOff: '{0} 个工具已关闭。'
-redesign.connections.toast.toolsOn: '{0} 个工具已开启。'
 redesign.connections.toolFilters.all: 全部
 redesign.connections.toolFilters.apply: 显示结果
 redesign.connections.toolFilters.areas: 领域
@@ -4027,12 +4002,10 @@ redesign.connections.tools.noResultsBody: 没有符合此搜索或筛选条件�
 redesign.connections.tools.noResultsTitle: 没有匹配的工具
 redesign.connections.tools.off: 已关闭
 redesign.connections.tools.on: 已开启
-redesign.connections.tools.pageSummary: '{1} 个工具中有 {0} 个已开启。更改会应用于每个使用 {2} 的智能体。'
 redesign.connections.tools.pageTitle: '{0} 工具'
 redesign.connections.tools.permissionChipLabel: 权限
 redesign.connections.tools.searchAppTools: 搜索 {0} 工具
 redesign.connections.tools.searchPlaceholder: 搜索工具
-redesign.connections.tools.showTools: 显示 {0} 个工具
 redesign.connections.tools.subtitle: 选择 {0} 可以做什么。
 redesign.connections.tools.summary: '{1} 个中有 {0} 个已开启'
 redesign.connections.tools.title: 所有工具
@@ -4074,7 +4047,6 @@ redesign.designSystem.previewNote: 这些选项会更改你的外观设置。
 redesign.designSystem.stillToUnify: 待统一
 redesign.designSystem.stillToUnifyIntro: 实现与设计语言仍有差异之处，清单由 DESIGN.md 维护。
 redesign.designSystem.title: 设计系统
-redesign.designSystem.tokenCount: '{0} 个令牌'
 redesign.designSystem.tokens: 令牌
 redesign.designSystem.tokensIntro: src/app/redesign/tokens 中的全部令牌，从 CSS 读取。数值按当前主题解析；选择名称即可复制。
 redesign.discovery.classicNames.artifacts: 产物
@@ -4270,7 +4242,6 @@ redesign.library.pages: 页码
 redesign.library.position: '{0} / {1}'
 redesign.library.previousImage: 上一张
 redesign.library.previousPage: 上一页
-redesign.library.range: 第 {0}–{1} 项，共 {2} 项
 redesign.library.refresh: 刷新
 redesign.library.refreshing: 正在刷新
 redesign.library.retry: 重试
@@ -4301,7 +4272,6 @@ redesign.machineVersions.unknown: 版本未知
 redesign.machineVersions.upToDate: 已是最新
 redesign.machineVersions.update: 更新
 redesign.machineVersions.updateAll: 全部更新
-redesign.machineVersions.updateAllConfirm: 更新 {0} 台机器
 redesign.machineVersions.updateAllDesc: Hermes 会更新并重启版本落后的机器。其上正在运行的对话会暂停，直到它们恢复。
 redesign.machineVersions.updateAllNothing: 所有机器都已是最新。
 redesign.machineVersions.updateAllTitle: 更新版本落后的机器？
@@ -4328,7 +4298,6 @@ redesign.pinnedEmpty.0: 置顶常用聊天。
 redesign.pinnedEmpty.1: 将聊天拖到此处即可置顶。
 redesign.portalBranch.branchOf: 分支自 {0}
 redesign.portalBranch.branchedFrom.before: "分支自 "
-redesign.portalBranch.moreBranches: 还有 {0} 个分支
 redesign.portalBranch.openParentChat: 打开父对话：{0}
 redesign.portalBranch.untitledChat: 未命名对话
 redesign.portalProjects.addFolder: 添加文件夹…
@@ -4348,11 +4317,7 @@ redesign.portalProjects.deletedToast: 已删除 {0}。
 redesign.portalProjects.folderHint: 此项目中的新对话将从该文件夹启动，并附带 Git 和文件工具。
 redesign.portalProjects.folderLabel: 文件夹
 redesign.portalProjects.importDismiss: 忽略
-redesign.portalProjects.importDone: 已将本地归入项目的 {0} 个对话同步到此 Hermes。
 redesign.portalProjects.importNothing: 所有本地项目归类均已同步，或已不再适用。
-redesign.portalProjects.importPartial: 已同步 {0} 个对话；{1} 个失败，可重试。
-redesign.portalProjects.importPrompt: 将本地归入项目的 {0} 个对话同步到此 Hermes？
-redesign.portalProjects.importRetry: 同步本地归入项目的 {0} 个对话…
 redesign.portalProjects.importSync: 同步
 redesign.portalProjects.importSyncing: 正在同步…
 redesign.portalProjects.nameDuplicate: 此智能体下已存在名为“{0}”的项目。
@@ -4459,7 +4424,6 @@ redesign.routines.openRoutines: 打开例行任务
 redesign.routines.optional: （可选）
 redesign.routines.pauseUnconfirmed: 无法确认是否已暂停保存。修改前请先检查例行任务。
 redesign.routines.pausedTargetChanged: 请切换回原来的机器再重试保存。
-redesign.routines.railAttention: '{0} 个例行任务需要处理'
 redesign.routines.rememberHint: 每次运行都能看到上一次的报告，从上次停下的地方继续。
 redesign.routines.rememberLastRun: 记住上次运行
 redesign.routines.routineId: 例行任务 ID
@@ -4484,9 +4448,6 @@ redesign.routines.saveRoutine: 保存例行任务
 redesign.routines.savedPaused: 已暂停，恢复后才会运行
 redesign.routines.schedule.custom: 自定义计划
 redesign.routines.schedule.daily: 每天 {0}
-redesign.routines.schedule.everyDays: 每 {0} 天
-redesign.routines.schedule.everyHours: 每 {0} 小时
-redesign.routines.schedule.everyMinutes: 每 {0} 分钟
 redesign.routines.schedule.hourly: 每小时
 redesign.routines.schedule.hourlyAt: 每小时第 {0} 分
 redesign.routines.schedule.monthly: 每月 {0} 日 {1}
@@ -4562,7 +4523,6 @@ redesign.settingsPages.about.detailsDesc: 构建、运行时和安装详情
 redesign.settingsPages.about.whatsNew: 新功能
 redesign.settingsPages.account.planCredits: 套餐与额度
 redesign.settingsPages.archive: 归档
-redesign.settingsPages.archiveChats.afterDays: '{0} 天后'
 redesign.settingsPages.archiveChats.archived: 已归档的对话
 redesign.settingsPages.archiveChats.archivedDesc: 取消归档对话，或将其永久删除。
 redesign.settingsPages.archiveChats.hide: 隐藏归档
@@ -4577,7 +4537,6 @@ redesign.settingsPages.configuration.reset: 重置…
 redesign.settingsPages.configuration.resetDesc: 将所有设置恢复为 Hermes 默认值。此操作无法撤销。
 redesign.settingsPages.configuration.title: 配置
 redesign.settingsPages.gateway.advancedDesc: 远程更新、启动和诊断
-redesign.settingsPages.gateway.agents: '{0} 个代理'
 redesign.settingsPages.gateway.connectionMode: 连接方式
 redesign.settingsPages.gateway.manage: 管理
 redesign.settingsPages.gateway.saved: 已保存的连接
@@ -6552,7 +6511,7 @@ sharedMetrics.collectedMilestones: 设置：完成了哪些步骤、提供商连
 sharedMetrics.collectedModels: 使用的模型、token 总量、Welcome 或 Portal 路由、重试与回退，以及安装触发来源、中断的任务和指标发送状态
 sharedMetrics.collectedNames: 功能：使用的内置工具、命令、应用区域，以及更改或关闭的设置
 sharedMetrics.collectedReliability: 应用状况：崩溃、启动与回复速度、更新、消息平台连接、各类型连接的网关数量、它们的登录与启动方式以及连接是否成功
-sharedMetrics.collectedUsage: 代理质量：未成功的编辑、出错的工具调用、卡住的循环、每个任务的成本
+sharedMetrics.collectedUsage: Agent 质量：漏掉的编辑、失败的工具调用、卡住的循环、每任务成本
 sharedMetrics.consentBody: Hermes 可以统计你的使用情况：会话时长、运行了哪些模型和工具，以及何时出错。它绝不会记录你的消息、文件、路径或错误文本。
 sharedMetrics.consentTitle: 分享使用统计？
 sharedMetrics.dialogTitle: 使用统计
@@ -6669,7 +6628,7 @@ shell.modelOptions.updateFailed: 模型选项更新失败
 shell.modelOptions.useStandardSpeed: 使用标准速度
 shell.modelOptions.xhigh: 极高
 shell.paneControls: 面板控件
-shell.statusbar.agents: 代理
+shell.statusbar.agents: 智能体
 shell.statusbar.backend: 后端
 shell.statusbar.backendLabel: 后端 v{0}
 shell.statusbar.backendVersion: 后端 v{0}
@@ -6734,7 +6693,7 @@ shell.statusbar.modelPinned: 已由你固定；新对话将使用此模型而非
 shell.statusbar.modelTitle: '模型 · {0}: {1}'
 shell.statusbar.moreProjects: 更多项目
 shell.statusbar.noModel: 无模型
-shell.statusbar.openAgents: 打开代理
+shell.statusbar.openAgents: 打开智能体
 shell.statusbar.openCommandCenter: 打开命令中心
 shell.statusbar.openCron: 打开排程任务
 shell.statusbar.openModelPicker: 打开模型选择器
@@ -6751,7 +6710,6 @@ shell.statusbar.restart: 重启
 shell.statusbar.running: '{0} 个运行中'
 shell.statusbar.showTerminal: 显示终端
 shell.statusbar.starmap: 记忆图谱
-shell.statusbar.subagents: '{0} 个子代理'
 shell.statusbar.switchModel: 切换模型
 shell.statusbar.systemResources.gpuMemory: 显存
 shell.statusbar.systemResources.gpuUtilization: GPU 利用率
@@ -7062,7 +7020,6 @@ skills.all: 全部
 skills.appliesToNewSessions: '{0} 将应用于新会话。'
 skills.archive: 归档
 skills.bulkNoChange: 没有需要更改的内容。
-skills.bulkUpdated: 已为新会话更新 {0} 项。
 skills.changesApplyNewSessions: 更改将应用于新会话。
 skills.configureToolset: 配置 {0}
 skills.configured: 已配置
@@ -7282,7 +7239,7 @@ starmap.shareTitle: 导入 / 导出图谱
 starmap.subtitle: '{1} 个类别中的 {0} 个技能'
 starmap.title: 记忆图谱
 starmap.viewGraph: 图谱
-statusStack.agents: 代理
+statusStack.agents: 智能体
 statusStack.background: '{0} 个后台任务'
 statusStack.backgroundTask: 后台任务
 statusStack.coding.agentShip: 让 Hermes 提交并开 PR
@@ -7440,7 +7397,6 @@ statusStack.running: 运行中
 statusStack.showStack: 显示状态面板
 statusStack.stop: 停止
 statusStack.subagent: 子代理
-statusStack.subagents: '{0} 个子代理'
 statusStack.tasksRunning: '{0} 个任务运行中'
 statusStack.todos: 任务 {0}/{1}
 tips.close: 不再显示这条提示
@@ -7481,7 +7437,6 @@ titlebar.showRightSidebar: 显示右侧栏
 titlebar.showSidebar: 显示侧边栏
 titlebar.swapSidebarSides: 交换侧边栏位置
 titlebar.unmuteHaptics: 开启触感反馈
-titlebar.unreadSessions: '{0} 个未读会话'
 ui.logs.bottom: 日志底部
 ui.logs.search: 搜索日志…
 ui.logs.top: 日志顶部

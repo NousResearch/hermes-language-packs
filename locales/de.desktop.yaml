@@ -1545,7 +1545,6 @@ desktop.handoff.pickPlatform: Ziel wählen
 desktop.handoff.startMessaging: Messaging starten
 desktop.handoff.success: Übergeben an {0}. Jederzeit hier fortsetzen.
 desktop.handoff.systemNote: ↻ Übergeben an {0} — jederzeit hier fortsetzen.
-desktop.handoff.timedOut: Zeitüberschreitung beim Warten auf das Gateway. Läuft `hermes gateway`?
 desktop.hydrationSyncing: Synchronisiert {0}…
 desktop.imageAttach: Bild anhängen
 desktop.imageAttachFailed: Bild-Anhängen fehlgeschlagen
@@ -2280,7 +2279,7 @@ notifications.errors.elevenLabsNeedsKey: ElevenLabs-STT braucht ELEVENLABS_API_K
 notifications.errors.elevenLabsRejectedKey: ElevenLabs hat den API-Key abgelehnt (401).
 notifications.errors.errorPage: Der Server hat einen Fehler zurückgegeben ({0}). Versuchen Sie es erneut.
 notifications.errors.gatewayAuthFailed: Gateway-Authentifizierung fehlgeschlagen – überprüfen Sie Ihren API_SERVER_KEY.
-notifications.errors.gatewayConnectionChanged: Hermes hat sich währenddessen neu verbunden. Versuchen Sie es erneut.
+notifications.errors.gatewayConnectionChanged: Hermes hat sich während dieses Vorgangs neu verbunden. Versuchen Sie es erneut.
 notifications.errors.gatewayDisconnected: Die Verbindung zu Hermes ist abgebrochen. Sie wird automatisch wiederhergestellt; versuchen Sie es gleich noch einmal.
 notifications.errors.gatewayNoReply: Hermes braucht zu lange für eine Antwort. Vielleicht ist es ausgelastet; versuchen Sie es gleich noch einmal.
 notifications.errors.gatewayNotConnected: Hermes ist noch nicht verbunden. Versuchen Sie es gleich noch einmal.
@@ -2875,12 +2874,10 @@ redesign.agentCapability.skills.bannerBody: '{0} fertige Skills, mit einem Klick
 redesign.agentCapability.skills.bannerTitle: Gib diesem Agenten neues Fachwissen
 redesign.agentCapability.skills.browse: Skill-Katalog durchsuchen
 redesign.agentCapability.skills.builtIn: Eingebaut
-redesign.agentCapability.skills.summary: '{0} Skills für diesen Agenten an. Schalte ab, was er nicht nutzen soll.'
 redesign.agentCapability.tools.bannerBody: Suche, Medien, Desktopsteuerung und mehr. Alles eingebaut.
 redesign.agentCapability.tools.bannerTitle: Weitere Toolsets im Katalog
 redesign.agentCapability.tools.onDesc: Ein Toolset schaltet alle seine Tools gemeinsam an oder aus.
 redesign.agentCapability.tools.otherKeys: Sonstige
-redesign.agentCapability.tools.summary: '{0} Toolsets an · {1} Tools. Schalte ab, was dieser Agent nicht nutzen soll.'
 redesign.agentDirectory.addSection: Abschnitt hinzufügen
 redesign.agentDirectory.createAgent: Agent erstellen
 redesign.agentDirectory.importAgent: Agent aus Datei importieren…
@@ -3906,7 +3903,6 @@ redesign.connections.errors.tryAgain: Erneut versuchen
 redesign.connections.facetTooltips.destructive: 'Destruktiv: darf Daten löschen oder Arbeit rückgängig machen.'
 redesign.connections.facetTooltips.read: 'Lesen: darf deine Daten ansehen, aber nicht ändern.'
 redesign.connections.facetTooltips.write: 'Schreiben: darf Daten erstellen und ändern.'
-redesign.connections.filters.activeFilters: '{0} Filter'
 redesign.connections.filters.addMcpServer: MCP-Server hinzufügen
 redesign.connections.filters.all: Alle
 redesign.connections.filters.allCategories: Alle Kategorien
@@ -4297,7 +4293,6 @@ redesign.machineVersions.unknown: Version unbekannt
 redesign.machineVersions.upToDate: Aktuell
 redesign.machineVersions.update: Aktualisieren
 redesign.machineVersions.updateAll: Alle aktualisieren
-redesign.machineVersions.updateAllConfirm: '{0} Rechner aktualisieren'
 redesign.machineVersions.updateAllDesc: Hermes aktualisiert die Rechner, die nicht aktuell sind, und startet sie neu. Laufende Chats darauf pausieren, bis sie wieder da sind.
 redesign.machineVersions.updateAllNothing: Alle Rechner sind aktuell.
 redesign.machineVersions.updateAllTitle: Veraltete Rechner aktualisieren?
@@ -4342,11 +4337,7 @@ redesign.portalProjects.deletedToast: '{0} gelöscht.'
 redesign.portalProjects.folderHint: Neue Chats in diesem Projekt starten in diesem Ordner mit Git- und Datei-Tools.
 redesign.portalProjects.folderLabel: Ordner
 redesign.portalProjects.importDismiss: Ausblenden
-redesign.portalProjects.importDone: 'Lokale Projektzuordnungen mit diesem Hermes synchronisiert: {0}.'
 redesign.portalProjects.importNothing: Alle lokalen Projektzuordnungen sind bereits synchronisiert oder gelten nicht mehr.
-redesign.portalProjects.importPartial: 'Synchronisierte Chats: {0}; fehlgeschlagen (erneut versuchbar): {1}.'
-redesign.portalProjects.importPrompt: Lokale Projektzuordnungen von Chats mit diesem Hermes synchronisieren ({0})?
-redesign.portalProjects.importRetry: Lokale Projektzuordnungen synchronisieren ({0})…
 redesign.portalProjects.importSync: Synchronisieren
 redesign.portalProjects.importSyncing: Wird synchronisiert…
 redesign.portalProjects.nameDuplicate: Ein Projekt namens „{0}“ existiert für diesen Agent bereits.
@@ -6651,7 +6642,7 @@ shell.statusbar.gatewayChecking: wird geprüft
 shell.statusbar.gatewayConnecting: wird verbunden
 shell.statusbar.gatewayNeedsSetup: braucht Einrichtung
 shell.statusbar.gatewayReady: bereit
-shell.statusbar.gatewayRestarting: wird neu gestartet…
+shell.statusbar.gatewayRestarting: Neustart…
 shell.statusbar.gatewayUnavailable: Inference nicht verfügbar
 shell.statusbar.hideStatusbar: Statusleiste ausblenden
 shell.statusbar.hideTerminal: Terminal ausblenden

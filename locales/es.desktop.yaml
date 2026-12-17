@@ -892,7 +892,7 @@ composer.changeModel: Cambiar modelo
 composer.commandDescs./agents: Mostrar los agentes activos y las tareas en curso
 composer.commandDescs./approvals: Mostrar o establecer el modo persistente de aprobación de comandos peligrosos
 composer.commandDescs./bg: Ejecutar un prompt en una sesión independiente en segundo plano
-composer.commandDescs./blueprint: Configurar una automatización a partir de una plantilla
+composer.commandDescs./blueprint: Configurar una automatización a partir de una plantilla blueprint
 composer.commandDescs./branch: Ramificar el último mensaje en un chat nuevo
 composer.commandDescs./browser: Gestionar el navegador del agente [connect|disconnect|status]
 composer.commandDescs./btw: Hacer una pregunta al margen sobre esta conversación sin interrumpirla
@@ -940,7 +940,7 @@ composer.commandDescs./start: Confirmar los pings de inicio de la plataforma sin
 composer.commandDescs./status: Mostrar el estado de la sesión actual
 composer.commandDescs./steer: Insertar un mensaje tras la siguiente llamada a herramienta sin interrumpir
 composer.commandDescs./stop: Detener el turno activo y los procesos en segundo plano
-composer.commandDescs./suggestions: Revisar las automatizaciones sugeridas (aceptar/descartar)
+composer.commandDescs./suggestions: Revisar automatizaciones sugeridas (accept/dismiss)
 composer.commandDescs./timestamps: Mostrar u ocultar las marcas de tiempo [HH:MM] en los mensajes y /history
 composer.commandDescs./title: Renombrar la sesión actual
 composer.commandDescs./tools: 'Gestionar herramientas: /tools [list|disable|enable] [name...]'
@@ -2893,12 +2893,10 @@ redesign.agentCapability.skills.bannerBody: '{0} habilidades listas, se añaden 
 redesign.agentCapability.skills.bannerTitle: Dale nuevas habilidades a este agente
 redesign.agentCapability.skills.browse: Explorar habilidades
 redesign.agentCapability.skills.builtIn: Integradas
-redesign.agentCapability.skills.summary: '{0} habilidades activas para este agente. Desactiva las que no deba usar.'
 redesign.agentCapability.tools.bannerBody: Búsqueda, multimedia, control del escritorio y más. Todo integrado.
 redesign.agentCapability.tools.bannerTitle: Más herramientas en el catálogo
 redesign.agentCapability.tools.onDesc: Un conjunto activa o desactiva todas sus herramientas a la vez.
 redesign.agentCapability.tools.otherKeys: Otras
-redesign.agentCapability.tools.summary: '{0} conjuntos activos · {1} herramientas. Desactiva las que este agente no deba usar.'
 redesign.agentDirectory.addSection: Añadir sección
 redesign.agentDirectory.createAgent: Crear agente
 redesign.agentDirectory.importAgent: Importar agente desde archivo…
@@ -4350,11 +4348,7 @@ redesign.portalProjects.deletedToast: '{0} eliminado.'
 redesign.portalProjects.folderHint: Los nuevos chats de este proyecto empiezan en esta carpeta con Git y herramientas de archivo.
 redesign.portalProjects.folderLabel: Carpeta
 redesign.portalProjects.importDismiss: Descartar
-redesign.portalProjects.importDone: 'Asignaciones locales sincronizadas con este Hermes: {0}.'
 redesign.portalProjects.importNothing: Todas las asignaciones locales a proyectos ya estaban sincronizadas o ya no aplican.
-redesign.portalProjects.importPartial: 'Chats sincronizados: {0}; con error (se pueden reintentar): {1}.'
-redesign.portalProjects.importPrompt: ¿Sincronizar con este Hermes las asignaciones locales de chats a proyectos ({0})?
-redesign.portalProjects.importRetry: Sincronizar asignaciones locales a proyectos ({0})…
 redesign.portalProjects.importSync: Sincronizar
 redesign.portalProjects.importSyncing: Sincronizando…
 redesign.portalProjects.nameDuplicate: Ya existe un proyecto llamado «{0}» para este agente.

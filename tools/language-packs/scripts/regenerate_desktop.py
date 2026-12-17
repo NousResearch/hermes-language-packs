@@ -4,11 +4,7 @@
     python scripts/regenerate_desktop.py --core <core> --ref HEAD --exported <dir> [--langs de ja]
 
 Per language:
-  1. every exported string replaces the pack's, unless a person fixed that key against the same
-     English (``state/<lang>.json``); pack keys the export does not carry stay as they are. An
-     exported key whose English is a plural/conditional function (no ``{0}`` template to extract)
-     is written too: Desktop renders the language's template over it, but the sync cannot track
-     its English, so it is counted as ``untracked``;
+  1. fill only missing keys with a known English source and a mechanically valid translation;
   2. every Desktop key still missing takes this language's translation of the same English from any
      surface, exactly as ``sync.py`` reuses one (its dry run, so nothing is translated or judged).
 ``plugin.yaml``'s patch version moves when a catalog changes. ``.source-sha`` stays: the next sync
@@ -26,7 +22,8 @@ import yaml
 
 import sync
 from extract_english import english, resolve
-from packs import english_hash, load_pack, load_state, overlay_source, save_pack
+from checks import check
+from packs import load_pack, overlay_source, save_pack
 
 SURFACE = "desktop"
 
@@ -37,19 +34,20 @@ def source_english(head: dict[str, str], key: str) -> str | None:
 
 def merge(lang: str, exported: dict[str, str], head: dict[str, str]) -> dict:
     pack = load_pack(sync.PACK, lang, SURFACE)
-    humans = load_state(sync.PACK, lang)
-    stats = {"exported": len(exported), "replaced": 0, "added": 0, "kept_human": 0, "untracked": 0}
+    stats = {"exported": len(exported), "added": 0, "invalid": 0, "untracked": 0}
     for key, text in exported.items():
+        if key in pack:
+            continue
         en = source_english(head, key)
         if en is None:
-            stats["untracked"] += 1  # English is a plural/conditional function: Desktop applies it, the sync never revisits it
-        elif humans.get(f"{SURFACE}:{key}") == english_hash(en):
-            stats["kept_human"] += 1
-            continue
-        if pack.get(key) != text:
-            stats["replaced" if key in pack else "added"] += 1
+            stats["untracked"] += 1
+        elif check(en, text):
+            stats["invalid"] += 1
+        else:
+            stats["added"] += 1
             pack[key] = text
-    save_pack(sync.PACK, lang, SURFACE, pack)
+    if stats["added"]:
+        save_pack(sync.PACK, lang, SURFACE, pack)
     return stats
 
 
@@ -64,6 +62,8 @@ def main() -> None:
     langs = args.langs or list(config["languages"])
     base_sha = (sync.ROOT / ".source-sha").read_text().strip()
     head_sha = resolve(args.core, args.ref)
+    if (args.exported / "revision").read_text().strip() != head_sha:
+        parser.error("Desktop export and English revision differ")
     base, head = english(args.core, base_sha), english(args.core, head_sha)
     before = {lang: load_pack(sync.PACK, lang, SURFACE) for lang in langs}
     report: dict[str, dict] = {"english": {"base": base_sha, "head": head_sha, SURFACE: len(head[SURFACE])}}
@@ -73,13 +73,13 @@ def main() -> None:
         stats = merge(lang, exported, head[SURFACE])
         result = sync.sync_language(lang, config, head, base, {}, dry_run=True)
         reused = {sid.split(":", 1)[1]: text for sid, text in result.reused.items() if sid.startswith(f"{SURFACE}:")}
+        pack = load_pack(sync.PACK, lang, SURFACE)
+        reused = {k: v for k, v in reused.items() if k not in pack and not check(head[SURFACE][k], v)}
         if reused:
-            pack = load_pack(sync.PACK, lang, SURFACE)
             pack.update(reused)
             save_pack(sync.PACK, lang, SURFACE, pack)
-        after = load_pack(sync.PACK, lang, SURFACE)
-        report[lang] = {**stats, "reused": len(reused), "before": len(before[lang]), "after": len(after)}
-    if any(load_pack(sync.PACK, lang, SURFACE) != before[lang] for lang in langs):
+        report[lang] = {**stats, "reused": len(reused), "before": len(before[lang]), "after": len(pack)}
+    if any(report[lang]["after"] > report[lang]["before"] for lang in langs):
         sync._bump_version()
     print(json.dumps(report, indent=1))
 

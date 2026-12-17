@@ -724,7 +724,6 @@ commandCenter.settingsFields: Поля настроек
 commandCenter.sharedGatewayRestartConfirm: Перезапустить все
 commandCenter.sharedGatewayRestartDescription: 'Все боты на этом устройстве переподключатся: {0}'
 commandCenter.sharedGatewayRestartTitle: Перезапустить общий шлюз?
-commandCenter.sharedGatewayRestarted: 'Общий шлюз перезапущен (ботов: {0})'
 commandCenter.startInBranch: Новый диалог в {0}
 commandCenter.statApiCalls: Вызовы API
 commandCenter.statCost: Оценка стоимости
@@ -1300,7 +1299,6 @@ desktop.handoff.failed: 'Передача не удалась: {0}'
 desktop.handoff.pickPlatform: Выберите назначение
 desktop.handoff.success: Передаём в {0}. Возобновите здесь в любой момент.
 desktop.handoff.systemNote: ↻ Передано в {0} — возобновите здесь в любой момент.
-desktop.handoff.timedOut: Превышено время ожидания шлюза. Выполняется ли `hermes gateway`?
 desktop.imageAttach: Прикрепление изображения
 desktop.imageAttachFailed: Прикрепление изображения не удалось
 desktop.imageDownloadFailed: Загрузка изображения не удалась
@@ -1586,7 +1584,7 @@ keybinds.actions.conversation.scrollPageDown: Прокрутить диалог 
 keybinds.actions.conversation.scrollPageUp: Прокрутить диалог на страницу вверх
 keybinds.actions.hud.snapToPointer: Переместить HUD под курсор (глобально, пока HUD открыт)
 keybinds.actions.keybinds.openPanel: Открыть горячие клавиши
-keybinds.actions.nav.agents: Открыть агенты
+keybinds.actions.nav.agents: Открыть агентов
 keybinds.actions.nav.artifacts: Открыть артефакты
 keybinds.actions.nav.back: Назад
 keybinds.actions.nav.capabilities: Открыть навыки
@@ -1982,7 +1980,7 @@ notifications.errors.elevenLabsNeedsKey: Для STT ElevenLabs нужен ELEVEN
 notifications.errors.elevenLabsRejectedKey: ElevenLabs отклонил API-ключ (401).
 notifications.errors.errorPage: Сервер вернул ошибку ({0}). Попробуйте ещё раз.
 notifications.errors.gatewayAuthFailed: Аутентификация шлюза не удалась — проверьте API_SERVER_KEY.
-notifications.errors.gatewayConnectionChanged: Hermes переподключился во время операции. Повторите.
+notifications.errors.gatewayConnectionChanged: Hermes переподключился, пока это выполнялось. Попробуйте снова.
 notifications.errors.gatewayDisconnected: Соединение с Hermes потеряно. Оно восстановится само; повторите через минуту.
 notifications.errors.gatewayNoReply: Hermes слишком долго не отвечает. Возможно, он занят; повторите через минуту.
 notifications.errors.gatewayNotConnected: Hermes ещё не подключён. Повторите через минуту.
@@ -2513,12 +2511,10 @@ redesign.agentCapability.skills.bannerBody: 'Готовых навыков: {0},
 redesign.agentCapability.skills.bannerTitle: Дайте агенту новые знания
 redesign.agentCapability.skills.browse: Открыть каталог навыков
 redesign.agentCapability.skills.builtIn: Встроенные
-redesign.agentCapability.skills.summary: 'Включено навыков для этого агента: {0}. Выключите те, что ему не нужны.'
 redesign.agentCapability.tools.bannerBody: Поиск, медиа, управление рабочим столом и другое. Всё встроено.
 redesign.agentCapability.tools.bannerTitle: Больше наборов в каталоге
 redesign.agentCapability.tools.onDesc: Набор включает или выключает все свои инструменты сразу.
 redesign.agentCapability.tools.otherKeys: Прочее
-redesign.agentCapability.tools.summary: 'Наборов включено: {0} · инструментов: {1}. Выключите те, что не нужны этому агенту.'
 redesign.agentDirectory.addSection: Добавить раздел
 redesign.agentDirectory.createAgent: Создать агента
 redesign.agentDirectory.importAgent: Импортировать агента из файла…
@@ -2587,7 +2583,6 @@ redesign.agentOverview.retry: Повторить
 redesign.agentOverview.routines: Рутины
 redesign.agentOverview.routinesDescription: Задачи, которые он выполняет по расписанию
 redesign.agentOverview.routinesFailing: '{0} с ошибкой'
-redesign.agentOverview.routinesValue: '{0} рутин'
 redesign.agentOverview.runsInApp: Работают в приложении
 redesign.agentOverview.runsInAppHint: Переключение или удаление здесь применяется ко всем агентам.
 redesign.agentOverview.runtimeLimits: Запуск и ограничения
@@ -2881,7 +2876,6 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: Статус ком
 redesign.catalog.commandCenter.sections.sessions: Чаты
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 'Все агенты на этом устройстве переподключатся: {0}'
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: Перезапустить Hermes для всех агентов?
-redesign.catalog.commandCenter.sharedGatewayRestarted: 'Hermes перезапущен (агентов: {0})'
 redesign.catalog.commandCenter.statSessions: Чаты
 redesign.catalog.commandCenter.unpinSession: Открепить чат
 redesign.catalog.common.bots: Агенты
@@ -2949,7 +2943,6 @@ redesign.catalog.cron.triggered: Регулярная задача запуще�
 redesign.catalog.cron.updated: Регулярная задача обновлена
 redesign.catalog.desktop.createSessionFailed: Не удалось создать новый чат
 redesign.catalog.desktop.cwdStagedMessage: Перезапустите бэкенд desktop, чтобы применить изменения cwd к этому активному чату.
-redesign.catalog.desktop.handoff.timedOut: Превышено время ожидания Hermes. Выполняется ли `hermes gateway`?
 redesign.catalog.desktop.newChatsProfile: Новые чаты будут использовать агента {0}.
 redesign.catalog.desktop.noProfileNamed: 'Нет агента «{0}». Доступны: {1}'
 redesign.catalog.desktop.poolSlotTimeoutBody: Все слоты локальных бэкендов агентов заняты. Увеличьте лимит готовых бэкендов агентов в «Настройки» → «Дополнительно» или повторите попытку после освобождения неактивного бэкенда.
@@ -3332,7 +3325,6 @@ redesign.chatItems.artifactsIntro: Страницы, графика и длин�
 redesign.chatItems.close: Закрыть
 redesign.chatItems.emptyDescription: Здесь появятся страницы, файлы и ссылки, которые агент создаёт или находит в этом чате.
 redesign.chatItems.emptyTitle: Здесь пока пусто
-redesign.chatItems.itemsButton: 'Элементов: {0}'
 redesign.chatItems.madeForYou: Создано для вас
 redesign.chatItems.noChat: Откройте чат, чтобы увидеть, что в нём создано.
 redesign.chatItems.pane: Элементы
@@ -3645,7 +3637,6 @@ redesign.designSystem.previewNote: Эти переключатели меняю�
 redesign.designSystem.stillToUnify: Ещё не унифицировано
 redesign.designSystem.stillToUnifyIntro: Где реализация пока расходится с языком; список ведёт DESIGN.md.
 redesign.designSystem.title: Дизайн-система
-redesign.designSystem.tokenCount: 'Токенов: {0}'
 redesign.designSystem.tokens: Токены
 redesign.designSystem.tokensIntro: Все токены из src/app/redesign/tokens, прочитанные из CSS. Значения вычислены в текущей теме; выберите имя, чтобы скопировать его.
 redesign.discovery.classicNames.artifacts: Артефакты
@@ -3841,7 +3832,6 @@ redesign.library.pages: Страницы
 redesign.library.position: '{0} из {1}'
 redesign.library.previousImage: Предыдущее изображение
 redesign.library.previousPage: Предыдущая страница
-redesign.library.range: '{0}–{1} из {2}'
 redesign.library.refresh: Обновить
 redesign.library.refreshing: Обновление
 redesign.library.retry: Повторить
@@ -3872,7 +3862,6 @@ redesign.machineVersions.unknown: Версия неизвестна
 redesign.machineVersions.upToDate: Актуально
 redesign.machineVersions.update: Обновить
 redesign.machineVersions.updateAll: Обновить все
-redesign.machineVersions.updateAllConfirm: 'Обновить машины: {0}'
 redesign.machineVersions.updateAllDesc: Hermes обновит и перезапустит отстающие машины. Запущенные на них чаты остановятся, пока они не вернутся.
 redesign.machineVersions.updateAllNothing: Все машины в актуальном состоянии.
 redesign.machineVersions.updateAllTitle: Обновить устаревшие машины?
@@ -3918,11 +3907,7 @@ redesign.portalProjects.deletedToast: '{0} удалён.'
 redesign.portalProjects.folderHint: Новые чаты в проекте запускаются в этой папке с инструментами Git и файлов.
 redesign.portalProjects.folderLabel: Папка
 redesign.portalProjects.importDismiss: Скрыть
-redesign.portalProjects.importDone: 'Локальные привязки к проектам синхронизированы с этим Hermes: {0}.'
 redesign.portalProjects.importNothing: Все локальные привязки к проектам уже синхронизированы или больше не действуют.
-redesign.portalProjects.importPartial: 'Синхронизировано чатов: {0}; не удалось (можно повторить): {1}.'
-redesign.portalProjects.importPrompt: Синхронизировать с этим Hermes локальные привязки чатов к проектам ({0})?
-redesign.portalProjects.importRetry: Синхронизировать локальные привязки к проектам ({0})…
 redesign.portalProjects.importSync: Синхронизировать
 redesign.portalProjects.importSyncing: Синхронизация…
 redesign.portalProjects.nameDuplicate: Проект «{0}» у этого агента уже существует.
@@ -4128,7 +4113,6 @@ redesign.settingsPages.about.detailsDesc: Сборка, среда выполн�
 redesign.settingsPages.about.whatsNew: Что нового
 redesign.settingsPages.account.planCredits: Тариф и кредиты
 redesign.settingsPages.archive: Архив
-redesign.settingsPages.archiveChats.afterDays: Через {0} дн.
 redesign.settingsPages.archiveChats.archived: Архивные чаты
 redesign.settingsPages.archiveChats.archivedDesc: Верните чаты из архива или удалите их навсегда.
 redesign.settingsPages.archiveChats.hide: Скрыть архив
