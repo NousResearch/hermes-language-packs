@@ -28,7 +28,7 @@ import yaml
 from checks import check
 from extract_english import english, resolve
 from llm import chat_json
-from packs import SURFACES, english_hash, load_pack, load_state, save_pack, save_state
+from packs import REDESIGN_CATALOG, SURFACES, english_hash, load_pack, load_state, overlay_source, save_pack, save_state
 
 ROOT = Path(__file__).resolve().parent.parent  # tools/language-packs
 PACK = ROOT.parent.parent  # the plugin: locales/ + state/
@@ -117,9 +117,21 @@ def sync_language(lang: str, config: dict, head: dict[str, dict[str, str]], base
     packs = {surface: load_pack(PACK, lang, surface) for surface in SURFACES}
 
     original = {surface: dict(values) for surface, values in packs.items()}
+
+    def obsolete(surface: str, key: str) -> bool:
+        if key in head[surface]:
+            return False
+        if surface == "desktop" and key.startswith(REDESIGN_CATALOG) and key not in base[surface]:
+            # Locale-only redesign wording follows the English of the catalog key under it.
+            now, then = overlay_source(head[surface], key), overlay_source(base[surface], key)
+            if now is None:
+                return then is not None
+            return then is not None and then != now and english_hash(now) != humans.get(f"{surface}:{key}")
+        return surface not in ("desktop", "web") or key in base[surface]
+
     # Deleted English keys leave the pack.
     for surface in SURFACES:
-        for key in [k for k in packs[surface] if k not in head[surface] and (surface not in ("desktop", "web") or k in base[surface])]:
+        for key in [k for k in packs[surface] if obsolete(surface, k)]:
             del packs[surface][key]
             humans.pop(f"{surface}:{key}", None)
             result.deleted.append(f"{surface}:{key}")

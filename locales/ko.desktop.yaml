@@ -11,6 +11,7 @@ artifactCard.open: 열기
 artifactPreview.latest: 최근
 artifacts.chat: 채팅
 artifacts.colLocationFile: 경로
+artifacts.colSession: 세션
 artifacts.colTitleFile: 이름
 artifacts.itemsFile: 파일
 artifacts.itemsImage: 이미지
@@ -18,6 +19,7 @@ artifacts.kindFile: 파일
 artifacts.kindImage: 이미지
 artifacts.tabAll: 전체
 artifacts.tabFiles: 파일
+assistant.approval.allowSession: 이 세션에서 허용
 assistant.approval.alwaysAllow: 항상 허용
 assistant.approval.deny: 거부
 assistant.approval.reconnect: 다시 연결
@@ -61,6 +63,7 @@ assistant.tool.statusRunning: 실행 중
 assistant.tool.titles.browser_click.pendingAction: 클릭 중
 assistant.tool.titles.browser_type.pendingAction: 입력 중
 assistant.tool.titles.clarify.pendingAction: 질문 중
+assistant.tool.titles.cronjob.pendingAction: 예약 중
 assistant.tool.titles.edit_file.pendingAction: 편집 중
 assistant.tool.titles.image_generate.pending: 이미지 생성 중
 assistant.tool.titles.read_file.pendingAction: 읽는 중
@@ -92,6 +95,7 @@ commandCenter.actionFailed: 실패
 commandCenter.actionRunning: 실행 중
 commandCenter.agentLabel: 에이전트
 commandCenter.back: 뒤로
+commandCenter.deleteSession: 세션 삭제
 commandCenter.generatePet.retry: 다시 시도
 commandCenter.installTheme.install: 설치
 commandCenter.logLevel: 레벨
@@ -104,11 +108,14 @@ commandCenter.nav.messaging.title: 메시징
 commandCenter.pets.title: 펫
 commandCenter.pets.turnOff: 끄기
 commandCenter.pets.turnOn: 켜기
+commandCenter.providerSessions: 세션
 commandCenter.refresh: 새로고침
 commandCenter.retry: 다시 시도
+commandCenter.sections.sessions: 세션
 commandCenter.sections.system: 시스템
 commandCenter.sections.usage: 사용량
 commandCenter.statApiCalls: API 호출
+commandCenter.statSessions: 세션
 commandCenter.status: 상태
 commandCenter.updateHermes: Hermes 업데이트
 commandCenter.versionLabel: 버전
@@ -143,15 +150,19 @@ common.skip: 건너뛰기
 common.update: 업데이트
 composer.commandDescs./agents: 활성 에이전트와 실행 중인 작업 표시
 composer.commandDescs./approvals: 위험 명령 승인 모드 표시 또는 영구 설정
+composer.commandDescs./bg: 별도의 백그라운드 세션에서 프롬프트 실행
 composer.commandDescs./blueprint: 블루프린트 템플릿으로 자동화 설정
 composer.commandDescs./bundles: 스킬 번들 목록 (여러 스킬을 묶은 /<name> 별칭)
+composer.commandDescs./clear: 새 세션 시작
 composer.commandDescs./context: 사용량 게이지, 카테고리별 분석, 압축 통계, 처리량을 포함한 상세 컨텍스트 창 보기
 composer.commandDescs./copy: 선택 영역 또는 마지막 어시스턴트 메시지 복사
 composer.commandDescs./debug: '디버그 보고서(버전, 설정 키 이름, 오류 개수; 로그 텍스트 없음): 먼저 개인정보 안내를 표시하며 /debug upload로 링크 공유'
 composer.commandDescs./details: 대화 기록 상세 수준 조절
 composer.commandDescs./diff: 작업 디렉터리의 git 변경 사항 표시
+composer.commandDescs./goal: 달성할 때까지 Hermes가 여러 턴에 걸쳐 수행할 상시 목표 설정
 composer.commandDescs./init: 저장소 스캔으로 AGENTS.md 프로젝트 지침 생성 또는 업데이트
 composer.commandDescs./learn: 설명한 내용(디렉터리, URL, 이 채팅, 메모)에서 재사용 가능한 스킬 학습
+composer.commandDescs./loop: 이 세션에서 프롬프트를 일정 간격으로 반복 실행
 composer.commandDescs./memory: 대기 중인 메모리 쓰기 리뷰 / 승인 게이트 전환
 composer.commandDescs./moa: 기본 Mixture of Agents 프리셋으로 프롬프트 하나를 실행한 뒤 원래 모델 복원
 composer.commandDescs./palette: 퍼지 명령 팔레트 열기 (Ctrl+P로도 가능)
@@ -170,6 +181,7 @@ composer.commandDescs./steer: 중단 없이 다음 도구 호출 뒤에 메시�
 composer.commandDescs./suggestions: 제안된 자동화 리뷰 (accept/dismiss)
 composer.commandDescs./timestamps: 메시지와 /history의 [HH:MM] 타임스탬프 전환
 composer.commandDescs./tools: '도구 관리: /tools [list|disable|enable] [name...]'
+composer.commandDescs./topic: Telegram DM 토픽 세션 활성화 또는 확인
 composer.commandDescs./undo: 사용자 턴 N개를 되돌리고 다시 프롬프트 입력 (기본값 1)
 composer.commandDescs./usage: 토큰 사용량과 요청 제한 표시; `reset`은 적립된 Codex 한도 초기화 사용
 composer.commandDescs./version: Hermes Agent 버전 표시
@@ -274,6 +286,8 @@ install.stageStates.failed: 실패
 install.stageStates.succeeded: 완료
 keybinds.actions.nav.back: 돌아가기
 keybinds.categories.navigation: 내비게이션
+keybinds.categories.profiles: '프로필: 멀티 에이전트'
+keybinds.categories.session: 세션
 keybinds.clear: 지우기
 language.switchTo: 언어 변경
 linearIssueLink.assignee: 담당자
@@ -352,10 +366,12 @@ preview.web.saveComment: 저장
 preview.web.tryAgain: 다시 시도
 preview.web.unknownError: 알 수 없는 오류
 profiles.actions: 작업
+profiles.allProfiles: 모든 프로필
 profiles.cloneFromNone: 없음 (빈 상태)
 profiles.creating: 생성 중...
 profiles.default: 기본
 profiles.defaultBadge: 기본값
+profiles.deleteTitle: 프로필을 삭제하시겠습니까?
 profiles.displayNameLabel: 표시 이름
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: 모델
@@ -369,10 +385,14 @@ profiles.skillsLabel: 스킬
 profiles.soulSaved: SOUL.md가 저장되었습니다
 profiles.switchToConnection: '{0}(으)로 전환'
 profiles.switchToProfile: '{0}(으)로 전환'
+profiles.title: '프로필: 멀티 에이전트'
 promptNotices.desktopCommands.error: '오류: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: 실행 중
 promptNotices.desktopCommands.subagentFallback: 서브에이전트
 promptNotices.desktopCommands.unknownError: 알 수 없는 오류
+promptNotices.sessionCommands.busy: 세션 사용 중 — Hermes가 아직 응답하고 있습니다. 먼저 현재 응답을 중지한 다음(중지 버튼 또는 터미널에서 Ctrl+C) /{0}을(를) 실행하세요.
+promptNotices.sessionCommands.busyCompressing: 세션 사용 중 — /compress가 실행 중입니다. 끝나면 /{0}을(를) 실행하세요.
 promptNotices.sessionCommands.countOne: 대기 중인 메시지 {0}개
 promptNotices.sessionCommands.countOther: 대기 중인 메시지 {0}개
 promptNotices.sessionCommands.queued: '대기열에 추가: "{0}"'
@@ -388,6 +408,182 @@ prompts.sudoPlaceholder: sudo 비밀번호
 prompts.vaultCodeConfirm: 코드 입력
 prompts.vaultCodeSkip: 건너뛰기
 prompts.vaultCodeTitle: '{0} 인증 코드'
+redesign.agentCapability.tools.otherKeys: 기타
+redesign.agentOverview.actions: 작업
+redesign.agentOverview.defaultOption: 기본값
+redesign.agentOverview.failed: 실패
+redesign.agentOverview.memory: 메모리
+redesign.agentOverview.off: 꺼짐
+redesign.agentOverview.plugins: 플러그인
+redesign.agentOverview.pluginsNone: 없음
+redesign.agentOverview.retry: 다시 시도
+redesign.agentOverview.skills: 스킬
+redesign.agentOverview.tryAgain: 다시 시도
+redesign.agentOverview.usage: 사용량
+redesign.agentOverview.voice: 음성
+redesign.agentOverview.workspace: 작업 공간
+redesign.agentSettings.connected: 연결됨
+redesign.agentSettings.disconnected: 연결 끊김
+redesign.agentSettings.history: 기록
+redesign.agentSettings.memory: 메모리
+redesign.agentSettings.model: 모델
+redesign.agentSettings.overview: 개요
+redesign.agentSettings.provider: 제공자
+redesign.agentSettings.retry: 다시 시도
+redesign.agentSettings.skills: 스킬
+redesign.agentSettings.tools: 도구
+redesign.agentSettings.voice: 음성
+redesign.agentSettingsEditor.general: 일반
+redesign.agentSettingsEditor.generalPage.profile: 파일
+redesign.agentSettingsEditor.voiceGroups.conversation: 대화
+redesign.agentSettingsLayout.groups.memory: 메모리
+redesign.agentSettingsLayout.rows.context.engine.0: 컨텍스트 엔진
+redesign.agentSettingsLayout.rows.memory.provider.0: 메모리 제공자
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: 사용자 프로필
+redesign.appearanceAdvanced.groups.chat: 채팅
+redesign.appearanceAdvanced.toolCalls.0: 도구 호출
+redesign.appearanceOverview.defaultBadge: 기본값
+redesign.appearanceTheme.sidebarViews.cards.0: 기본값
+redesign.catalog.artifacts.colSession: 채팅
+redesign.catalog.commandCenter.nav.artifacts.title: 라이브러리
+redesign.catalog.commandCenter.nav.newChat.title: 새 채팅
+redesign.catalog.commandCenter.providerSessions: 채팅
+redesign.catalog.commandCenter.sections.sessions: 채팅
+redesign.catalog.commandCenter.statSessions: 채팅
+redesign.catalog.common.bots: 에이전트
+redesign.catalog.keybinds.actions.session.new: 새 채팅
+redesign.catalog.keybinds.categories.profiles: 에이전트
+redesign.catalog.keybinds.categories.session: 채팅
+redesign.catalog.profiles.title: 에이전트
+redesign.catalog.promptNotices.desktopCommands.historyHermes: 에이전트
+redesign.catalog.settings.backup.replaces.0: 메모리
+redesign.catalog.settings.backup.replaces.2: 스킬
+redesign.catalog.settings.nav.sessions: 채팅
+redesign.catalog.sidebar.filter.profile: 에이전트
+redesign.catalog.sidebar.nav.artifacts: 라이브러리
+redesign.catalog.sidebar.nav.new-session: 새 채팅
+redesign.catalog.sidebar.sessions: 채팅
+redesign.catalog.sidebar.showSessions: 채팅 표시
+redesign.catalog.skills.openAgentSettings: 에이전트 설정
+redesign.chatItems.close: 닫기
+redesign.chatItems.tabs.all: 전체
+redesign.chatItems.tabs.artifacts: 라이브러리
+redesign.chatItems.tabs.files: 파일
+redesign.cloudMachines.disconnect: 연결 해제
+redesign.cloudMachines.disconnected: 연결 끊김
+redesign.cloudMachines.reconnect: 다시 연결
+redesign.cloudMachines.refresh: 새로고침
+redesign.cloudMachines.retry: 다시 시도
+redesign.cloudMachines.status.error: 오류
+redesign.cloudMachines.status.running: 실행 중
+redesign.cloudMachines.status.starting: 시작 중
+redesign.cloudMachines.status.stopped: 중지됨
+redesign.connections.badges.off: 꺼짐
+redesign.connections.card.add: 추가
+redesign.connections.card.connect: 연결
+redesign.connections.card.connected: 연결됨
+redesign.connections.card.disconnect: 연결 해제
+redesign.connections.card.reconnect: 다시 연결
+redesign.connections.card.remove: 제거
+redesign.connections.card.rename: 이름 변경
+redesign.connections.disconnect.cancel: 취소
+redesign.connections.disconnect.confirm: 연결 해제
+redesign.connections.disconnect.title: '{0} 연결을 해제할까요?'
+redesign.connections.errors.dismiss: 닫기
+redesign.connections.errors.tryAgain: 다시 시도
+redesign.connections.filters.all: 전체
+redesign.connections.filters.button: 필터
+redesign.connections.filters.categories: 카테고리
+redesign.connections.filters.categoryChipLabel: 카테고리
+redesign.connections.filters.close: 닫기
+redesign.connections.filters.status: 상태
+redesign.connections.filters.statusAny: 전체
+redesign.connections.filters.statusChipLabel: 상태
+redesign.connections.filters.statusConnected: 연결됨
+redesign.connections.filters.title: 필터
+redesign.connections.provider.models: 모델
+redesign.connections.removeAccount.cancel: 취소
+redesign.connections.removeAccount.confirm: 제거
+redesign.connections.sections.connected: 연결됨
+redesign.connections.sheet.close: 닫기
+redesign.connections.sheet.connected: 연결됨
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: 도구
+redesign.connections.toolFilters.all: 전체
+redesign.connections.toolFilters.close: 닫기
+redesign.connections.toolFilters.status: 상태
+redesign.connections.tools.filter: 필터
+redesign.connections.tools.off: 꺼짐
+redesign.designSystem.groups.actions: 작업
+redesign.designSystem.preview: 미리보기
+redesign.designSystem.tokens: 토큰
+redesign.discovery.classicNames.profiles: '프로필: 멀티 에이전트'
+redesign.discovery.classicNames.sessions: 세션
+redesign.discovery.renameItem.action: 열기
+redesign.discovery.routineResult.action: 열기
+redesign.discovery.tray.dismiss: 닫기
+redesign.discovery.updateItem.action: 업데이트
+redesign.firstTime.checkIn.dismiss: 닫기
+redesign.firstTime.checkIn.open: 열기
+redesign.firstTime.developerView.notNow: 나중에
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: 다시 시도
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: 뒤로
+redesign.firstTime.splash.webApp.dismiss: 닫기
+redesign.firstTime.tray.checkIn.action: 열기
+redesign.firstTime.tray.meet.action: 열기
+redesign.hiddenAgent.failed: 실패
+redesign.hiddenAgent.running: 실행 중
+redesign.hiddenAgent.show: 표시
+redesign.library.close: 닫기
+redesign.library.columns.chat: 채팅
+redesign.library.columns.name: 이름
+redesign.library.columns.path: 경로
+redesign.library.meta.chat: 채팅
+redesign.library.meta.created: 생성됨
+redesign.library.meta.path: 경로
+redesign.library.nextPage: 다음 페이지
+redesign.library.previousPage: 이전 페이지
+redesign.library.refresh: 새로고침
+redesign.library.retry: 다시 시도
+redesign.library.tabs.all: 전체
+redesign.library.tabs.file: 파일
+redesign.machineVersions.update: 업데이트
+redesign.machineVersions.updateAll: 모두 업데이트
+redesign.portalProjects.creating: 생성 중…
+redesign.portalProjects.importDismiss: 닫기
+redesign.portalProjects.nameLabel: 이름
+redesign.portalProjects.newChat: 새 채팅
+redesign.routines.actions.delete: 삭제
+redesign.routines.actions.retry: 다시 시도
+redesign.routines.agent: 에이전트
+redesign.routines.frequencies.once: 한 번
+redesign.routines.groups.finished: 완료됨
+redesign.routines.groups.scheduled: 예약됨
+redesign.routines.model: 모델
+redesign.routines.name: 이름
+redesign.routines.optional: (선택)
+redesign.routines.runChips.failed: 실패
+redesign.routines.runChips.running: 실행 중
+redesign.routines.runChips.stopped: 중지됨
+redesign.routines.runs: 실행 기록
+redesign.routines.status.failed: 실패
+redesign.routines.status.finished: 완료됨
+redesign.routines.status.running: 실행 중
+redesign.routines.templateCategories.daily: 매일
+redesign.routines.templateCategories.general: 일반
+redesign.routines.templateCategories.weekly: 매주
+redesign.settingsHome.sections.models.title: 모델
+redesign.settingsNavigation.agentSettings: 에이전트 설정
+redesign.settingsNavigation.models: 모델
+redesign.settingsPages.archive: 보관
+redesign.settingsPages.configuration.title: 설정
+redesign.settingsPages.messaging.reconnect: 다시 연결
+redesign.settingsPages.schedules.scheduled: 예약됨
+redesign.usageStats.dialog.notNow: 나중에
+redesign.usageStats.tray.clear: 지우기
+redesign.voiceKinds.ready: 준비됨
 rightSidebar.terminal: 터미널
 rightSidebar.tryAgain: 다시 시도
 sendDiagnostics.cancel: 취소
@@ -406,6 +602,8 @@ settings.appearance.redesign.toolViewTitle: 도구 호출
 settings.appearance.themeTitle: 테마
 settings.appearance.translucencyModeClear: 지우기
 settings.backup.cancel: 취소
+settings.backup.replaces.0: 메모리
+settings.backup.replaces.2: 스킬
 settings.backup.retry: 다시 시도
 settings.billing.amountValidation.greaterThanThreshold: 충전 목표 금액은 기준 금액보다 커야 해요.
 settings.billing.autoReload.cancel: 취소
@@ -518,6 +716,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: 도구
 settings.nav.mcp: MCP
 settings.nav.plugins: 플러그인
+settings.nav.sessions: 세션
 settings.nav.system: 시스템
 settings.nav.usage: 사용량
 settings.notifications.completionSoundPreview: 미리보기
@@ -529,6 +728,7 @@ settings.personalities.description: 설명
 settings.personalities.name: 이름
 settings.personalities.save: 저장
 settings.personalities.systemPrompt: 시스템 프롬프트
+settings.pluginPages.agentSettings: 에이전트 설정
 settings.plugins.failed: 실패
 settings.plugins.installModal.install: 설치
 settings.plugins.installModal.installing: 설치 중…
@@ -579,9 +779,11 @@ settings.vault.sources.statusUnlocked: 해제됨
 shell.approvalMode.off: 꺼짐
 shell.gatewayMenu.connected: 연결됨
 shell.gatewayMenu.disconnected: 연결 끊김
+shell.gatewayMenu.gateway: 게이트웨이
 shell.modelMenu.usageUnavailable: 사용량을 일시적으로 확인할 수 없습니다
 shell.modelOptions.options: 옵션
 shell.modelOptions.thinking: 생각 중
+shell.statusbar.agents: 에이전트
 shell.statusbar.compressions: '압축 횟수: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: '{0} 후 초기화'
 shell.statusbar.contextUsagePanel.categories.conversation: 대화
@@ -592,9 +794,11 @@ shell.statusbar.contextUsagePanel.categories.skills: 스킬
 shell.statusbar.contextUsagePanel.categories.subagent_definitions: 서브에이전트 정의
 shell.statusbar.contextUsagePanel.categories.system_prompt: 시스템 프롬프트
 shell.statusbar.contextUsagePanel.categories.tool_definitions: 도구 정의
+shell.statusbar.gateway: 게이트웨이
 shell.statusbar.gatewayConnecting: 연결 중
 shell.statusbar.gatewayReady: 준비됨
 shell.statusbar.gatewayRestarting: 다시 시작 중…
+shell.statusbar.gatewayTitle: 게이트웨이
 shell.statusbar.modelNone: 없음
 shell.statusbar.providerModelTitle: '{0} · {1}'
 shell.statusbar.resetStatusbar: 기본값으로 재설정
@@ -619,6 +823,8 @@ sidebar.gatewayGroups.aliasLabel: 표시 이름
 sidebar.loading: 불러오는 중…
 sidebar.logs: 로그
 sidebar.nav.messaging: 메시징
+sidebar.noSessions: 아직 세션이 없습니다
+sidebar.projectEmpty: 아직 세션이 없습니다
 sidebar.projects.create: 생성
 sidebar.projects.lowDiskCreating: 생성 중…
 sidebar.projects.lowDiskFree: 무료
@@ -627,12 +833,16 @@ sidebar.projects.menuDelete: 삭제
 sidebar.projects.removeFolder: 제거
 sidebar.projects.removeFromSidebar: 사이드바에서 숨기기
 sidebar.row.archive: 보관
+sidebar.row.deleteTitle: 세션을 삭제하시겠습니까?
+sidebar.row.deleted: 세션이 삭제되었습니다
 sidebar.row.renamed: 이름 변경됨
 sidebar.row.rollupRunning: '{0}개 실행 중'
 sidebar.row.statusBackgroundSimple: 실행 중
 sidebar.row.statusDelegatingSimple: '{0}개 실행 중'
 sidebar.row.taskStatusDone: 완료
 sidebar.row.taskStatusRunning: 실행 중
+sidebar.row.untitledPlaceholder: 제목 없는 세션
+sidebar.sessions: 세션
 sidebar.statusDivider.done: 완료
 sidebar.terminal: 터미널
 simplifiedAgents.agents: 에이전트
@@ -671,6 +881,7 @@ starmap.filterAll: 전체
 starmap.loading: 불러오는 중…
 starmap.memory: 메모리
 starmap.refresh: 새로고침
+statusStack.agents: 에이전트
 statusStack.coding.close: 닫기
 statusStack.coding.scopeLastTurn: 마지막 턴
 statusStack.coding.staged: 스테이징됨

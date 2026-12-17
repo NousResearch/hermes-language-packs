@@ -11,6 +11,7 @@ artifactCard.open: Megnyitás
 artifactPreview.latest: Legutóbbi
 artifacts.chat: Csevegés
 artifacts.colLocationFile: Útvonal
+artifacts.colSession: Munkamenet
 artifacts.colTitleFile: Név
 artifacts.itemsFile: fájlok
 artifacts.itemsImage: képek
@@ -18,6 +19,7 @@ artifacts.kindFile: fájl
 artifacts.kindImage: kép
 artifacts.tabAll: Összes
 artifacts.tabFiles: Fájlok
+assistant.approval.allowSession: Engedélyez erre a munkamenetre
 assistant.approval.alwaysAllow: Mindig engedélyez
 assistant.approval.deny: Elutasítás
 assistant.approval.reconnect: Újracsatlakozás
@@ -61,6 +63,7 @@ assistant.tool.statusRunning: Fut
 assistant.tool.titles.browser_click.pendingAction: Kattintás
 assistant.tool.titles.browser_type.pendingAction: Gépelés
 assistant.tool.titles.clarify.pendingAction: Kérdezés
+assistant.tool.titles.cronjob.pendingAction: Ütemezés
 assistant.tool.titles.edit_file.pendingAction: Szerkesztés
 assistant.tool.titles.image_generate.pending: Kép generálása
 assistant.tool.titles.read_file.pendingAction: Olvasás
@@ -92,6 +95,7 @@ commandCenter.actionFailed: sikertelen
 commandCenter.actionRunning: fut
 commandCenter.agentLabel: Ügynök
 commandCenter.back: Vissza
+commandCenter.deleteSession: Munkamenet törlése
 commandCenter.generatePet.retry: Újra
 commandCenter.installTheme.install: Telepítés
 commandCenter.logLevel: Szint
@@ -104,11 +108,14 @@ commandCenter.nav.messaging.title: Üzenetküldés
 commandCenter.pets.title: Kedvencek
 commandCenter.pets.turnOff: Kikapcsolás
 commandCenter.pets.turnOn: Bekapcsolás
+commandCenter.providerSessions: Munkamenetek
 commandCenter.refresh: Frissítés
 commandCenter.retry: Újra
+commandCenter.sections.sessions: Munkamenetek
 commandCenter.sections.system: Rendszer
 commandCenter.sections.usage: Használat
 commandCenter.statApiCalls: API-hívások
+commandCenter.statSessions: Munkamenetek
 commandCenter.status: Állapot
 commandCenter.updateHermes: Hermes frissítése
 commandCenter.versionLabel: Verzió
@@ -143,15 +150,19 @@ common.skip: Kihagyás
 common.update: Frissítés
 composer.commandDescs./agents: Aktív ügynökök és futó feladatok megjelenítése
 composer.commandDescs./approvals: A veszélyes parancsok tartós jóváhagyási módjának megjelenítése vagy beállítása
+composer.commandDescs./bg: Prompt futtatása külön háttér-munkamenetben
 composer.commandDescs./blueprint: Automatizálás beállítása blueprint sablonból
 composer.commandDescs./bundles: Skillcsomagok listázása (/<name> aliasok több skillhez)
+composer.commandDescs./clear: új munkamenet indítása
 composer.commandDescs./context: Részletes kontextusablak-nézet használati mérővel, kategóriabontással, tömörítési statisztikákkal és átviteli sebességgel
 composer.commandDescs./copy: kijelölés vagy az utolsó asszisztensválasz másolása
 composer.commandDescs./debug: 'Hibakeresési jelentés (verziók, konfigurációs kulcsok, hibaszámok; naplószöveg nélkül): előbb az adatvédelmi tájékoztató; a /debug upload linkeket oszt meg'
 composer.commandDescs./details: az átirat részletességének beállítása
 composer.commandDescs./diff: Git változások megjelenítése a munkakönyvtárban
+composer.commandDescs./goal: Állandó cél beállítása, amin a Hermes körökön át dolgozik, amíg el nem éri
 composer.commandDescs./init: AGENTS.md projektutasítások létrehozása vagy frissítése a repó átvizsgálásával
 composer.commandDescs./learn: Újrahasznosítható skill tanulása bármiből, amit leírsz (mappák, URL-ek, ez a chat, jegyzetek)
+composer.commandDescs./loop: Prompt ismételt futtatása adott időközönként ebben a munkamenetben
 composer.commandDescs./memory: Függőben lévő memóriaírások átnézése / a jóváhagyási kapu be-/kikapcsolása
 composer.commandDescs./moa: Egy prompt futtatása az alapértelmezett Mixture of Agents előbeállítással, majd a modelled visszaállítása
 composer.commandDescs./palette: A fuzzy parancspaletta megnyitása (Ctrl+P is)
@@ -170,6 +181,7 @@ composer.commandDescs./steer: Üzenet beszúrása a következő eszközhívás u
 composer.commandDescs./suggestions: Javasolt automatizálások átnézése (elfogadás/elvetés)
 composer.commandDescs./timestamps: '[HH:MM] időbélyegek be-/kikapcsolása az üzeneteken és a /history kimenetén'
 composer.commandDescs./tools: 'Eszközök kezelése: /tools [list|disable|enable] [name...]'
+composer.commandDescs./topic: Telegram DM topic-munkamenetek bekapcsolása vagy megtekintése
 composer.commandDescs./undo: 'Visszalépés N felhasználói körrel és új prompt (alapértelmezés: 1)'
 composer.commandDescs./usage: Tokenhasználat és sebességkorlátok megjelenítése; a `reset` beváltja a félretett Codex limit-visszaállítást
 composer.commandDescs./version: A Hermes Agent verziójának megjelenítése
@@ -273,6 +285,8 @@ install.stageStates.failed: Sikertelen
 install.stageStates.succeeded: Kész
 keybinds.actions.nav.back: Visszalépés
 keybinds.categories.navigation: Navigáció
+keybinds.categories.profiles: 'profilok: több ügynök'
+keybinds.categories.session: Munkamenet
 keybinds.clear: Törlés
 language.switchTo: Nyelv váltása
 linearIssueLink.assignee: Felelős
@@ -351,10 +365,12 @@ preview.web.saveComment: Mentés
 preview.web.tryAgain: Próbáld újra
 preview.web.unknownError: ismeretlen hiba
 profiles.actions: Műveletek
+profiles.allProfiles: Összes profil
 profiles.cloneFromNone: Nincs (üres)
 profiles.creating: Létrehozás...
 profiles.default: alapértelmezett
 profiles.defaultBadge: Alapértelmezett
+profiles.deleteTitle: Törli a profilt?
 profiles.displayNameLabel: Megjelenítendő név
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: Modell
@@ -368,10 +384,14 @@ profiles.skillsLabel: Készségek
 profiles.soulSaved: SOUL.md mentve
 profiles.switchToConnection: 'Váltás erre: {0}'
 profiles.switchToProfile: 'Váltás erre: {0}'
+profiles.title: 'profilok: több ügynök'
 promptNotices.desktopCommands.error: 'hiba: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: fut
 promptNotices.desktopCommands.subagentFallback: alügynök
 promptNotices.desktopCommands.unknownError: ismeretlen hiba
+promptNotices.sessionCommands.busy: a munkamenet foglalt — a Hermes még válaszol. Előbb állítsd le az aktuális választ (Stop gomb vagy Ctrl+C a terminálban), majd futtasd a /{0} parancsot.
+promptNotices.sessionCommands.busyCompressing: a munkamenet foglalt — egy /compress fut; futtasd a /{0} parancsot, ha befejeződött.
 promptNotices.sessionCommands.countOne: '{0} várakozó üzenet'
 promptNotices.sessionCommands.countOther: '{0} várakozó üzenet'
 promptNotices.sessionCommands.queued: 'várólistára téve: "{0}"'
@@ -387,6 +407,182 @@ prompts.sudoPlaceholder: sudo jelszó
 prompts.vaultCodeConfirm: Kód megadása
 prompts.vaultCodeSkip: Kihagyás
 prompts.vaultCodeTitle: 'Ellenőrző kód: {0}'
+redesign.agentCapability.tools.otherKeys: Egyéb
+redesign.agentOverview.actions: Műveletek
+redesign.agentOverview.defaultOption: Alapértelmezett
+redesign.agentOverview.failed: Sikertelen
+redesign.agentOverview.memory: Memória
+redesign.agentOverview.off: Ki
+redesign.agentOverview.plugins: Pluginok
+redesign.agentOverview.pluginsNone: Nincs
+redesign.agentOverview.retry: Újra
+redesign.agentOverview.skills: Skillek
+redesign.agentOverview.tryAgain: Próbáld újra
+redesign.agentOverview.usage: Használat
+redesign.agentOverview.voice: Hang
+redesign.agentOverview.workspace: Munkaterület
+redesign.agentSettings.connected: Csatlakozva
+redesign.agentSettings.disconnected: Lekapcsolva
+redesign.agentSettings.history: Előzmények
+redesign.agentSettings.memory: Memória
+redesign.agentSettings.model: Modell
+redesign.agentSettings.overview: Áttekintés
+redesign.agentSettings.provider: Szolgáltató
+redesign.agentSettings.retry: Újra
+redesign.agentSettings.skills: Skillek
+redesign.agentSettings.tools: Eszközök
+redesign.agentSettings.voice: Hang
+redesign.agentSettingsEditor.general: Általános
+redesign.agentSettingsEditor.generalPage.profile: Fájlok
+redesign.agentSettingsEditor.voiceGroups.conversation: Beszélgetés
+redesign.agentSettingsLayout.groups.memory: Memória
+redesign.agentSettingsLayout.rows.context.engine.0: Kontextusmotor
+redesign.agentSettingsLayout.rows.memory.provider.0: Memória-szolgáltató
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: Felhasználói profil
+redesign.appearanceAdvanced.groups.chat: Csevegés
+redesign.appearanceAdvanced.toolCalls.0: Eszközhívások
+redesign.appearanceOverview.defaultBadge: Alapértelmezett
+redesign.appearanceTheme.sidebarViews.cards.0: Alapértelmezett
+redesign.catalog.artifacts.colSession: Csevegés
+redesign.catalog.commandCenter.nav.artifacts.title: Könyvtár
+redesign.catalog.commandCenter.nav.newChat.title: Új csevegés
+redesign.catalog.commandCenter.providerSessions: Csevegések
+redesign.catalog.commandCenter.sections.sessions: Csevegések
+redesign.catalog.commandCenter.statSessions: Csevegések
+redesign.catalog.common.bots: Ügynökök
+redesign.catalog.keybinds.actions.session.new: Új csevegés
+redesign.catalog.keybinds.categories.profiles: Ügynökök
+redesign.catalog.keybinds.categories.session: Csevegés
+redesign.catalog.profiles.title: Ügynökök
+redesign.catalog.promptNotices.desktopCommands.historyHermes: Ügynök
+redesign.catalog.settings.backup.replaces.0: Memória
+redesign.catalog.settings.backup.replaces.2: Skillek
+redesign.catalog.settings.nav.sessions: Csevegések
+redesign.catalog.sidebar.filter.profile: Ügynök
+redesign.catalog.sidebar.nav.artifacts: Könyvtár
+redesign.catalog.sidebar.nav.new-session: Új csevegés
+redesign.catalog.sidebar.sessions: Csevegések
+redesign.catalog.sidebar.showSessions: Csevegések megjelenítése
+redesign.catalog.skills.openAgentSettings: Ügynök beállításai
+redesign.chatItems.close: Bezárás
+redesign.chatItems.tabs.all: Összes
+redesign.chatItems.tabs.artifacts: Könyvtár
+redesign.chatItems.tabs.files: Fájlok
+redesign.cloudMachines.disconnect: Lecsatlakozás
+redesign.cloudMachines.disconnected: Lekapcsolva
+redesign.cloudMachines.reconnect: Újracsatlakozás
+redesign.cloudMachines.refresh: Frissítés
+redesign.cloudMachines.retry: Próbáld újra
+redesign.cloudMachines.status.error: Hiba
+redesign.cloudMachines.status.running: Futtatás
+redesign.cloudMachines.status.starting: Indul
+redesign.cloudMachines.status.stopped: Leállítva
+redesign.connections.badges.off: Ki
+redesign.connections.card.add: Hozzáadás
+redesign.connections.card.connect: Csatlakozás
+redesign.connections.card.connected: Csatlakozva
+redesign.connections.card.disconnect: Lecsatlakozás
+redesign.connections.card.reconnect: Újracsatlakozás
+redesign.connections.card.remove: Eltávolítás
+redesign.connections.card.rename: Átnevezés
+redesign.connections.disconnect.cancel: Mégse
+redesign.connections.disconnect.confirm: Lecsatlakozás
+redesign.connections.disconnect.title: '{0} leválasztása?'
+redesign.connections.errors.dismiss: Bezárás
+redesign.connections.errors.tryAgain: Próbáld újra
+redesign.connections.filters.all: Összes
+redesign.connections.filters.button: Szűrők
+redesign.connections.filters.categories: Kategóriák
+redesign.connections.filters.categoryChipLabel: Kategória
+redesign.connections.filters.close: Bezárás
+redesign.connections.filters.status: Állapot
+redesign.connections.filters.statusAny: Összes
+redesign.connections.filters.statusChipLabel: Állapot
+redesign.connections.filters.statusConnected: Csatlakozva
+redesign.connections.filters.title: Szűrők
+redesign.connections.provider.models: Modellek
+redesign.connections.removeAccount.cancel: Mégse
+redesign.connections.removeAccount.confirm: Eltávolítás
+redesign.connections.sections.connected: Csatlakozva
+redesign.connections.sheet.close: Bezárás
+redesign.connections.sheet.connected: Csatlakozva
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: Eszközök
+redesign.connections.toolFilters.all: Összes
+redesign.connections.toolFilters.close: Bezárás
+redesign.connections.toolFilters.status: Állapot
+redesign.connections.tools.filter: Szűrők
+redesign.connections.tools.off: Ki
+redesign.designSystem.groups.actions: Műveletek
+redesign.designSystem.preview: Előnézet
+redesign.designSystem.tokens: Tokenek
+redesign.discovery.classicNames.profiles: 'profilok: több ügynök'
+redesign.discovery.classicNames.sessions: Munkamenetek
+redesign.discovery.renameItem.action: Megnyitás
+redesign.discovery.routineResult.action: Megnyitás
+redesign.discovery.tray.dismiss: Bezárás
+redesign.discovery.updateItem.action: Frissítés
+redesign.firstTime.checkIn.dismiss: Bezárás
+redesign.firstTime.checkIn.open: Megnyitás
+redesign.firstTime.developerView.notNow: Most nem
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: Próbáld újra
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: Vissza
+redesign.firstTime.splash.webApp.dismiss: Bezárás
+redesign.firstTime.tray.checkIn.action: Megnyitás
+redesign.firstTime.tray.meet.action: Megnyitás
+redesign.hiddenAgent.failed: Sikertelen
+redesign.hiddenAgent.running: Futtatás
+redesign.hiddenAgent.show: Megjelenítés
+redesign.library.close: Bezárás
+redesign.library.columns.chat: Csevegés
+redesign.library.columns.name: Név
+redesign.library.columns.path: Útvonal
+redesign.library.meta.chat: Csevegés
+redesign.library.meta.created: Létrehozva
+redesign.library.meta.path: Útvonal
+redesign.library.nextPage: Következő oldal
+redesign.library.previousPage: Előző oldal
+redesign.library.refresh: Frissítés
+redesign.library.retry: Próbáld újra
+redesign.library.tabs.all: Összes
+redesign.library.tabs.file: Fájlok
+redesign.machineVersions.update: Frissítés
+redesign.machineVersions.updateAll: Összes frissítése
+redesign.portalProjects.creating: Létrehozás…
+redesign.portalProjects.importDismiss: Bezárás
+redesign.portalProjects.nameLabel: Név
+redesign.portalProjects.newChat: Új csevegés
+redesign.routines.actions.delete: Törlés
+redesign.routines.actions.retry: Újra
+redesign.routines.agent: Ügynök
+redesign.routines.frequencies.once: Egyszer
+redesign.routines.groups.finished: Befejezve
+redesign.routines.groups.scheduled: Ütemezett
+redesign.routines.model: Modell
+redesign.routines.name: Név
+redesign.routines.optional: (opcionális)
+redesign.routines.runChips.failed: Sikertelen
+redesign.routines.runChips.running: Futtatás
+redesign.routines.runChips.stopped: Leállítva
+redesign.routines.runs: Futási előzmények
+redesign.routines.status.failed: Sikertelen
+redesign.routines.status.finished: Befejezve
+redesign.routines.status.running: Futtatás
+redesign.routines.templateCategories.daily: Naponta
+redesign.routines.templateCategories.general: Általános
+redesign.routines.templateCategories.weekly: Hetente
+redesign.settingsHome.sections.models.title: Modellek
+redesign.settingsNavigation.agentSettings: Ügynök beállításai
+redesign.settingsNavigation.models: Modellek
+redesign.settingsPages.archive: Archiválás
+redesign.settingsPages.configuration.title: Konfiguráció
+redesign.settingsPages.messaging.reconnect: Újracsatlakozás
+redesign.settingsPages.schedules.scheduled: Ütemezett
+redesign.usageStats.dialog.notNow: Most nem
+redesign.usageStats.tray.clear: Törlés
+redesign.voiceKinds.ready: Indulásra kész
 rightSidebar.terminal: Terminál
 rightSidebar.tryAgain: Próbáld újra
 sendDiagnostics.cancel: Mégse
@@ -405,6 +601,8 @@ settings.appearance.redesign.toolViewTitle: Eszközhívások
 settings.appearance.themeTitle: Téma
 settings.appearance.translucencyModeClear: Törlés
 settings.backup.cancel: Mégse
+settings.backup.replaces.0: Memória
+settings.backup.replaces.2: Skillek
 settings.backup.retry: Újra
 settings.billing.amountValidation.greaterThanThreshold: A feltöltési célösszegnek nagyobbnak kell lennie a küszöbnél.
 settings.billing.autoReload.cancel: Mégse
@@ -517,6 +715,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: Eszközök
 settings.nav.mcp: MCP
 settings.nav.plugins: Bővítmények
+settings.nav.sessions: Munkamenetek
 settings.nav.system: Rendszer
 settings.nav.usage: Használat
 settings.notifications.completionSoundPreview: Előnézet
@@ -528,6 +727,7 @@ settings.personalities.description: Leírás
 settings.personalities.name: Név
 settings.personalities.save: Mentés
 settings.personalities.systemPrompt: Rendszerprompt
+settings.pluginPages.agentSettings: Ügynök beállításai
 settings.plugins.failed: sikertelen
 settings.plugins.installModal.install: Telepítés
 settings.plugins.installModal.installing: Telepítés…
@@ -578,9 +778,11 @@ settings.vault.sources.statusUnlocked: Feloldva
 shell.approvalMode.off: Ki
 shell.gatewayMenu.connected: Csatlakoztatva
 shell.gatewayMenu.disconnected: Lekapcsolva
+shell.gatewayMenu.gateway: Átjáró
 shell.modelMenu.usageUnavailable: A használat átmenetileg nem elérhető
 shell.modelOptions.options: Lehetőségek
 shell.modelOptions.thinking: Gondolkodás
+shell.statusbar.agents: Ügynökök
 shell.statusbar.compressions: 'Tömörítések: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: 'visszaáll: {0}'
 shell.statusbar.contextUsagePanel.categories.conversation: Beszélgetés
@@ -591,9 +793,11 @@ shell.statusbar.contextUsagePanel.categories.skills: Készségek
 shell.statusbar.contextUsagePanel.categories.subagent_definitions: Alügynök-definíciók
 shell.statusbar.contextUsagePanel.categories.system_prompt: Rendszerprompt
 shell.statusbar.contextUsagePanel.categories.tool_definitions: Eszközdefiníciók
+shell.statusbar.gateway: Átjáró
 shell.statusbar.gatewayConnecting: csatlakozás
 shell.statusbar.gatewayReady: kész
 shell.statusbar.gatewayRestarting: újraindítás…
+shell.statusbar.gatewayTitle: Átjáró
 shell.statusbar.modelNone: nincs
 shell.statusbar.providerModelTitle: '{0} · {1}'
 shell.statusbar.resetStatusbar: Visszaállítás alapértelmezettre
@@ -618,6 +822,8 @@ sidebar.gatewayGroups.aliasLabel: Megjelenítendő név
 sidebar.loading: Betöltés…
 sidebar.logs: Naplók
 sidebar.nav.messaging: Üzenetküldés
+sidebar.noSessions: Még nincsenek munkamenetek
+sidebar.projectEmpty: Még nincsenek munkamenetek
 sidebar.projects.create: Létrehozás
 sidebar.projects.lowDiskCreating: Létrehozás…
 sidebar.projects.lowDiskFree: Ingyenes
@@ -626,12 +832,16 @@ sidebar.projects.menuDelete: Törlés
 sidebar.projects.removeFolder: Eltávolítás
 sidebar.projects.removeFromSidebar: Elrejtés az oldalsávról
 sidebar.row.archive: Archiválás
+sidebar.row.deleteTitle: Törli a munkamenetet?
+sidebar.row.deleted: Munkamenet törölve
 sidebar.row.renamed: Átnevezve
 sidebar.row.rollupRunning: '{0} fut'
 sidebar.row.statusBackgroundSimple: Fut
 sidebar.row.statusDelegatingSimple: '{0} fut'
 sidebar.row.taskStatusDone: Kész
 sidebar.row.taskStatusRunning: Fut
+sidebar.row.untitledPlaceholder: Cím nélküli munkamenet
+sidebar.sessions: Munkamenetek
 sidebar.statusDivider.done: Kész
 sidebar.terminal: Terminál
 simplifiedAgents.agents: Ügynökök
@@ -670,6 +880,7 @@ starmap.filterAll: Összes
 starmap.loading: Betöltés…
 starmap.memory: Memória
 starmap.refresh: Frissítés
+statusStack.agents: Ügynökök
 statusStack.coding.close: Bezárás
 statusStack.coding.scopeLastTurn: Utolsó kör
 statusStack.coding.staged: Stage-elt

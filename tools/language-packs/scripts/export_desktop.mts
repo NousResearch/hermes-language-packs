@@ -1,23 +1,33 @@
 /**
- * Export Desktop locale packs (`<lang>.desktop.yaml`) from hermes-agent's bundled Desktop TS catalogs.
+ * Export Desktop locale packs (`<lang>.desktop.yaml`) from hermes-agent's Desktop TS sources.
  *
- * Run from `<core>/apps/desktop` so its tsconfig path aliases resolve:
+ * Run from `<core>/apps/desktop` so its tsconfig path aliases and node_modules resolve:
  *
  *   cd <core>/apps/desktop && npx tsx <pack>/tools/language-packs/scripts/export_desktop.mts \
- *     --core <core> --out <pack>/locales [--langs de fr ...]
+ *     --core <core> --out <dir> [--langs de fr ...]
  *
- * Output is a flat `dotted.key: "text"` map of strings only (JSON-quoted scalars, valid YAML).
- * Rules:
- *  - only keys whose text differs from English are written (the rest falls back to English);
- *  - a function leaf is written as a positional `{0}`/`{1}` template only when it is a pure
- *    template: probing with numbers (0, 1, 2, 5) must give the same text as the `{i}` render.
- *    Plural/conditional functions are skipped and keep the bundled function (or English);
- *  - keys the redesigned shell's wording overlay touches (this locale's or English's) are skipped:
- *    pack strings win over both shells, so exporting them would undo the redesign wording;
- *  - a language with no bundled Desktop catalog gets an empty map (nothing to export).
+ * Desktop compiles only English in; each former bundled language keeps its sources on disk as this
+ * exporter's input: `src/i18n/<lang>.ts` (export `<camelLang>`), `src/i18n/redesign/<lang>.ts`
+ * (export `<camelLang>Redesign`) and the `<lang>` dictionary of every redesign copy module. A core
+ * that still bundles the language (`TRANSLATIONS[lang]`, `REDESIGN_OVERLAYS[lang]`) is read the
+ * same way. Output is a flat `"dotted.key": "text"` map of strings (JSON-quoted, valid YAML), in
+ * three layers that mirror how Desktop resolves a pack (`registry.ts`, `redesign-copy.ts`):
+ *
+ *  - `<key>`: the classic catalog, in both shells. Only text that differs from English is written;
+ *  - `redesign.catalog.<key>`: this language's redesign wording, layered over `<key>` in the
+ *    redesigned shell only. Written where it differs from what renders below it there: this pack's
+ *    `<key>`, else the English redesign wording, else English;
+ *  - `redesign.<namespace>.<key>`: the redesign copy modules (`redesign-copy-keys.ts`), where the
+ *    language's dictionary differs from English.
+ *
+ * A function leaf is written as a positional `{0}`/`{1}` template only when it is a pure template:
+ * probing with numbers (0, 1, 2, 5) must give the same text as the `{i}` render. Plural and
+ * conditional functions are skipped (counted as `dynamicSkipped`) and render English. A language
+ * with no Desktop sources gets an empty map. `scripts/regenerate_desktop.py` merges the output into
+ * the pack; this script only writes `<dir>/<lang>.desktop.yaml` and prints per-language counts.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { register } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -68,7 +78,7 @@ function leaves(tree: unknown, prefix = '', out = new Map<string, unknown>()): M
     tree.forEach((v, i) => leaves(v, `${prefix}${i}.`, out))
   } else if (isTree(tree)) {
     for (const [k, v] of Object.entries(tree)) leaves(v, `${prefix}${k}.`, out)
-  } else {
+  } else if (prefix) {
     out.set(prefix.slice(0, -1), tree)
   }
   return out
@@ -94,37 +104,67 @@ const outDir = resolve(arg('--out') ?? '.')
 const langs = argList('--langs') ?? LANGS
 const i18n = join(core, 'apps/desktop/src/i18n')
 const load = (p: string) => import(pathToFileURL(join(i18n, p)).href)
+const camel = (lang: string) => lang.replace(/-(\w)/g, (_, c: string) => c.toUpperCase())
+
+/** Export `name` of `src/i18n/<path>`, or undefined when the file is gone. */
+async function source(path: string, name: string): Promise<unknown> {
+  return existsSync(join(i18n, path)) ? (await load(path))[name] : undefined
+}
 
 const { TRANSLATIONS } = await load('catalog.ts')
 const { REDESIGN_OVERLAYS } = await load('redesign/index.ts')
+const { enRedesign } = await load('redesign/en.ts')
+const { REDESIGN_COPY_MODULES } = await load('redesign-copy-keys.ts')
 const english = leaves(TRANSLATIONS.en)
-const redesignEn = new Set(leaves(REDESIGN_OVERLAYS.en).keys())
+const englishRedesign = leaves(enRedesign)
 
 mkdirSync(outDir, { recursive: true })
 const report: Record<string, Record<string, number>> = {}
 
 for (const lang of langs) {
-  const catalog = TRANSLATIONS[lang]
-  const skip = new Set([...redesignEn, ...(catalog ? leaves(REDESIGN_OVERLAYS[lang]).keys() : [])])
-  const lines: string[] = []
-  const stats = { written: 0, sameAsEnglish: 0, dynamicSkipped: 0, redesignSkipped: 0 }
+  const catalog = lang === 'en' ? undefined : (TRANSLATIONS[lang] ?? (await source(`${lang}.ts`, camel(lang))))
+  const overlay = catalog && (REDESIGN_OVERLAYS[lang] ?? (await source(`redesign/${lang}.ts`, `${camel(lang)}Redesign`)))
+  const pack = new Map<string, string>()
+  const stats = { classic: 0, redesignCatalog: 0, redesignCopy: 0, sameAsEnglish: 0, dynamicSkipped: 0 }
 
   for (const [key, value] of catalog ? leaves(catalog) : []) {
     const en = english.get(key)
     if (en === undefined) continue
-    if (skip.has(key)) { stats.redesignSkipped++; continue }
     const text = asText(value)
     if (text === null) { if (value !== en) stats.dynamicSkipped++; continue }
     if (value === en || text === asText(en)) { stats.sameAsEnglish++; continue }
-    lines.push(`${key}: ${JSON.stringify(text)}`)
-    stats.written++
+    pack.set(key, text)
+    stats.classic++
   }
 
-  lines.sort()
-  const header = catalog
-    ? `# Generated by tools/language-packs/scripts/export_desktop.mts from apps/desktop/src/i18n. Do not edit by hand.\n`
-    : `# Generated by tools/language-packs/scripts/export_desktop.mts: hermes-agent bundles no Desktop catalog for ${lang} yet.\n`
-  writeFileSync(join(outDir, `${lang}.desktop.yaml`), header + (lines.length ? lines.join('\n') + '\n' : '{}\n'))
+  for (const [key, value] of overlay ? leaves(overlay) : []) {
+    const en = english.get(key)
+    if (en === undefined) continue
+    const text = asText(value)
+    if (text === null) { stats.dynamicSkipped++; continue }
+    if (text === (pack.get(key) ?? asText(englishRedesign.get(key) ?? en))) continue
+    pack.set(`redesign.catalog.${key}`, text)
+    stats.redesignCatalog++
+  }
+
+  // A copy module resolves its own dictionary only for a bundled locale: mark this language bundled
+  // in this process so `mod(lang)` returns that dictionary instead of English.
+  if (catalog && !Object.hasOwn(TRANSLATIONS, lang)) TRANSLATIONS[lang] = catalog
+  for (const mod of catalog ? REDESIGN_COPY_MODULES : []) {
+    const en = leaves(mod.english)
+    for (const [key, value] of leaves(mod(lang))) {
+      const base = en.get(key)
+      if (base === undefined) continue
+      const text = asText(value)
+      if (text === null) { if (value !== base) stats.dynamicSkipped++; continue }
+      if (value === base || text === asText(base)) continue
+      pack.set(`redesign.${mod.namespace}.${key}`, text)
+      stats.redesignCopy++
+    }
+  }
+
+  const lines = [...pack.keys()].sort().map(key => `${JSON.stringify(key)}: ${JSON.stringify(pack.get(key))}`)
+  writeFileSync(join(outDir, `${lang}.desktop.yaml`), lines.length ? lines.join('\n') + '\n' : '{}\n')
   report[lang] = stats
 }
 

@@ -11,6 +11,7 @@ artifactCard.open: Oscail
 artifactPreview.latest: An ceann is déanaí
 artifacts.chat: Comhrá
 artifacts.colLocationFile: Cosán
+artifacts.colSession: Seisiún
 artifacts.colTitleFile: Ainm
 artifacts.itemsFile: comhaid
 artifacts.itemsImage: íomhánna
@@ -18,6 +19,7 @@ artifacts.kindFile: comhaid
 artifacts.kindImage: íomhá
 artifacts.tabAll: Gach rud
 artifacts.tabFiles: Comhaid
+assistant.approval.allowSession: Ceadaigh don seisiún seo
 assistant.approval.alwaysAllow: Ceadaigh i gcónaí
 assistant.approval.deny: Diúltaigh
 assistant.approval.reconnect: Athcheangail
@@ -61,6 +63,7 @@ assistant.tool.statusRunning: Ag rith
 assistant.tool.titles.browser_click.pendingAction: ag cliceáil
 assistant.tool.titles.browser_type.pendingAction: ag clóscríobh
 assistant.tool.titles.clarify.pendingAction: ag fiafraí
+assistant.tool.titles.cronjob.pendingAction: ag sceidealú
 assistant.tool.titles.edit_file.pendingAction: ag cur in eagar
 assistant.tool.titles.image_generate.pending: ag giniúint íomhá
 assistant.tool.titles.read_file.pendingAction: ag léamh
@@ -92,6 +95,7 @@ commandCenter.actionFailed: theip
 commandCenter.actionRunning: ag rith
 commandCenter.agentLabel: Gníomhaire
 commandCenter.back: Siar
+commandCenter.deleteSession: Scrios an seisiún
 commandCenter.generatePet.retry: Bain triail eile as
 commandCenter.installTheme.install: Suiteáil
 commandCenter.logLevel: Leibhéal
@@ -104,11 +108,14 @@ commandCenter.nav.messaging.title: Teachtaireachtaí
 commandCenter.pets.title: Peataí
 commandCenter.pets.turnOff: Cas as
 commandCenter.pets.turnOn: Cas air
+commandCenter.providerSessions: Seisiúin
 commandCenter.refresh: Athnuaigh
 commandCenter.retry: Bain triail eile as
+commandCenter.sections.sessions: Seisiúin
 commandCenter.sections.system: Córas
 commandCenter.sections.usage: Úsáid
 commandCenter.statApiCalls: glaonna API
+commandCenter.statSessions: Seisiúin
 commandCenter.status: Stádas
 commandCenter.updateHermes: Nuashonraigh Hermes
 commandCenter.versionLabel: Leagan
@@ -143,15 +150,19 @@ common.skip: Scipeáil
 common.update: Nuashonraigh
 composer.commandDescs./agents: Taispeáin gníomhairí gníomhacha agus tascanna atá ag rith
 composer.commandDescs./approvals: Taispeáin nó socraigh an mód buan ceadaithe d'orduithe contúirteacha
+composer.commandDescs./bg: Rith leid i seisiún cúlra ar leith
 composer.commandDescs./blueprint: Socraigh uathoibriú ó theimpléad gormchló
 composer.commandDescs./bundles: Liostáil cuachta scileanna (ailiasanna /<name> do scileanna iomadúla)
+composer.commandDescs./clear: tosaigh seisiún nua
 composer.commandDescs./context: Taispeáin amharc mionsonraithe ar fhuinneog an chomhthéacs le tomhsaire úsáide, miondealú catagóirí, staitisticí dlúthaithe agus tréchur
 composer.commandDescs./copy: cóipeáil an roghnú nó an teachtaireacht chúntóra is déanaí
 composer.commandDescs./debug: 'Tuarascáil dhífhabhtaithe (leaganacha, eochracha cumraíochta, comhaireamh earráidí; gan téacs loga): taispeántar an fógra príobháideachta ar dtús; roinneann /debug upload naisc'
 composer.commandDescs./details: rialaigh leibhéal sonraí na traschríbhinne
 composer.commandDescs./diff: Taispeáin athruithe git san eolaire oibre
+composer.commandDescs./goal: Socraigh sprioc sheasta a n-oibríonn Hermes uirthi thar shealanna go dtí go mbaintear amach í
 composer.commandDescs./init: Gin nó nuashonraigh treoracha tionscadail AGENTS.md ó scanadh an stóir
 composer.commandDescs./learn: Foghlaim scil in-athúsáidte ó rud ar bith a chuireann tú síos (eolairí, URLanna, an comhrá seo, nótaí)
+composer.commandDescs./loop: Athrith leid ar eatramh athfhillteach sa seisiún seo
 composer.commandDescs./memory: Athbhreithnigh scríobhanna cuimhne atá ag fanacht / scoránaigh geata an cheadaithe
 composer.commandDescs./moa: Rith leid amháin tríd an réamhshocrú Mixture of Agents, ansin aischuir do shamhail
 composer.commandDescs./palette: Oscail an pailéad orduithe doiléir (Ctrl+P freisin)
@@ -170,6 +181,7 @@ composer.commandDescs./steer: Instealladh teachtaireacht tar éis an chéad ghla
 composer.commandDescs./suggestions: Athbhreithnigh uathoibrithe molta (glac/dífhostaigh)
 composer.commandDescs./timestamps: Scoránaigh stampaí ama [HH:MM] ar theachtaireachtaí agus /history
 composer.commandDescs./tools: 'Bainistigh uirlisí: /tools [list|disable|enable] [name...]'
+composer.commandDescs./topic: Cumasaigh nó scrúdaigh seisiúin topaice i gcomhráite príobháideacha Telegram
 composer.commandDescs./undo: Téigh siar N seal úsáideora agus athleid (réamhshocrú 1)
 composer.commandDescs./usage: Taispeáin úsáid comharthaí agus teorainneacha ráta; fuasclaíonn `reset` athshocrú teorann Codex bainc
 composer.commandDescs./version: Taispeáin leagan Hermes Agent
@@ -273,6 +285,8 @@ install.stageStates.failed: Theip
 install.stageStates.succeeded: Críochnaithe
 keybinds.actions.nav.back: Téigh siar
 keybinds.categories.navigation: Nascleanúint
+keybinds.categories.profiles: 'próifílí : il-agents'
+keybinds.categories.session: Seisiún
 keybinds.clear: Glan
 language.switchTo: Athraigh teanga
 linearIssueLink.assignee: Sannaí
@@ -351,10 +365,12 @@ preview.web.saveComment: Sábháil
 preview.web.tryAgain: Bain triail eile as
 preview.web.unknownError: earráid anaithnid
 profiles.actions: Gníomhartha
+profiles.allProfiles: Gach profile
 profiles.cloneFromNone: Dada (folamh)
 profiles.creating: Á chruthú...
 profiles.default: réamhshocraithe
 profiles.defaultBadge: Réamhshocrú
+profiles.deleteTitle: Scrios an phróifíl?
 profiles.displayNameLabel: Ainm taispeána
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: Samhail
@@ -368,10 +384,14 @@ profiles.skillsLabel: Scileanna
 profiles.soulSaved: SOUL.md sábháilte
 profiles.switchToConnection: Athraigh go {0}
 profiles.switchToProfile: Athraigh go {0}
+profiles.title: 'próifílí : il-agents'
 promptNotices.desktopCommands.error: 'earráid: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: ag rith
 promptNotices.desktopCommands.subagentFallback: fo-ghníomhaire
 promptNotices.desktopCommands.unknownError: earráid anaithnid
+promptNotices.sessionCommands.busy: seisiún gnóthach — tá Hermes fós ag freagairt. Stop an freagra reatha ar dtús (cnaipe Stop, nó Ctrl+C i dteirminéal), ansin rith /{0}.
+promptNotices.sessionCommands.busyCompressing: seisiún gnóthach — tá /compress ar siúl; rith /{0} nuair a bheidh sé críochnaithe.
 promptNotices.sessionCommands.countOne: '{0} theachtaireacht sa scuaine'
 promptNotices.sessionCommands.countOther: '{0} teachtaireacht sa scuaine'
 promptNotices.sessionCommands.queued: 'sa scuaine: "{0}"'
@@ -387,6 +407,180 @@ prompts.sudoPlaceholder: pasfhocal sudo
 prompts.vaultCodeConfirm: Cuir isteach cód
 prompts.vaultCodeSkip: Scipeáil
 prompts.vaultCodeTitle: Cód fíoraithe do {0}
+redesign.agentCapability.tools.otherKeys: Eile
+redesign.agentOverview.actions: Gníomhartha
+redesign.agentOverview.defaultOption: Réamhshocrú
+redesign.agentOverview.failed: Theip
+redesign.agentOverview.memory: Cuimhne
+redesign.agentOverview.off: As
+redesign.agentOverview.plugins: Breiseáin
+redesign.agentOverview.pluginsNone: Gan aon cheann
+redesign.agentOverview.retry: Bain triail eile as
+redesign.agentOverview.skills: Scileanna
+redesign.agentOverview.tryAgain: Bain triail eile as
+redesign.agentOverview.usage: Úsáid
+redesign.agentOverview.voice: Guth
+redesign.agentSettings.connected: Ceangailte
+redesign.agentSettings.disconnected: Dícheangailte
+redesign.agentSettings.history: Stair
+redesign.agentSettings.memory: Cuimhne
+redesign.agentSettings.model: Samhail
+redesign.agentSettings.overview: Forbhreathnú
+redesign.agentSettings.provider: Soláthraí
+redesign.agentSettings.retry: Bain triail eile as
+redesign.agentSettings.skills: Scileanna
+redesign.agentSettings.tools: Uirlisí
+redesign.agentSettings.voice: Guth
+redesign.agentSettingsEditor.general: Ginearálta
+redesign.agentSettingsEditor.generalPage.profile: Comhaid
+redesign.agentSettingsEditor.voiceGroups.conversation: Comhrá
+redesign.agentSettingsLayout.groups.memory: Cuimhne
+redesign.agentSettingsLayout.rows.context.engine.0: Inneall comhthéacs
+redesign.agentSettingsLayout.rows.memory.provider.0: Soláthraí cuimhne
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: Próifíl úsáideora
+redesign.appearanceAdvanced.groups.chat: Comhrá
+redesign.appearanceAdvanced.toolCalls.0: Glaonna uirlise
+redesign.appearanceOverview.defaultBadge: Réamhshocrú
+redesign.appearanceTheme.sidebarViews.cards.0: Réamhshocrú
+redesign.catalog.artifacts.colSession: Comhrá
+redesign.catalog.commandCenter.nav.artifacts.title: Leabharlann
+redesign.catalog.commandCenter.nav.newChat.title: Comhrá nua
+redesign.catalog.commandCenter.providerSessions: Comhráite
+redesign.catalog.commandCenter.sections.sessions: Comhráite
+redesign.catalog.commandCenter.statSessions: Comhráite
+redesign.catalog.common.bots: Gníomhairí
+redesign.catalog.keybinds.actions.session.new: Comhrá nua
+redesign.catalog.keybinds.categories.profiles: Gníomhairí
+redesign.catalog.keybinds.categories.session: Comhrá
+redesign.catalog.profiles.title: Gníomhairí
+redesign.catalog.promptNotices.desktopCommands.historyHermes: Gníomhaire
+redesign.catalog.settings.backup.replaces.0: Cuimhne
+redesign.catalog.settings.backup.replaces.2: Scileanna
+redesign.catalog.settings.nav.sessions: Comhráite
+redesign.catalog.sidebar.filter.profile: Gníomhaire
+redesign.catalog.sidebar.nav.artifacts: Leabharlann
+redesign.catalog.sidebar.nav.new-session: Comhrá nua
+redesign.catalog.sidebar.sessions: Comhráite
+redesign.catalog.sidebar.showSessions: Taispeáin comhráite
+redesign.catalog.skills.openAgentSettings: Socruithe gníomhaire
+redesign.chatItems.close: Dún
+redesign.chatItems.tabs.all: Gach rud
+redesign.chatItems.tabs.artifacts: Leabharlann
+redesign.chatItems.tabs.files: Comhaid
+redesign.cloudMachines.disconnect: Dícheangail
+redesign.cloudMachines.disconnected: Dícheangailte
+redesign.cloudMachines.reconnect: Athcheangail
+redesign.cloudMachines.refresh: Athnuaigh
+redesign.cloudMachines.retry: Bain triail eile as
+redesign.cloudMachines.status.error: Earráid
+redesign.cloudMachines.status.running: ag rith
+redesign.cloudMachines.status.starting: Ag tosú
+redesign.cloudMachines.status.stopped: Stoptha
+redesign.connections.badges.off: As
+redesign.connections.card.add: Cuir leis
+redesign.connections.card.connect: Ceangail
+redesign.connections.card.connected: Ceangailte
+redesign.connections.card.disconnect: Dícheangail
+redesign.connections.card.reconnect: Athcheangail
+redesign.connections.card.remove: Bain
+redesign.connections.card.rename: Athainmnigh
+redesign.connections.disconnect.cancel: Cealaigh
+redesign.connections.disconnect.confirm: Dícheangail
+redesign.connections.disconnect.title: Dícheangail {0}?
+redesign.connections.errors.dismiss: Ruaig
+redesign.connections.errors.tryAgain: Bain triail eile as
+redesign.connections.filters.all: Gach rud
+redesign.connections.filters.button: Scagairí
+redesign.connections.filters.categories: Catagóirí
+redesign.connections.filters.categoryChipLabel: Catagóir
+redesign.connections.filters.close: Dún
+redesign.connections.filters.status: Stádas
+redesign.connections.filters.statusAny: Gach rud
+redesign.connections.filters.statusChipLabel: Stádas
+redesign.connections.filters.statusConnected: Ceangailte
+redesign.connections.filters.title: Scagairí
+redesign.connections.provider.models: Samhlacha
+redesign.connections.removeAccount.cancel: Cealaigh
+redesign.connections.removeAccount.confirm: Bain
+redesign.connections.sections.connected: Ceangailte
+redesign.connections.sheet.close: Dún
+redesign.connections.sheet.connected: Ceangailte
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: Uirlisí
+redesign.connections.toolFilters.all: Gach rud
+redesign.connections.toolFilters.close: Dún
+redesign.connections.toolFilters.status: Stádas
+redesign.connections.tools.filter: Scagairí
+redesign.connections.tools.off: As
+redesign.designSystem.groups.actions: Gníomhartha
+redesign.designSystem.preview: Réamhamharc
+redesign.discovery.classicNames.profiles: 'próifílí : il-agents'
+redesign.discovery.classicNames.sessions: Seisiúin
+redesign.discovery.renameItem.action: Oscail
+redesign.discovery.routineResult.action: Oscail
+redesign.discovery.tray.dismiss: Ruaig
+redesign.discovery.updateItem.action: Nuashonraigh
+redesign.firstTime.checkIn.dismiss: Ruaig
+redesign.firstTime.checkIn.open: Oscail
+redesign.firstTime.developerView.notNow: Ní anois
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: Bain triail eile as
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: Siar
+redesign.firstTime.splash.webApp.dismiss: Ruaig
+redesign.firstTime.tray.checkIn.action: Oscail
+redesign.firstTime.tray.meet.action: Oscail
+redesign.hiddenAgent.failed: Theip
+redesign.hiddenAgent.running: ag rith
+redesign.hiddenAgent.show: Taispeáin
+redesign.library.close: Dún
+redesign.library.columns.chat: Comhrá
+redesign.library.columns.name: Ainm
+redesign.library.columns.path: Cosán
+redesign.library.meta.chat: Comhrá
+redesign.library.meta.created: Cruthaithe
+redesign.library.meta.path: Cosán
+redesign.library.nextPage: An chéad leathanach eile
+redesign.library.previousPage: Leathanach roimhe seo
+redesign.library.refresh: Athnuaigh
+redesign.library.retry: Bain triail eile as
+redesign.library.tabs.all: Gach rud
+redesign.library.tabs.file: Comhaid
+redesign.machineVersions.update: Nuashonraigh
+redesign.machineVersions.updateAll: Nuashonraigh uile
+redesign.portalProjects.creating: Á chruthú…
+redesign.portalProjects.importDismiss: Ruaig
+redesign.portalProjects.nameLabel: Ainm
+redesign.portalProjects.newChat: Comhrá nua
+redesign.routines.actions.delete: Scrios
+redesign.routines.actions.retry: Bain triail eile as
+redesign.routines.agent: Gníomhaire
+redesign.routines.frequencies.once: Uair amháin
+redesign.routines.groups.finished: Críochnaithe
+redesign.routines.groups.scheduled: Sceidealta
+redesign.routines.model: Samhail
+redesign.routines.name: Ainm
+redesign.routines.optional: (roghnach)
+redesign.routines.runChips.failed: Theip
+redesign.routines.runChips.running: ag rith
+redesign.routines.runChips.stopped: Stoptha
+redesign.routines.runs: Stair na rití
+redesign.routines.status.failed: Theip
+redesign.routines.status.finished: Críochnaithe
+redesign.routines.status.running: ag rith
+redesign.routines.templateCategories.daily: Go laethúil
+redesign.routines.templateCategories.general: Ginearálta
+redesign.routines.templateCategories.weekly: Go seachtainiúil
+redesign.settingsHome.sections.models.title: Samhlacha
+redesign.settingsNavigation.agentSettings: Socruithe gníomhaire
+redesign.settingsNavigation.models: Samhlacha
+redesign.settingsPages.archive: Cartlannaigh
+redesign.settingsPages.configuration.title: Cumraíocht
+redesign.settingsPages.messaging.reconnect: Athcheangail
+redesign.settingsPages.schedules.scheduled: Sceidealta
+redesign.usageStats.dialog.notNow: Ní anois
+redesign.usageStats.tray.clear: Glan
+redesign.voiceKinds.ready: Réidh
 rightSidebar.terminal: Teirminéal
 rightSidebar.tryAgain: Bain triail eile as
 sendDiagnostics.cancel: Cealaigh
@@ -405,6 +599,8 @@ settings.appearance.redesign.toolViewTitle: Glaonna uirlise
 settings.appearance.themeTitle: Téama
 settings.appearance.translucencyModeClear: Glan
 settings.backup.cancel: Cealaigh
+settings.backup.replaces.0: Cuimhne
+settings.backup.replaces.2: Scileanna
 settings.backup.retry: Bain triail eile as
 settings.billing.amountValidation.greaterThanThreshold: Ní mór don mhéid athlíonta a bheith níos mó ná an teorainn.
 settings.billing.autoReload.cancel: Cealaigh
@@ -517,6 +713,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: Uirlisí
 settings.nav.mcp: MCP
 settings.nav.plugins: Breiseáin
+settings.nav.sessions: Seisiúin
 settings.nav.system: Córas
 settings.nav.usage: Úsáid
 settings.notifications.completionSoundPreview: Réamhamharc
@@ -528,6 +725,7 @@ settings.personalities.description: Cur síos
 settings.personalities.name: Ainm
 settings.personalities.save: Sábháil
 settings.personalities.systemPrompt: Leid an chórais
+settings.pluginPages.agentSettings: Socruithe gníomhaire
 settings.plugins.failed: theip
 settings.plugins.installModal.install: Suiteáil
 settings.plugins.installModal.installing: Á shuiteáil…
@@ -580,6 +778,7 @@ shell.gatewayMenu.disconnected: Dícheangailte
 shell.modelMenu.usageUnavailable: Úsáid ar iarraidh go sealadach
 shell.modelOptions.options: Roghanna
 shell.modelOptions.thinking: Ag smaoineamh
+shell.statusbar.agents: Gníomhairí
 shell.statusbar.compressions: 'Dlúthuithe: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: athshocrú i gceann {0}
 shell.statusbar.contextUsagePanel.categories.conversation: Comhrá
@@ -615,6 +814,8 @@ sidebar.gatewayGroups.aliasLabel: Ainm taispeána
 sidebar.loading: Á luchtú…
 sidebar.logs: Logaí
 sidebar.nav.messaging: Teachtaireachtaí
+sidebar.noSessions: Gan seisiúin go fóill
+sidebar.projectEmpty: Gan seisiúin go fóill
 sidebar.projects.create: Cruthaigh
 sidebar.projects.lowDiskCreating: Á chruthú…
 sidebar.projects.lowDiskFree: Saor in aisce
@@ -623,12 +824,16 @@ sidebar.projects.menuDelete: Scrios
 sidebar.projects.removeFolder: Bain
 sidebar.projects.removeFromSidebar: Folaigh ón mbarra taoibh
 sidebar.row.archive: Cartlannaigh
+sidebar.row.deleteTitle: Scrios an seisiún?
+sidebar.row.deleted: Seisiún scriosta
 sidebar.row.renamed: Athainmnithe
 sidebar.row.rollupRunning: '{0} ag rith'
 sidebar.row.statusBackgroundSimple: Ag rith
 sidebar.row.statusDelegatingSimple: '{0} ag rith'
 sidebar.row.taskStatusDone: Críochnaithe
 sidebar.row.taskStatusRunning: Ag rith
+sidebar.row.untitledPlaceholder: Seisiún gan teideal
+sidebar.sessions: Seisiúin
 sidebar.statusDivider.done: Críochnaithe
 sidebar.terminal: Teirminéal
 simplifiedAgents.agents: Gníomhairí
@@ -667,6 +872,7 @@ starmap.filterAll: Gach rud
 starmap.loading: Á luchtú…
 starmap.memory: Cuimhne
 starmap.refresh: Athnuaigh
+statusStack.agents: Gníomhairí
 statusStack.coding.close: Dún
 statusStack.coding.scopeLastTurn: An seal deiridh
 statusStack.coding.staged: Stáitsithe

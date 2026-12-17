@@ -24,6 +24,29 @@ The read-only workflow checks catalogs on Linux, macOS and Windows and previews 
 Nothing in the packs needs a ledger: staleness follows from the English at `.source-sha`, and
 `state/<lang>.json` holds only the keys a person fixed.
 
+## Desktop keys
+
+A `<lang>.desktop.yaml` pack has three layers, all machine-translatable from English:
+
+| Key | Shell | English source |
+| --- | --- | --- |
+| `<key>` | both | `apps/desktop/src/i18n/en.ts` |
+| `redesign.catalog.<key>` | redesigned only, over `<key>` | `apps/desktop/src/i18n/redesign/en.ts` |
+| `redesign.<namespace>.<key>` | redesigned copy modules | each module in `i18n/redesign-copy-keys.ts` |
+
+A former bundled language can also carry `redesign.catalog.<key>` where English has no redesign wording (its own overlay reworded that key). The sync keeps such a string while the English of `<key>` holds, removes it when that English changes, and never translates a missing one: every catalog key would qualify, and Desktop already falls back to `<key>`.
+
+Desktop compiles only English. The former bundled languages (`ar de es fr ja ru zh zh-hant`) keep their TypeScript sources in hermes-agent as exporter input. To refresh the packs from them without a model call:
+
+```bash
+cd ../../../hermes-agent/apps/desktop && npx tsx <pack>/tools/language-packs/scripts/export_desktop.mts --core ../.. --out /tmp/desktop-export
+cd <pack>/tools/language-packs && python scripts/regenerate_desktop.py --core ../../../hermes-agent --ref HEAD --exported /tmp/desktop-export
+```
+
+Exported strings replace the pack's (unless a person fixed them), other pack strings stay, and missing keys reuse the language's translation of the same English. `.source-sha` does not move.
+
+The sync reads the copy modules' English with `bun` from a `git archive` and no `node_modules`. Every third-party import is replaced by an inert stub. A copy module that needs a real package at import time fails the extraction, and the sync stops.
+
 ## Fixing a translation by hand
 
 Edit a catalog at the repository root. From `tools/language-packs`, use the `core:`, `tui:`, `desktop:` or `web:` prefix with the dotted key:
@@ -45,7 +68,7 @@ python -m pytest tests -q
 `scripts/seed.py` is the one-time import of a hermes-agent commit's bundled translations (already done).
 Needs `bun` (the TUI's English is TypeScript) and `pyyaml`.
 
-The default batch is capped at 8 model candidates per language; changed strings take precedence over backfill. Deferred strings remain in English. Use `--langs de ja` only with `--dry-run` so a partial sync cannot advance the shared checkpoint. Remove `--dry-run` only with a dedicated model key. Desktop dynamic wording and redesign overrides, dashboard functions and arrays are not machine translated. Existing data outside the supported templates is retained. The pin step waits for the initial catalog entry and never merges a PR.
+The default batch is capped at 8 model candidates per language; changed strings take precedence over backfill. Deferred strings remain in English. Use `--langs de ja` only with `--dry-run` so a partial sync cannot advance the shared checkpoint. Remove `--dry-run` only with a dedicated model key. Desktop plural/conditional wording, dashboard functions and arrays are not machine translated. Existing data outside the supported templates is retained. The pin step waits for the initial catalog entry and never merges a PR.
 
 ## Model choice
 

@@ -11,6 +11,7 @@ artifactCard.open: Maak oop
 artifactPreview.latest: Jongste
 artifacts.chat: Klets
 artifacts.colLocationFile: Pad
+artifacts.colSession: Sessie
 artifacts.colTitleFile: Naam
 artifacts.itemsFile: lêers
 artifacts.itemsImage: beelde
@@ -18,6 +19,7 @@ artifacts.kindFile: lêer
 artifacts.kindImage: beeld
 artifacts.tabAll: Alles
 artifacts.tabFiles: Lêers
+assistant.approval.allowSession: Laat vir hierdie sessie toe
 assistant.approval.alwaysAllow: Laat altyd toe
 assistant.approval.deny: Weier
 assistant.approval.reconnect: Herverbind
@@ -61,6 +63,7 @@ assistant.tool.statusRunning: Loop
 assistant.tool.titles.browser_click.pendingAction: Klik
 assistant.tool.titles.browser_type.pendingAction: Tik
 assistant.tool.titles.clarify.pendingAction: Vra
+assistant.tool.titles.cronjob.pendingAction: Skeduleer
 assistant.tool.titles.edit_file.pendingAction: Redigeer
 assistant.tool.titles.image_generate.pending: Genereer beeld
 assistant.tool.titles.read_file.pendingAction: Lees
@@ -91,6 +94,7 @@ commandCenter.actionFailed: misluk
 commandCenter.actionRunning: loop
 commandCenter.agentLabel: Agent
 commandCenter.back: Terug
+commandCenter.deleteSession: Skrap sessie
 commandCenter.generatePet.retry: Probeer weer
 commandCenter.installTheme.install: Installeer
 commandCenter.logLevel: Vlak
@@ -103,11 +107,14 @@ commandCenter.nav.messaging.title: Boodskappe
 commandCenter.pets.title: Troeteldiere
 commandCenter.pets.turnOff: Skakel af
 commandCenter.pets.turnOn: Skakel aan
+commandCenter.providerSessions: Sessies
 commandCenter.refresh: Herlaai
 commandCenter.retry: Probeer weer
+commandCenter.sections.sessions: Sessies
 commandCenter.sections.system: Stelsel
 commandCenter.sections.usage: Gebruik
 commandCenter.statApiCalls: API-oproepe
+commandCenter.statSessions: Sessies
 commandCenter.status: Status
 commandCenter.updateHermes: Werk Hermes op
 commandCenter.versionLabel: Weergawe
@@ -142,15 +149,19 @@ common.skip: Slaan oor
 common.update: Dateer op
 composer.commandDescs./agents: Wys aktiewe agente en lopende take
 composer.commandDescs./approvals: Wys of stel die permanente goedkeuringsmodus vir gevaarlike opdragte
+composer.commandDescs./bg: Voer 'n prompt in 'n aparte agtergrondsessie uit
 composer.commandDescs./blueprint: Stel 'n outomatisering op vanuit 'n bloudruk-sjabloon
 composer.commandDescs./bundles: Lys vaardigheidsbundels (aliasse /<name> vir meerdere vaardighede)
+composer.commandDescs./clear: begin 'n nuwe sessie
 composer.commandDescs./context: Wys gedetailleerde konteksvenster-aansig met gebruiksmeter, kategorieverdeling, kompressiestatistieke en deurset
 composer.commandDescs./copy: kopieer die seleksie of die laaste assistentboodskap
 composer.commandDescs./debug: 'Ontfoutverslag (weergawes, konfigurasiesleutels, foutetellings; geen logteks nie): wys eers die privaatheidskennisgewing; /debug upload deel skakels'
 composer.commandDescs./details: beheer die detailvlak van die transkripsie
 composer.commandDescs./diff: Wys git-veranderinge in die werkgids
+composer.commandDescs./goal: Stel 'n staande doelwit waaraan Hermes oor beurte heen werk totdat dit bereik is
 composer.commandDescs./init: Genereer of opdateer AGENTS.md-projekinstruksies uit 'n bewaarplekskandering
 composer.commandDescs./learn: Leer 'n herbruikbare vaardigheid uit enigiets wat jy beskryf (gidse, URL's, hierdie geselsie, notas)
+composer.commandDescs./loop: Voer 'n prompt herhaaldelik met 'n vaste interval in hierdie sessie uit
 composer.commandDescs./memory: Hersien hangende geheueskrywings / wissel die goedkeuringshek
 composer.commandDescs./moa: Voer een prompt deur die verstek Mixture of Agents-voorafinstelling en herstel dan jou model
 composer.commandDescs./palette: Open die vaag-soek-opdragpalet (ook Ctrl+P)
@@ -169,6 +180,7 @@ composer.commandDescs./steer: Voeg 'n boodskap ná die volgende gereedskapsoproe
 composer.commandDescs./suggestions: Hersien voorgestelde outomatiserings (aanvaar/verwerp)
 composer.commandDescs./timestamps: Wissel [HH:MM]-tydstempels op boodskappe en /history
 composer.commandDescs./tools: 'Bestuur gereedskap: /tools [list|disable|enable] [name...]'
+composer.commandDescs./topic: Aktiveer of ondersoek Telegram-DM-onderwerpsessies
 composer.commandDescs./undo: Gaan N gebruikersbeurte terug en vra weer (verstek 1)
 composer.commandDescs./usage: Wys tokengebruik en tariefperke; `reset` los 'n gebankte Codex-limiet-terugstelling in
 composer.commandDescs./version: Wys Hermes Agent-weergawe
@@ -273,6 +285,8 @@ install.stageStates.failed: Misluk
 install.stageStates.succeeded: Klaar
 keybinds.actions.nav.back: Gaan terug
 keybinds.categories.navigation: Navigasie
+keybinds.categories.profiles: 'profiele : multi-agente'
+keybinds.categories.session: Sessie
 keybinds.clear: Vee uit
 language.switchTo: Verander taal
 linearIssueLink.assignee: Toegewysde
@@ -350,10 +364,12 @@ preview.web.saveComment: Stoor
 preview.web.tryAgain: Probeer weer
 preview.web.unknownError: onbekende fout
 profiles.actions: Aksies
+profiles.allProfiles: Alle profiele
 profiles.cloneFromNone: Geen (leeg)
 profiles.creating: Besig om te skep...
 profiles.default: verstek
 profiles.defaultBadge: Verstek
+profiles.deleteTitle: Skrap profiel?
 profiles.displayNameLabel: Vertoonnaam
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: Model
@@ -367,10 +383,14 @@ profiles.skillsLabel: Vaardighede
 profiles.soulSaved: SOUL.md gestoor
 profiles.switchToConnection: Skakel oor na {0}
 profiles.switchToProfile: Skakel oor na {0}
+profiles.title: 'profiele : multi-agente'
 promptNotices.desktopCommands.error: 'fout: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: loop
 promptNotices.desktopCommands.subagentFallback: subagent
 promptNotices.desktopCommands.unknownError: onbekende fout
+promptNotices.sessionCommands.busy: sessie besig — Hermes antwoord nog. Stop eers die huidige antwoord (Stop-knoppie, of Ctrl+C in 'n terminaal), en voer dan /{0} uit.
+promptNotices.sessionCommands.busyCompressing: sessie besig — 'n /compress loop; voer /{0} uit wanneer dit klaar is.
 promptNotices.sessionCommands.countOne: '{0} boodskap in die tou'
 promptNotices.sessionCommands.countOther: '{0} boodskappe in die tou'
 promptNotices.sessionCommands.queued: 'in tou geplaas: "{0}"'
@@ -386,6 +406,178 @@ prompts.sudoPlaceholder: sudo-wagwoord
 prompts.vaultCodeConfirm: Voer kode in
 prompts.vaultCodeSkip: Slaan oor
 prompts.vaultCodeTitle: Verifikasiekode vir {0}
+redesign.agentCapability.tools.otherKeys: Ander
+redesign.agentOverview.actions: Aksies
+redesign.agentOverview.defaultOption: Verstek
+redesign.agentOverview.failed: Misluk
+redesign.agentOverview.memory: Geheue
+redesign.agentOverview.off: Af
+redesign.agentOverview.plugins: Plugins
+redesign.agentOverview.pluginsNone: Geen
+redesign.agentOverview.retry: Probeer weer
+redesign.agentOverview.skills: Vaardighede
+redesign.agentOverview.tryAgain: Probeer weer
+redesign.agentOverview.usage: Gebruik
+redesign.agentOverview.voice: Stem
+redesign.agentOverview.workspace: Werkruimte
+redesign.agentSettings.connected: Verbind
+redesign.agentSettings.disconnected: Ontkoppel
+redesign.agentSettings.history: Geskiedenis
+redesign.agentSettings.memory: Geheue
+redesign.agentSettings.model: Model
+redesign.agentSettings.overview: Oorsig
+redesign.agentSettings.provider: Verskaffer
+redesign.agentSettings.retry: Probeer weer
+redesign.agentSettings.skills: Vaardighede
+redesign.agentSettings.tools: Gereedskap
+redesign.agentSettings.voice: Stem
+redesign.agentSettingsEditor.general: Algemeen
+redesign.agentSettingsEditor.generalPage.profile: Lêers
+redesign.agentSettingsEditor.voiceGroups.conversation: Gesprek
+redesign.agentSettingsLayout.groups.memory: Geheue
+redesign.agentSettingsLayout.rows.context.engine.0: Konteks-enjin
+redesign.agentSettingsLayout.rows.memory.provider.0: Geheueverskaffer
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: Gebruikersprofiel
+redesign.appearanceAdvanced.groups.chat: Klets
+redesign.appearanceAdvanced.toolCalls.0: Gereedskapsoproepe
+redesign.appearanceOverview.defaultBadge: Verstek
+redesign.appearanceTheme.sidebarViews.cards.0: Verstek
+redesign.catalog.artifacts.colSession: Klets
+redesign.catalog.commandCenter.nav.artifacts.title: Biblioteek
+redesign.catalog.commandCenter.nav.newChat.title: Nuwe klets
+redesign.catalog.commandCenter.providerSessions: Geselse
+redesign.catalog.commandCenter.sections.sessions: Geselse
+redesign.catalog.commandCenter.statSessions: Geselse
+redesign.catalog.common.bots: Agente
+redesign.catalog.keybinds.actions.session.new: Nuwe klets
+redesign.catalog.keybinds.categories.profiles: Agente
+redesign.catalog.keybinds.categories.session: Klets
+redesign.catalog.profiles.title: Agente
+redesign.catalog.promptNotices.desktopCommands.historyHermes: Agent
+redesign.catalog.settings.backup.replaces.0: Geheue
+redesign.catalog.settings.backup.replaces.2: Vaardighede
+redesign.catalog.settings.nav.sessions: Geselse
+redesign.catalog.sidebar.filter.profile: Agent
+redesign.catalog.sidebar.nav.artifacts: Biblioteek
+redesign.catalog.sidebar.nav.new-session: Nuwe klets
+redesign.catalog.sidebar.sessions: Geselse
+redesign.catalog.sidebar.showSessions: Wys gesprekke
+redesign.catalog.skills.openAgentSettings: Agent-instellings
+redesign.chatItems.close: Sluit
+redesign.chatItems.tabs.all: Alles
+redesign.chatItems.tabs.artifacts: Biblioteek
+redesign.chatItems.tabs.files: Lêers
+redesign.cloudMachines.disconnect: Ontkoppel
+redesign.cloudMachines.disconnected: Ontkoppel
+redesign.cloudMachines.reconnect: Herverbind
+redesign.cloudMachines.refresh: Herlaai
+redesign.cloudMachines.retry: Probeer weer
+redesign.cloudMachines.status.error: Fout
+redesign.cloudMachines.status.running: Hardloop
+redesign.cloudMachines.status.starting: Begin
+redesign.cloudMachines.status.stopped: Gestop
+redesign.connections.badges.off: Af
+redesign.connections.card.add: Voeg by
+redesign.connections.card.connect: Verbind
+redesign.connections.card.connected: Verbind
+redesign.connections.card.disconnect: Ontkoppel
+redesign.connections.card.reconnect: Herverbind
+redesign.connections.card.remove: Verwyder
+redesign.connections.card.rename: Hernoem
+redesign.connections.disconnect.cancel: Kanselleer
+redesign.connections.disconnect.confirm: Ontkoppel
+redesign.connections.disconnect.title: Ontkoppel {0}?
+redesign.connections.errors.dismiss: Maak toe
+redesign.connections.errors.tryAgain: Probeer weer
+redesign.connections.filters.all: Alles
+redesign.connections.filters.categories: Kategorieë
+redesign.connections.filters.categoryChipLabel: Kategorie
+redesign.connections.filters.close: Sluit
+redesign.connections.filters.status: Status
+redesign.connections.filters.statusAny: Alles
+redesign.connections.filters.statusChipLabel: Status
+redesign.connections.filters.statusConnected: Verbind
+redesign.connections.provider.models: Modelle
+redesign.connections.removeAccount.cancel: Kanselleer
+redesign.connections.removeAccount.confirm: Verwyder
+redesign.connections.sections.connected: Verbind
+redesign.connections.sheet.close: Sluit
+redesign.connections.sheet.connected: Verbind
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: Gereedskap
+redesign.connections.toolFilters.all: Alles
+redesign.connections.toolFilters.close: Sluit
+redesign.connections.toolFilters.status: Status
+redesign.connections.tools.off: Af
+redesign.designSystem.groups.actions: Aksies
+redesign.designSystem.preview: Voorskou
+redesign.discovery.classicNames.profiles: 'profiele : multi-agente'
+redesign.discovery.classicNames.sessions: Sessies
+redesign.discovery.renameItem.action: Maak oop
+redesign.discovery.routineResult.action: Maak oop
+redesign.discovery.tray.dismiss: Maak toe
+redesign.discovery.updateItem.action: Dateer op
+redesign.firstTime.checkIn.dismiss: Maak toe
+redesign.firstTime.checkIn.open: Maak oop
+redesign.firstTime.developerView.notNow: Nie nou nie
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: Probeer weer
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: Terug
+redesign.firstTime.splash.webApp.dismiss: Maak toe
+redesign.firstTime.tray.checkIn.action: Maak oop
+redesign.firstTime.tray.meet.action: Maak oop
+redesign.hiddenAgent.failed: Misluk
+redesign.hiddenAgent.running: Hardloop
+redesign.hiddenAgent.show: Wys
+redesign.library.close: Sluit
+redesign.library.columns.chat: Klets
+redesign.library.columns.name: Naam
+redesign.library.columns.path: Pad
+redesign.library.meta.chat: Klets
+redesign.library.meta.created: Geskep
+redesign.library.meta.path: Pad
+redesign.library.nextPage: Volgende bladsy
+redesign.library.previousPage: Vorige bladsy
+redesign.library.refresh: Herlaai
+redesign.library.retry: Probeer weer
+redesign.library.tabs.all: Alles
+redesign.library.tabs.file: Lêers
+redesign.machineVersions.update: Dateer op
+redesign.machineVersions.updateAll: Werk alles by
+redesign.portalProjects.creating: Word geskep…
+redesign.portalProjects.importDismiss: Maak toe
+redesign.portalProjects.nameLabel: Naam
+redesign.portalProjects.newChat: Nuwe klets
+redesign.routines.actions.delete: Skrap
+redesign.routines.actions.retry: Probeer weer
+redesign.routines.agent: Agent
+redesign.routines.frequencies.once: Een keer
+redesign.routines.groups.finished: Voltooi
+redesign.routines.groups.scheduled: Geskeduleerd
+redesign.routines.model: Model
+redesign.routines.name: Naam
+redesign.routines.optional: (opsioneel)
+redesign.routines.runChips.failed: Misluk
+redesign.routines.runChips.running: Hardloop
+redesign.routines.runChips.stopped: Gestop
+redesign.routines.runs: Uitvoergeskiedenis
+redesign.routines.status.failed: Misluk
+redesign.routines.status.finished: Voltooi
+redesign.routines.status.running: Hardloop
+redesign.routines.templateCategories.daily: Daagliks
+redesign.routines.templateCategories.general: Algemeen
+redesign.routines.templateCategories.weekly: Weekliks
+redesign.settingsHome.sections.models.title: Modelle
+redesign.settingsNavigation.agentSettings: Agent-instellings
+redesign.settingsNavigation.models: Modelle
+redesign.settingsPages.archive: Argiveer
+redesign.settingsPages.configuration.title: Konfigurasie
+redesign.settingsPages.messaging.reconnect: Herverbind
+redesign.settingsPages.schedules.scheduled: Geskeduleerd
+redesign.usageStats.dialog.notNow: Nie nou nie
+redesign.usageStats.tray.clear: Vee uit
+redesign.voiceKinds.ready: Gereed
 rightSidebar.terminal: Terminaal
 rightSidebar.tryAgain: Probeer weer
 sendDiagnostics.cancel: Kanselleer
@@ -404,6 +596,8 @@ settings.appearance.redesign.toolViewTitle: Gereedskapsoproepe
 settings.appearance.themeTitle: Tema
 settings.appearance.translucencyModeClear: Vee uit
 settings.backup.cancel: Kanselleer
+settings.backup.replaces.0: Geheue
+settings.backup.replaces.2: Vaardighede
 settings.backup.retry: Probeer weer
 settings.billing.amountValidation.greaterThanThreshold: Die herlaai-tot-bedrag moet groter as die drempel wees.
 settings.billing.autoReload.cancel: Kanselleer
@@ -516,6 +710,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: Gereedskap
 settings.nav.mcp: MCP
 settings.nav.plugins: Inproppe
+settings.nav.sessions: Sessies
 settings.nav.system: Stelsel
 settings.nav.usage: Gebruik
 settings.notifications.completionSoundPreview: Voorskou
@@ -527,6 +722,7 @@ settings.personalities.description: Beskrywing
 settings.personalities.name: Naam
 settings.personalities.save: Stoor
 settings.personalities.systemPrompt: Stelselprompt
+settings.pluginPages.agentSettings: Agent-instellings
 settings.plugins.failed: misluk
 settings.plugins.installModal.install: Installeer
 settings.plugins.installModal.installing: Installeer tans…
@@ -580,6 +776,7 @@ shell.gatewayMenu.disconnected: Ontkoppel
 shell.modelMenu.usageUnavailable: Gebruik tydelik onbeskikbaar
 shell.modelOptions.options: Opsies
 shell.modelOptions.thinking: Dink
+shell.statusbar.agents: Agente
 shell.statusbar.compressions: 'Saamperserings: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: stel terug oor {0}
 shell.statusbar.contextUsagePanel.categories.conversation: Gesprek
@@ -615,6 +812,8 @@ sidebar.gatewayGroups.aliasLabel: Vertoonnaam
 sidebar.loading: Word gelaai…
 sidebar.logs: Logboeke
 sidebar.nav.messaging: Boodskappe
+sidebar.noSessions: Nog geen sessies nie
+sidebar.projectEmpty: Nog geen sessies nie
 sidebar.projects.create: Skep
 sidebar.projects.lowDiskCreating: Word geskep…
 sidebar.projects.lowDiskFree: Gratis
@@ -623,12 +822,16 @@ sidebar.projects.menuDelete: Skrap
 sidebar.projects.removeFolder: Verwyder
 sidebar.projects.removeFromSidebar: Versteek van sybalk
 sidebar.row.archive: Argiveer
+sidebar.row.deleteTitle: Skrap sessie?
+sidebar.row.deleted: Sessie geskrap
 sidebar.row.renamed: Hernoem
 sidebar.row.rollupRunning: '{0} loop'
 sidebar.row.statusBackgroundSimple: Loop
 sidebar.row.statusDelegatingSimple: '{0} loop'
 sidebar.row.taskStatusDone: Klaar
 sidebar.row.taskStatusRunning: Loop
+sidebar.row.untitledPlaceholder: Sessie sonder titel
+sidebar.sessions: Sessies
 sidebar.statusDivider.done: Klaar
 sidebar.terminal: Terminaal
 simplifiedAgents.agents: Agente
@@ -667,6 +870,7 @@ starmap.filterAll: Alles
 starmap.loading: Word gelaai…
 starmap.memory: Geheue
 starmap.refresh: Herlaai
+statusStack.agents: Agente
 statusStack.coding.close: Maak toe
 statusStack.coding.scopeLastTurn: Laaste beurt
 statusStack.coding.staged: Gestadieer

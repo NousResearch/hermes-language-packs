@@ -141,6 +141,22 @@ def test_deleted_english_leaves_the_pack(env):
     assert core == {"stay": "da"} and result.deleted == ["core:gone"] and load_state(pack, "de") == {}
 
 
+def test_locale_only_redesign_wording_tracks_underlying_english(env):
+    pack, calls, _ = env
+    key = "redesign.catalog.agents.close"
+    save_pack(pack, "de", "desktop", {"agents.close": "Schließen", key: "Zumachen"})
+    base = surfaces() | {"desktop": {"agents.close": "Close"}}
+    run(pack, base, base)
+    assert load_pack(pack, "de", "desktop")[key] == "Zumachen"
+    assert not calls["translate"]
+
+    head = surfaces() | {"desktop": {"agents.close": "Exit"}}
+    result, _, _ = run(pack, head, base)
+    assert result.deleted == [f"desktop:{key}"]
+    assert load_pack(pack, "de", "desktop") == {"agents.close": "DE(Exit)"}
+    assert sum(map(len, calls["translate"])) == 1
+
+
 def test_reference_languages_reach_the_prompt(env):
     pack, _, replies = env
     seen = {}

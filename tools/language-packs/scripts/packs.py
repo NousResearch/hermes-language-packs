@@ -18,6 +18,18 @@ from extract_english import flatten
 
 SURFACES = ("core", "tui", "desktop", "web")
 HUMAN = "human"
+REDESIGN_CATALOG = "redesign.catalog."
+
+
+def overlay_source(english: dict[str, str], key: str) -> str | None:
+    """English under a locale-only redesign wording: ``redesign.catalog.<k>`` that the English
+    redesign overlay does not reword, so it is not in ``english`` itself. Desktop renders it over
+    catalog key ``k``. Such keys come only from a former bundled overlay (``export_desktop.mts``):
+    the sync keeps them while ``k``'s English holds and never translates one, since every catalog
+    key would qualify. None for any other key."""
+    if key in english or not key.startswith(REDESIGN_CATALOG):
+        return None
+    return english.get(key[len(REDESIGN_CATALOG):])
 
 
 def english_hash(text: str) -> str:

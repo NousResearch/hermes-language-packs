@@ -10,6 +10,7 @@ appTour.messaging.title: Mensagens
 artifactCard.open: Abrir
 artifactPreview.latest: Mais recente
 artifacts.colLocationFile: Caminho
+artifacts.colSession: Sessão
 artifacts.colTitleFile: Nome
 artifacts.itemsFile: arquivos
 artifacts.itemsImage: imagens
@@ -17,6 +18,7 @@ artifacts.kindFile: arquivo
 artifacts.kindImage: imagem
 artifacts.tabAll: Todas
 artifacts.tabFiles: Arquivos
+assistant.approval.allowSession: Permitir nesta sessão
 assistant.approval.alwaysAllow: Permitir sempre
 assistant.approval.deny: Negar
 assistant.approval.reconnect: Reconectar
@@ -59,6 +61,7 @@ assistant.tool.statusRunning: A executar
 assistant.tool.titles.browser_click.pendingAction: Clicando
 assistant.tool.titles.browser_type.pendingAction: Digitando
 assistant.tool.titles.clarify.pendingAction: Perguntando
+assistant.tool.titles.cronjob.pendingAction: Agendando
 assistant.tool.titles.edit_file.pendingAction: Editando
 assistant.tool.titles.image_generate.pending: Gerando imagem
 assistant.tool.titles.read_file.pendingAction: Lendo
@@ -90,6 +93,7 @@ commandCenter.actionFailed: falhou
 commandCenter.actionRunning: em execução
 commandCenter.agentLabel: Agente
 commandCenter.back: Voltar
+commandCenter.deleteSession: Eliminar sessão
 commandCenter.generatePet.retry: Tentar novamente
 commandCenter.installTheme.install: Instalar
 commandCenter.logLevel: Nível
@@ -102,11 +106,14 @@ commandCenter.nav.messaging.title: Mensagens
 commandCenter.pets.title: Pets
 commandCenter.pets.turnOff: Desativar
 commandCenter.pets.turnOn: Ativar
+commandCenter.providerSessions: Sessões
 commandCenter.refresh: Atualizar
 commandCenter.retry: Tentar novamente
+commandCenter.sections.sessions: Sessões
 commandCenter.sections.system: Sistema
 commandCenter.sections.usage: Uso
 commandCenter.statApiCalls: chamadas à API
+commandCenter.statSessions: Sessões
 commandCenter.status: Estado
 commandCenter.updateHermes: Atualizar Hermes
 commandCenter.versionLabel: Versão
@@ -141,15 +148,19 @@ common.skip: Pular
 common.update: Atualizar
 composer.commandDescs./agents: Mostrar agentes ativos e tarefas em execução
 composer.commandDescs./approvals: Mostrar ou definir o modo persistente de aprovação de comandos perigosos
+composer.commandDescs./bg: Executar um prompt em uma sessão separada em segundo plano
 composer.commandDescs./blueprint: Configurar uma automação a partir de um modelo de blueprint
 composer.commandDescs./bundles: Listar pacotes de skills (aliases /<nome> para várias skills)
+composer.commandDescs./clear: iniciar uma nova sessão
 composer.commandDescs./context: Mostrar visão detalhada da janela de contexto com medidor de uso, divisão por categoria, estatísticas de compressão e vazão
 composer.commandDescs./copy: copiar a seleção ou a última mensagem do assistente
 composer.commandDescs./debug: 'Relatório de depuração (versões, chaves de configuração, contagens de erros; sem texto de logs): mostra primeiro o aviso de privacidade; /debug upload partilha links'
 composer.commandDescs./details: controlar o nível de detalhe da transcrição
 composer.commandDescs./diff: Mostrar alterações do git no diretório de trabalho
+composer.commandDescs./goal: Definir um objetivo permanente no qual o Hermes trabalha ao longo dos turnos até alcançá-lo
 composer.commandDescs./init: Gerar ou atualizar as instruções de projeto AGENTS.md a partir de uma varredura do repositório
 composer.commandDescs./learn: Aprender uma skill reutilizável a partir de qualquer coisa que você descrever (diretórios, URLs, este chat, notas)
+composer.commandDescs./loop: Reexecutar um prompt em intervalo recorrente nesta sessão
 composer.commandDescs./memory: Revisar gravações de memória pendentes / alternar a barreira de aprovação
 composer.commandDescs./moa: Executar um prompt com a predefinição padrão de Mixture of Agents e depois restaurar seu modelo
 composer.commandDescs./palette: Abrir a paleta de comandos com busca difusa (também Ctrl+P)
@@ -168,6 +179,7 @@ composer.commandDescs./steer: Injetar uma mensagem após a próxima chamada de f
 composer.commandDescs./suggestions: Revisar automações sugeridas (aceitar/descartar)
 composer.commandDescs./timestamps: Alternar carimbos de hora [HH:MM] nas mensagens e no /history
 composer.commandDescs./tools: 'Gerenciar ferramentas: /tools [list|disable|enable] [nome...]'
+composer.commandDescs./topic: Ativar ou inspecionar sessões por tópico em DMs do Telegram
 composer.commandDescs./undo: Voltar N turnos do usuário e reenviar o prompt (padrão 1)
 composer.commandDescs./usage: Mostrar uso de tokens e limites de taxa; `reset` resgata um reset de limite do Codex acumulado
 composer.commandDescs./version: Mostrar a versão do Hermes Agent
@@ -271,6 +283,8 @@ install.stageStates.failed: Falhou
 install.stageStates.succeeded: Concluído
 keybinds.actions.nav.back: Voltar
 keybinds.categories.navigation: Navegação
+keybinds.categories.profiles: 'perfis: multiagentes'
+keybinds.categories.session: Sessão
 keybinds.clear: Limpar
 language.switchTo: Mudar idioma
 linearIssueLink.assignee: Responsável
@@ -348,10 +362,12 @@ preview.web.saveComment: Guardar
 preview.web.tryAgain: Tentar novamente
 preview.web.unknownError: erro desconhecido
 profiles.actions: Ações
+profiles.allProfiles: Todos os perfis
 profiles.cloneFromNone: Nenhum (vazio)
 profiles.creating: A criar...
 profiles.default: predefinido
 profiles.defaultBadge: Padrão
+profiles.deleteTitle: Eliminar perfil?
 profiles.displayNameLabel: Nome a apresentar
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: Modelo
@@ -365,10 +381,14 @@ profiles.skillsLabel: Competências
 profiles.soulSaved: SOUL.md guardado
 profiles.switchToConnection: Mudar para {0}
 profiles.switchToProfile: Mudar para {0}
+profiles.title: 'perfis: multiagentes'
 promptNotices.desktopCommands.error: 'erro: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: em execução
 promptNotices.desktopCommands.subagentFallback: subagente
 promptNotices.desktopCommands.unknownError: erro desconhecido
+promptNotices.sessionCommands.busy: sessão ocupada — o Hermes ainda está respondendo. Pare primeiro a resposta atual (botão Parar ou Ctrl+C em um terminal) e depois execute /{0}.
+promptNotices.sessionCommands.busyCompressing: sessão ocupada — um /compress está em execução; execute /{0} quando terminar.
 promptNotices.sessionCommands.countOne: '{0} mensagem na fila'
 promptNotices.sessionCommands.countOther: '{0} mensagens na fila'
 promptNotices.sessionCommands.queued: 'na fila: "{0}"'
@@ -384,6 +404,176 @@ prompts.sudoPlaceholder: senha do sudo
 prompts.vaultCodeConfirm: Inserir código
 prompts.vaultCodeSkip: Pular
 prompts.vaultCodeTitle: Código de verificação para {0}
+redesign.agentCapability.tools.otherKeys: Outro
+redesign.agentOverview.actions: Ações
+redesign.agentOverview.defaultOption: Padrão
+redesign.agentOverview.failed: Falhou
+redesign.agentOverview.memory: Memória
+redesign.agentOverview.off: Desligado
+redesign.agentOverview.plugins: Plugins
+redesign.agentOverview.pluginsNone: Nenhum
+redesign.agentOverview.retry: Tentar novamente
+redesign.agentOverview.skills: Skills
+redesign.agentOverview.tryAgain: Tentar novamente
+redesign.agentOverview.usage: Uso
+redesign.agentOverview.voice: Voz
+redesign.agentOverview.workspace: Espaço de trabalho
+redesign.agentSettings.connected: Conectado
+redesign.agentSettings.disconnected: Desligado
+redesign.agentSettings.history: Histórico
+redesign.agentSettings.memory: Memória
+redesign.agentSettings.model: Modelo
+redesign.agentSettings.overview: Visão geral
+redesign.agentSettings.provider: Fornecedor
+redesign.agentSettings.retry: Tentar novamente
+redesign.agentSettings.skills: Skills
+redesign.agentSettings.tools: Ferramentas
+redesign.agentSettings.voice: Voz
+redesign.agentSettingsEditor.general: Geral
+redesign.agentSettingsEditor.generalPage.profile: Arquivos
+redesign.agentSettingsEditor.voiceGroups.conversation: Conversa
+redesign.agentSettingsLayout.groups.memory: Memória
+redesign.agentSettingsLayout.rows.context.engine.0: Motor de contexto
+redesign.agentSettingsLayout.rows.memory.provider.0: Fornecedor de memória
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: Perfil do usuário
+redesign.appearanceAdvanced.toolCalls.0: Chamadas de ferramenta
+redesign.appearanceOverview.defaultBadge: Padrão
+redesign.appearanceTheme.sidebarViews.cards.0: Padrão
+redesign.catalog.commandCenter.nav.artifacts.title: Biblioteca
+redesign.catalog.commandCenter.nav.newChat.title: Novo chat
+redesign.catalog.commandCenter.providerSessions: Conversas
+redesign.catalog.commandCenter.sections.sessions: Conversas
+redesign.catalog.commandCenter.statSessions: Conversas
+redesign.catalog.common.bots: Agentes
+redesign.catalog.keybinds.actions.session.new: Novo chat
+redesign.catalog.keybinds.categories.profiles: Agentes
+redesign.catalog.profiles.title: Agentes
+redesign.catalog.promptNotices.desktopCommands.historyHermes: Agente
+redesign.catalog.settings.backup.replaces.0: Memória
+redesign.catalog.settings.backup.replaces.2: Skills
+redesign.catalog.settings.nav.sessions: Conversas
+redesign.catalog.sidebar.filter.profile: Agente
+redesign.catalog.sidebar.nav.artifacts: Biblioteca
+redesign.catalog.sidebar.nav.new-session: Novo chat
+redesign.catalog.sidebar.sessions: Conversas
+redesign.catalog.sidebar.showSessions: Mostrar chats
+redesign.catalog.skills.openAgentSettings: Configurações do agente
+redesign.chatItems.close: Fechar
+redesign.chatItems.tabs.all: Todas
+redesign.chatItems.tabs.artifacts: Biblioteca
+redesign.chatItems.tabs.files: Arquivos
+redesign.cloudMachines.disconnect: Desligar
+redesign.cloudMachines.disconnected: Desligado
+redesign.cloudMachines.reconnect: Reconectar
+redesign.cloudMachines.refresh: Atualizar
+redesign.cloudMachines.retry: Tentar novamente
+redesign.cloudMachines.status.error: Erro
+redesign.cloudMachines.status.running: Executando
+redesign.cloudMachines.status.starting: A iniciar
+redesign.cloudMachines.status.stopped: Parado
+redesign.connections.badges.off: Desligado
+redesign.connections.card.add: Adicionar
+redesign.connections.card.connect: Conectar
+redesign.connections.card.connected: Conectado
+redesign.connections.card.disconnect: Desligar
+redesign.connections.card.reconnect: Reconectar
+redesign.connections.card.remove: Remover
+redesign.connections.card.rename: Renomear
+redesign.connections.disconnect.cancel: Cancelar
+redesign.connections.disconnect.confirm: Desligar
+redesign.connections.disconnect.title: Desconectar {0}?
+redesign.connections.errors.dismiss: Fechar
+redesign.connections.errors.tryAgain: Tentar novamente
+redesign.connections.filters.all: Todas
+redesign.connections.filters.button: Filtros
+redesign.connections.filters.categories: Categorias
+redesign.connections.filters.categoryChipLabel: Categoria
+redesign.connections.filters.close: Fechar
+redesign.connections.filters.status: Status
+redesign.connections.filters.statusAny: Todas
+redesign.connections.filters.statusChipLabel: Status
+redesign.connections.filters.statusConnected: Conectado
+redesign.connections.filters.title: Filtros
+redesign.connections.provider.models: Modelos
+redesign.connections.removeAccount.cancel: Cancelar
+redesign.connections.removeAccount.confirm: Remover
+redesign.connections.sections.connected: Conectado
+redesign.connections.sheet.close: Fechar
+redesign.connections.sheet.connected: Conectado
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: Ferramentas
+redesign.connections.toolFilters.all: Todas
+redesign.connections.toolFilters.close: Fechar
+redesign.connections.toolFilters.status: Status
+redesign.connections.tools.filter: Filtros
+redesign.connections.tools.off: Desligado
+redesign.designSystem.groups.actions: Ações
+redesign.designSystem.preview: Prévia
+redesign.discovery.classicNames.profiles: 'perfis: multiagentes'
+redesign.discovery.classicNames.sessions: Sessões
+redesign.discovery.renameItem.action: Abrir
+redesign.discovery.routineResult.action: Abrir
+redesign.discovery.tray.dismiss: Fechar
+redesign.discovery.updateItem.action: Atualizar
+redesign.firstTime.checkIn.dismiss: Fechar
+redesign.firstTime.checkIn.open: Abrir
+redesign.firstTime.developerView.notNow: Agora não
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: Tentar novamente
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: Voltar
+redesign.firstTime.splash.webApp.dismiss: Fechar
+redesign.firstTime.tray.checkIn.action: Abrir
+redesign.firstTime.tray.meet.action: Abrir
+redesign.hiddenAgent.failed: Falhou
+redesign.hiddenAgent.running: Executando
+redesign.hiddenAgent.show: Mostrar
+redesign.library.close: Fechar
+redesign.library.columns.name: Nome
+redesign.library.columns.path: Caminho
+redesign.library.meta.created: Criado
+redesign.library.meta.path: Caminho
+redesign.library.nextPage: Página seguinte
+redesign.library.previousPage: Página anterior
+redesign.library.refresh: Atualizar
+redesign.library.retry: Tentar novamente
+redesign.library.tabs.all: Todas
+redesign.library.tabs.file: Arquivos
+redesign.machineVersions.update: Atualizar
+redesign.machineVersions.updateAll: Atualizar tudo
+redesign.portalProjects.creating: A criar…
+redesign.portalProjects.importDismiss: Fechar
+redesign.portalProjects.nameLabel: Nome
+redesign.portalProjects.newChat: Novo chat
+redesign.routines.actions.delete: Eliminar
+redesign.routines.actions.retry: Tentar novamente
+redesign.routines.agent: Agente
+redesign.routines.frequencies.once: Uma vez
+redesign.routines.groups.finished: Concluído
+redesign.routines.groups.scheduled: Agendado
+redesign.routines.model: Modelo
+redesign.routines.name: Nome
+redesign.routines.optional: (opcional)
+redesign.routines.runChips.failed: Falhou
+redesign.routines.runChips.running: Executando
+redesign.routines.runChips.stopped: Parado
+redesign.routines.runs: Histórico de execuções
+redesign.routines.status.failed: Falhou
+redesign.routines.status.finished: Concluído
+redesign.routines.status.running: Executando
+redesign.routines.templateCategories.daily: Diariamente
+redesign.routines.templateCategories.general: Geral
+redesign.routines.templateCategories.weekly: Semanalmente
+redesign.settingsHome.sections.models.title: Modelos
+redesign.settingsNavigation.agentSettings: Configurações do agente
+redesign.settingsNavigation.models: Modelos
+redesign.settingsPages.archive: Arquivar
+redesign.settingsPages.configuration.title: Configuração
+redesign.settingsPages.messaging.reconnect: Reconectar
+redesign.settingsPages.schedules.scheduled: Agendado
+redesign.usageStats.dialog.notNow: Agora não
+redesign.usageStats.tray.clear: Limpar
+redesign.voiceKinds.ready: Pronto
 rightSidebar.terminal: Terminal
 rightSidebar.tryAgain: Tentar novamente
 sendDiagnostics.cancel: Cancelar
@@ -402,6 +592,8 @@ settings.appearance.redesign.toolViewTitle: Chamadas de ferramenta
 settings.appearance.themeTitle: Tema
 settings.appearance.translucencyModeClear: Limpar
 settings.backup.cancel: Cancelar
+settings.backup.replaces.0: Memória
+settings.backup.replaces.2: Skills
 settings.backup.retry: Tentar novamente
 settings.billing.amountValidation.greaterThanThreshold: O valor de “recarregar até” deve ser maior que o limiar.
 settings.billing.autoReload.cancel: Cancelar
@@ -513,6 +705,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: Ferramentas
 settings.nav.mcp: MCP
 settings.nav.plugins: Plugins
+settings.nav.sessions: Sessões
 settings.nav.system: Sistema
 settings.nav.usage: Uso
 settings.notifications.completionSoundPreview: Prévia
@@ -524,6 +717,7 @@ settings.personalities.description: Descrição
 settings.personalities.name: Nome
 settings.personalities.save: Guardar
 settings.personalities.systemPrompt: Prompt do sistema
+settings.pluginPages.agentSettings: Configurações do agente
 settings.plugins.failed: falhou
 settings.plugins.installModal.install: Instalar
 settings.plugins.installModal.installing: Instalando…
@@ -576,6 +770,7 @@ shell.gatewayMenu.disconnected: Desligado
 shell.modelMenu.usageUnavailable: Uso temporariamente indisponível
 shell.modelOptions.options: Opções
 shell.modelOptions.thinking: Pensando
+shell.statusbar.agents: Agentes
 shell.statusbar.compressions: 'Compactações: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: reinicia em {0}
 shell.statusbar.contextUsagePanel.categories.conversation: Conversa
@@ -612,6 +807,8 @@ sidebar.gatewayGroups.aliasLabel: Nome a apresentar
 sidebar.loading: A carregar…
 sidebar.logs: Registos
 sidebar.nav.messaging: Mensagens
+sidebar.noSessions: Ainda não há sessões
+sidebar.projectEmpty: Ainda não há sessões
 sidebar.projects.create: Criar
 sidebar.projects.lowDiskCreating: A criar…
 sidebar.projects.lowDiskFree: Gratuito
@@ -620,12 +817,16 @@ sidebar.projects.menuDelete: Eliminar
 sidebar.projects.removeFolder: Remover
 sidebar.projects.removeFromSidebar: Ocultar da barra lateral
 sidebar.row.archive: Arquivar
+sidebar.row.deleteTitle: Eliminar sessão?
+sidebar.row.deleted: Sessão eliminada
 sidebar.row.renamed: Renomeado
 sidebar.row.rollupRunning: '{0} em execução'
 sidebar.row.statusBackgroundSimple: A executar
 sidebar.row.statusDelegatingSimple: '{0} em execução'
 sidebar.row.taskStatusDone: Concluído
 sidebar.row.taskStatusRunning: A executar
+sidebar.row.untitledPlaceholder: Sessão sem título
+sidebar.sessions: Sessões
 sidebar.statusDivider.done: Concluído
 sidebar.terminal: Terminal
 simplifiedAgents.agents: Agentes
@@ -664,6 +865,7 @@ starmap.filterAll: Todas
 starmap.loading: A carregar…
 starmap.memory: Memória
 starmap.refresh: Atualizar
+statusStack.agents: Agentes
 statusStack.coding.close: Fechar
 statusStack.coding.scopeLastTurn: Último turno
 statusStack.coding.staged: Preparado

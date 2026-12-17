@@ -10,7 +10,8 @@ Rules:
  - when one English string carries several translations in a source, the most frequent wins;
    a tie is ambiguous and that source is skipped for that string;
  - a translation equal to English, or whose ``{placeholder}`` set differs from English, is skipped;
- - keys the redesign wording overlay owns are skipped (as in export_desktop.mts).
+ - keys the English redesign overlay rewords are skipped (this seed predates ``redesign.catalog``;
+   ``regenerate_desktop.py`` now fills missing Desktop keys by the same exact-match reuse).
 
 Usage (English JSON from dump_english.mts):
   python partial_desktop.py --english english.json --pack <pack> \

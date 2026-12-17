@@ -11,6 +11,7 @@ artifactCard.open: Відкрити
 artifactPreview.latest: Останнє
 artifacts.chat: Чат
 artifacts.colLocationFile: Шлях
+artifacts.colSession: Сеанс
 artifacts.colTitleFile: Назва
 artifacts.itemsFile: файли
 artifacts.itemsImage: зображення
@@ -18,6 +19,7 @@ artifacts.kindFile: файл
 artifacts.kindImage: зображення
 artifacts.tabAll: Усі
 artifacts.tabFiles: Файли
+assistant.approval.allowSession: Дозволити на цей сеанс
 assistant.approval.alwaysAllow: Дозволяти завжди
 assistant.approval.deny: Відхилити
 assistant.approval.reconnect: Перепідключити
@@ -61,6 +63,7 @@ assistant.tool.statusRunning: Працює
 assistant.tool.titles.browser_click.pendingAction: Клацає
 assistant.tool.titles.browser_type.pendingAction: Друкує
 assistant.tool.titles.clarify.pendingAction: Запитує
+assistant.tool.titles.cronjob.pendingAction: Планує
 assistant.tool.titles.edit_file.pendingAction: Редагує
 assistant.tool.titles.image_generate.pending: Генерує зображення
 assistant.tool.titles.read_file.pendingAction: Читає
@@ -92,6 +95,7 @@ commandCenter.actionFailed: не вдалося
 commandCenter.actionRunning: виконується
 commandCenter.agentLabel: Агент
 commandCenter.back: Назад
+commandCenter.deleteSession: Видалити сесію
 commandCenter.generatePet.retry: Повторити
 commandCenter.installTheme.install: Встановити
 commandCenter.logLevel: Рівень
@@ -104,11 +108,14 @@ commandCenter.nav.messaging.title: Обмін повідомленнями
 commandCenter.pets.title: Улюбленці
 commandCenter.pets.turnOff: Вимкнути
 commandCenter.pets.turnOn: Увімкнути
+commandCenter.providerSessions: Сеанси
 commandCenter.refresh: Оновити
 commandCenter.retry: Повторити
+commandCenter.sections.sessions: Сеанси
 commandCenter.sections.system: Система
 commandCenter.sections.usage: Використання
 commandCenter.statApiCalls: виклики API
+commandCenter.statSessions: Сеанси
 commandCenter.status: Статус
 commandCenter.updateHermes: Оновити Hermes
 commandCenter.versionLabel: Версія
@@ -143,15 +150,19 @@ common.skip: Пропустити
 common.update: Оновити
 composer.commandDescs./agents: Показати активних агентів і поточні завдання
 composer.commandDescs./approvals: Показати або задати постійний режим схвалення небезпечних команд
+composer.commandDescs./bg: Виконати запит в окремому фоновому сеансі
 composer.commandDescs./blueprint: Налаштувати автоматизацію за шаблоном blueprint
 composer.commandDescs./bundles: Перелічити набори навичок (псевдоніми /<name> для кількох навичок)
+composer.commandDescs./clear: почати новий сеанс
 composer.commandDescs./context: 'Показати детальний огляд контекстного вікна: індикатор використання, розбивка за категоріями, статистика стиснення та пропускна здатність'
 composer.commandDescs./copy: скопіювати виділене або останнє повідомлення асистента
 composer.commandDescs./debug: 'Звіт налагодження (версії, ключі конфігурації, лічильники помилок; без тексту журналів): спершу повідомлення про конфіденційність; /debug upload ділиться посиланнями'
 composer.commandDescs./details: керувати рівнем деталізації стенограми
 composer.commandDescs./diff: Показати зміни git у робочому каталозі
+composer.commandDescs./goal: Задати постійну ціль, над якою Hermes працює між ходами до її досягнення
 composer.commandDescs./init: Згенерувати або оновити інструкції проєкту AGENTS.md за результатами сканування репозиторію
 composer.commandDescs./learn: Вивчити багаторазову навичку з будь-чого, що ви опишете (каталоги, URL, цей чат, нотатки)
+composer.commandDescs./loop: Повторно виконувати запит із заданим інтервалом у цьому сеансі
 composer.commandDescs./memory: Переглянути записи в пам'ять, що очікують / перемкнути шлюз схвалення
 composer.commandDescs./moa: Виконати один запит через типовий пресет Mixture of Agents, потім повернути вашу модель
 composer.commandDescs./palette: Відкрити палітру команд із нечітким пошуком (також Ctrl+P)
@@ -170,6 +181,7 @@ composer.commandDescs./steer: Вставити повідомлення післ
 composer.commandDescs./suggestions: Переглянути запропоновані автоматизації (прийняти або відхилити)
 composer.commandDescs./timestamps: Перемкнути позначки часу [HH:MM] у повідомленнях і /history
 composer.commandDescs./tools: 'Керувати інструментами: /tools [list|disable|enable] [name...]'
+composer.commandDescs./topic: Увімкнути або переглянути сеанси в topic-ах приватних чатів Telegram
 composer.commandDescs./undo: Відкотити N ходів користувача та запитати знову (типово 1)
 composer.commandDescs./usage: Показати використання токенів і обмеження швидкості; `reset` активує накопичене скидання ліміту Codex
 composer.commandDescs./version: Показати версію Hermes Agent
@@ -274,6 +286,8 @@ install.stageStates.failed: Не вдалося
 install.stageStates.succeeded: Виконано
 keybinds.actions.nav.back: Повернутися
 keybinds.categories.navigation: Навігація
+keybinds.categories.profiles: 'профілі: мульти-агенти'
+keybinds.categories.session: Сеанс
 keybinds.clear: Очистити
 language.switchTo: Змінити мову
 linearIssueLink.assignee: Виконавець
@@ -352,10 +366,12 @@ preview.web.saveComment: Зберегти
 preview.web.tryAgain: Спробувати ще раз
 preview.web.unknownError: невідома помилка
 profiles.actions: Дії
+profiles.allProfiles: Усі профілі
 profiles.cloneFromNone: Жоден (порожній)
 profiles.creating: Створення...
 profiles.default: за замовчуванням
 profiles.defaultBadge: За замовчуванням
+profiles.deleteTitle: Видалити профіль?
 profiles.displayNameLabel: Відображувана назва
 profiles.fleet.onGateway: '{0} · {1}'
 profiles.modelLabel: Модель
@@ -369,10 +385,14 @@ profiles.skillsLabel: Навички
 profiles.soulSaved: SOUL.md збережено
 profiles.switchToConnection: Перейти на {0}
 profiles.switchToProfile: Перейти на {0}
+profiles.title: 'профілі: мульти-агенти'
 promptNotices.desktopCommands.error: 'помилка: {0}'
+promptNotices.desktopCommands.historyHermes: Hermes
 promptNotices.desktopCommands.statusRunning: виконується
 promptNotices.desktopCommands.subagentFallback: субагент
 promptNotices.desktopCommands.unknownError: невідома помилка
+promptNotices.sessionCommands.busy: сеанс зайнятий — Hermes ще відповідає. Спершу зупиніть поточну відповідь (кнопка «Стоп» або Ctrl+C у терміналі), потім виконайте /{0}.
+promptNotices.sessionCommands.busyCompressing: сеанс зайнятий — виконується /compress; виконайте /{0}, коли він завершиться.
 promptNotices.sessionCommands.countOne: '{0} повідомлення в черзі'
 promptNotices.sessionCommands.countOther: 'повідомлень у черзі: {0}'
 promptNotices.sessionCommands.queued: 'у черзі: "{0}"'
@@ -388,6 +408,182 @@ prompts.sudoPlaceholder: пароль sudo
 prompts.vaultCodeConfirm: Ввести код
 prompts.vaultCodeSkip: Пропустити
 prompts.vaultCodeTitle: Код підтвердження для {0}
+redesign.agentCapability.tools.otherKeys: Інше
+redesign.agentOverview.actions: Дії
+redesign.agentOverview.defaultOption: За замовчуванням
+redesign.agentOverview.failed: Не вдалося
+redesign.agentOverview.memory: Пам'ять
+redesign.agentOverview.off: Вимкнено
+redesign.agentOverview.plugins: Плагіни
+redesign.agentOverview.pluginsNone: Немає
+redesign.agentOverview.retry: Повторити
+redesign.agentOverview.skills: Навички
+redesign.agentOverview.tryAgain: Спробувати ще раз
+redesign.agentOverview.usage: Використання
+redesign.agentOverview.voice: Голос
+redesign.agentOverview.workspace: Робоча область
+redesign.agentSettings.connected: Підключено
+redesign.agentSettings.disconnected: Відключено
+redesign.agentSettings.history: Історія
+redesign.agentSettings.memory: Пам'ять
+redesign.agentSettings.model: Модель
+redesign.agentSettings.overview: Огляд
+redesign.agentSettings.provider: Провайдер
+redesign.agentSettings.retry: Повторити
+redesign.agentSettings.skills: Навички
+redesign.agentSettings.tools: Інструменти
+redesign.agentSettings.voice: Голос
+redesign.agentSettingsEditor.general: Загальне
+redesign.agentSettingsEditor.generalPage.profile: Файли
+redesign.agentSettingsEditor.voiceGroups.conversation: Розмова
+redesign.agentSettingsLayout.groups.memory: Пам'ять
+redesign.agentSettingsLayout.rows.context.engine.0: Контекстний рушій
+redesign.agentSettingsLayout.rows.memory.provider.0: Постачальник пам'яті
+redesign.agentSettingsLayout.rows.memory.user_profile_enabled.0: Профіль користувача
+redesign.appearanceAdvanced.groups.chat: Чат
+redesign.appearanceAdvanced.toolCalls.0: Виклики інструментів
+redesign.appearanceOverview.defaultBadge: За замовчуванням
+redesign.appearanceTheme.sidebarViews.cards.0: За замовчуванням
+redesign.catalog.artifacts.colSession: Чат
+redesign.catalog.commandCenter.nav.artifacts.title: Бібліотека
+redesign.catalog.commandCenter.nav.newChat.title: Новий чат
+redesign.catalog.commandCenter.providerSessions: Чати
+redesign.catalog.commandCenter.sections.sessions: Чати
+redesign.catalog.commandCenter.statSessions: Чати
+redesign.catalog.common.bots: Агенти
+redesign.catalog.keybinds.actions.session.new: Новий чат
+redesign.catalog.keybinds.categories.profiles: Агенти
+redesign.catalog.keybinds.categories.session: Чат
+redesign.catalog.profiles.title: Агенти
+redesign.catalog.promptNotices.desktopCommands.historyHermes: Агент
+redesign.catalog.settings.backup.replaces.0: Пам'ять
+redesign.catalog.settings.backup.replaces.2: Навички
+redesign.catalog.settings.nav.sessions: Чати
+redesign.catalog.sidebar.filter.profile: Агент
+redesign.catalog.sidebar.nav.artifacts: Бібліотека
+redesign.catalog.sidebar.nav.new-session: Новий чат
+redesign.catalog.sidebar.sessions: Чати
+redesign.catalog.sidebar.showSessions: Показати чати
+redesign.catalog.skills.openAgentSettings: Налаштування агента
+redesign.chatItems.close: Закрити
+redesign.chatItems.tabs.all: Усі
+redesign.chatItems.tabs.artifacts: Бібліотека
+redesign.chatItems.tabs.files: Файли
+redesign.cloudMachines.disconnect: Відключити
+redesign.cloudMachines.disconnected: Відключено
+redesign.cloudMachines.reconnect: Перепідключити
+redesign.cloudMachines.refresh: Оновити
+redesign.cloudMachines.retry: Спробувати ще раз
+redesign.cloudMachines.status.error: Помилка
+redesign.cloudMachines.status.running: Виконує
+redesign.cloudMachines.status.starting: Запускається
+redesign.cloudMachines.status.stopped: Зупинено
+redesign.connections.badges.off: Вимкнено
+redesign.connections.card.add: Додати
+redesign.connections.card.connect: Підключити
+redesign.connections.card.connected: Підключено
+redesign.connections.card.disconnect: Відключити
+redesign.connections.card.reconnect: Перепідключити
+redesign.connections.card.remove: Видалити
+redesign.connections.card.rename: Перейменувати
+redesign.connections.disconnect.cancel: Скасувати
+redesign.connections.disconnect.confirm: Відключити
+redesign.connections.disconnect.title: Від'єднати {0}?
+redesign.connections.errors.dismiss: Закрити
+redesign.connections.errors.tryAgain: Спробувати ще раз
+redesign.connections.filters.all: Усі
+redesign.connections.filters.button: Фільтри
+redesign.connections.filters.categories: Категорії
+redesign.connections.filters.categoryChipLabel: Категорія
+redesign.connections.filters.close: Закрити
+redesign.connections.filters.status: Стан
+redesign.connections.filters.statusAny: Усі
+redesign.connections.filters.statusChipLabel: Стан
+redesign.connections.filters.statusConnected: Підключено
+redesign.connections.filters.title: Фільтри
+redesign.connections.provider.models: Моделі
+redesign.connections.removeAccount.cancel: Скасувати
+redesign.connections.removeAccount.confirm: Видалити
+redesign.connections.sections.connected: Підключено
+redesign.connections.sheet.close: Закрити
+redesign.connections.sheet.connected: Підключено
+redesign.connections.sheet.numberedAccount: '{0} ({1})'
+redesign.connections.sheet.tools: Інструменти
+redesign.connections.toolFilters.all: Усі
+redesign.connections.toolFilters.close: Закрити
+redesign.connections.toolFilters.status: Стан
+redesign.connections.tools.filter: Фільтри
+redesign.connections.tools.off: Вимкнено
+redesign.designSystem.groups.actions: Дії
+redesign.designSystem.preview: Уривок
+redesign.designSystem.tokens: Токени
+redesign.discovery.classicNames.profiles: 'профілі: мульти-агенти'
+redesign.discovery.classicNames.sessions: Сеанси
+redesign.discovery.renameItem.action: Відкрити
+redesign.discovery.routineResult.action: Відкрити
+redesign.discovery.tray.dismiss: Закрити
+redesign.discovery.updateItem.action: Оновити
+redesign.firstTime.checkIn.dismiss: Закрити
+redesign.firstTime.checkIn.open: Відкрити
+redesign.firstTime.developerView.notNow: Не зараз
+redesign.firstTime.held.hermes: Hermes
+redesign.firstTime.recovery.tryAgain: Спробувати ще раз
+redesign.firstTime.splash.eyebrow: Hermes Agent
+redesign.firstTime.splash.theme.back: Назад
+redesign.firstTime.splash.webApp.dismiss: Закрити
+redesign.firstTime.tray.checkIn.action: Відкрити
+redesign.firstTime.tray.meet.action: Відкрити
+redesign.hiddenAgent.failed: Не вдалося
+redesign.hiddenAgent.running: Виконує
+redesign.hiddenAgent.show: Показати
+redesign.library.close: Закрити
+redesign.library.columns.chat: Чат
+redesign.library.columns.name: Назва
+redesign.library.columns.path: Шлях
+redesign.library.meta.chat: Чат
+redesign.library.meta.created: Створено
+redesign.library.meta.path: Шлях
+redesign.library.nextPage: Наступна сторінка
+redesign.library.previousPage: Попередня сторінка
+redesign.library.refresh: Оновити
+redesign.library.retry: Спробувати ще раз
+redesign.library.tabs.all: Усі
+redesign.library.tabs.file: Файли
+redesign.machineVersions.update: Оновити
+redesign.machineVersions.updateAll: Оновити всі
+redesign.portalProjects.creating: Створення…
+redesign.portalProjects.importDismiss: Закрити
+redesign.portalProjects.nameLabel: Назва
+redesign.portalProjects.newChat: Новий чат
+redesign.routines.actions.delete: Видалити
+redesign.routines.actions.retry: Повторити
+redesign.routines.agent: Агент
+redesign.routines.frequencies.once: Один раз
+redesign.routines.groups.finished: Завершено
+redesign.routines.groups.scheduled: Заплановано
+redesign.routines.model: Модель
+redesign.routines.name: Назва
+redesign.routines.optional: (необов'язково)
+redesign.routines.runChips.failed: Не вдалося
+redesign.routines.runChips.running: Виконує
+redesign.routines.runChips.stopped: Зупинено
+redesign.routines.runs: Історія запусків
+redesign.routines.status.failed: Не вдалося
+redesign.routines.status.finished: Завершено
+redesign.routines.status.running: Виконує
+redesign.routines.templateCategories.daily: Щодня
+redesign.routines.templateCategories.general: Загальне
+redesign.routines.templateCategories.weekly: Щотижня
+redesign.settingsHome.sections.models.title: Моделі
+redesign.settingsNavigation.agentSettings: Налаштування агента
+redesign.settingsNavigation.models: Моделі
+redesign.settingsPages.archive: Архівувати
+redesign.settingsPages.configuration.title: Конфігурація
+redesign.settingsPages.messaging.reconnect: Перепідключити
+redesign.settingsPages.schedules.scheduled: Заплановано
+redesign.usageStats.dialog.notNow: Не зараз
+redesign.usageStats.tray.clear: Очистити
+redesign.voiceKinds.ready: Готово
 rightSidebar.terminal: Термінал
 rightSidebar.tryAgain: Спробувати ще раз
 sendDiagnostics.cancel: Скасувати
@@ -406,6 +602,8 @@ settings.appearance.redesign.toolViewTitle: Виклики інструмент�
 settings.appearance.themeTitle: Тема
 settings.appearance.translucencyModeClear: Очистити
 settings.backup.cancel: Скасувати
+settings.backup.replaces.0: Пам'ять
+settings.backup.replaces.2: Навички
 settings.backup.retry: Повторити
 settings.billing.amountValidation.greaterThanThreshold: Сума поповнення має бути більшою за поріг.
 settings.billing.autoReload.cancel: Скасувати
@@ -518,6 +716,7 @@ settings.model.tasks.mcp.label: MCP
 settings.nav.keysTools: Інструменти
 settings.nav.mcp: MCP
 settings.nav.plugins: Плагіни
+settings.nav.sessions: Сеанси
 settings.nav.system: Система
 settings.nav.usage: Використання
 settings.notifications.completionSoundPreview: Уривок
@@ -529,6 +728,7 @@ settings.personalities.description: Опис
 settings.personalities.name: Назва
 settings.personalities.save: Зберегти
 settings.personalities.systemPrompt: Системний промпт
+settings.pluginPages.agentSettings: Налаштування агента
 settings.plugins.failed: не вдалося
 settings.plugins.installModal.install: Встановити
 settings.plugins.installModal.installing: Встановлення…
@@ -579,9 +779,11 @@ settings.vault.sources.statusUnlocked: Розблоковано
 shell.approvalMode.off: Вимкнено
 shell.gatewayMenu.connected: Підключено
 shell.gatewayMenu.disconnected: Відключено
+shell.gatewayMenu.gateway: Шлюз
 shell.modelMenu.usageUnavailable: Дані про використання тимчасово недоступні
 shell.modelOptions.options: Варіанти
 shell.modelOptions.thinking: Думає
+shell.statusbar.agents: Агенти
 shell.statusbar.compressions: 'Стиснень: {0}'
 shell.statusbar.contextUsagePanel.allowance.resetsIn: скидання через {0}
 shell.statusbar.contextUsagePanel.categories.conversation: Розмова
@@ -592,9 +794,11 @@ shell.statusbar.contextUsagePanel.categories.skills: Навички
 shell.statusbar.contextUsagePanel.categories.subagent_definitions: Визначення субагентів
 shell.statusbar.contextUsagePanel.categories.system_prompt: Системний промпт
 shell.statusbar.contextUsagePanel.categories.tool_definitions: Визначення інструментів
+shell.statusbar.gateway: Шлюз
 shell.statusbar.gatewayConnecting: підключення
 shell.statusbar.gatewayReady: готово
 shell.statusbar.gatewayRestarting: перезапуск…
+shell.statusbar.gatewayTitle: Шлюз
 shell.statusbar.modelNone: немає
 shell.statusbar.providerModelTitle: '{0} · {1}'
 shell.statusbar.resetStatusbar: Скинути до значень за замовчуванням
@@ -619,6 +823,8 @@ sidebar.gatewayGroups.aliasLabel: Відображувана назва
 sidebar.loading: Завантаження…
 sidebar.logs: Журнали
 sidebar.nav.messaging: Обмін повідомленнями
+sidebar.noSessions: Поки немає сесій
+sidebar.projectEmpty: Поки немає сесій
 sidebar.projects.create: Створити
 sidebar.projects.lowDiskCreating: Створення…
 sidebar.projects.lowDiskFree: Безкоштовний
@@ -627,12 +833,16 @@ sidebar.projects.menuDelete: Видалити
 sidebar.projects.removeFolder: Видалити
 sidebar.projects.removeFromSidebar: Сховати з бічної панелі
 sidebar.row.archive: Архівувати
+sidebar.row.deleteTitle: Видалити сесію?
+sidebar.row.deleted: Сесію видалено
 sidebar.row.renamed: Перейменовано
 sidebar.row.rollupRunning: 'виконується: {0}'
 sidebar.row.statusBackgroundSimple: Працює
 sidebar.row.statusDelegatingSimple: 'виконується: {0}'
 sidebar.row.taskStatusDone: Виконано
 sidebar.row.taskStatusRunning: Працює
+sidebar.row.untitledPlaceholder: Сесія без назви
+sidebar.sessions: Сеанси
 sidebar.statusDivider.done: Виконано
 sidebar.terminal: Термінал
 simplifiedAgents.agents: Агенти
@@ -671,6 +881,7 @@ starmap.filterAll: Усі
 starmap.loading: Завантаження…
 starmap.memory: Пам'ять
 starmap.refresh: Оновити
+statusStack.agents: Агенти
 statusStack.coding.close: Закрити
 statusStack.coding.scopeLastTurn: Останній хід
 statusStack.coding.staged: Індексовані

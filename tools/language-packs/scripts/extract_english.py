@@ -1,27 +1,39 @@
 """English source strings from a hermes-agent commit, flattened per surface.
 
-core: ``locales/en.yaml`` (nested YAML, ``{name}`` placeholders).
-tui:  ``ui-tui/src/i18n/en.ts`` evaluated with bun; a function leaf ``(a, b) => ...`` is rendered with
-      ``{0}``, ``{1}``, which is exactly how a ``<lang>.tui.yaml`` pack writes it.
+core:    ``locales/en.yaml`` (nested YAML, ``{name}`` placeholders).
+tui:     ``ui-tui/src/i18n/en.ts`` evaluated with bun; a function leaf ``(a, b) => ...`` is rendered with
+         ``{0}``, ``{1}``, which is exactly how a ``<lang>.tui.yaml`` pack writes it.
+desktop: every key a ``<lang>.desktop.yaml`` pack can carry, in the three layers Desktop resolves:
+         ``<key>`` (``apps/desktop/src/i18n/en.ts``), ``redesign.catalog.<key>`` (the redesigned shell's
+         English wording, ``i18n/redesign/en.ts``) and ``redesign.<namespace>.<key>`` (the English of
+         every redesign copy module in ``i18n/redesign-copy-keys.ts``). Only pure-template functions
+         are kept, as ``{0}``/``{1}`` text (the rule ``scripts/export_desktop.mts`` writes by).
+web:     ``web/src/i18n/en.ts``, arrays left out.
+
+The copy modules import the whole Desktop app, so the archive carries ``apps/desktop/src`` and
+``apps/desktop/electron`` and every third-party package they import is replaced by an inert stub
+(``_stub_packages``): evaluating the English needs no ``node_modules``. A module whose top level
+needs a real package fails the extraction, and the sync refuses to run on it.
 """
 
 from __future__ import annotations
 
 import io
 import json
+import re
 import shutil
 import subprocess
 import tarfile
 import tempfile
+from collections import defaultdict
 from pathlib import Path
 
 import yaml
 
-TUI_PATHS = ["ui-tui/src/i18n", "apps/shared", "apps/desktop/src/i18n",
-             "apps/desktop/src/app/settings/constants.ts", "apps/desktop/src/app/settings/field-copy.ts",
-             "web/src/i18n/en.ts"]
+TS_PATHS = ["ui-tui/src/i18n", "apps/shared", "apps/desktop/src", "apps/desktop/electron", "web/src/i18n/en.ts"]
 
 _FLATTEN_TS = """
+import { writeFileSync } from 'node:fs'
 import { en } from './ui-tui/src/i18n/en.ts'
 const out: Record<string, string> = {}
 const walk = (o: any, p: string) => {
@@ -35,6 +47,7 @@ const walk = (o: any, p: string) => {
 walk(en, '')
 import { en as desktop } from './apps/desktop/src/i18n/en.ts'
 import { enRedesign } from './apps/desktop/src/i18n/redesign/en.ts'
+import { REDESIGN_COPY_MODULES } from './apps/desktop/src/i18n/redesign-copy-keys.ts'
 import { en as web } from './web/src/i18n/en.ts'
 const PROBES = [0, 1, 2, 5]
 type Tree = Record<string, unknown>
@@ -68,9 +81,53 @@ function flat(tree: unknown, prefix = '', out: Record<string, string> = {}): Rec
 }
 
 const eligible = flat(desktop)
-for (const key of Object.keys(flat(enRedesign))) delete eligible[key]
-console.log(JSON.stringify({desktop: eligible, web: flat(JSON.parse(JSON.stringify(web, (_, v) => Array.isArray(v) ? undefined : v))), tui: out}))
+flat(enRedesign, 'redesign.catalog.', eligible)
+for (const mod of REDESIGN_COPY_MODULES) flat(mod.english, `redesign.${mod.namespace}.`, eligible)
+writeFileSync('english.json', JSON.stringify({desktop: eligible, web: flat(JSON.parse(JSON.stringify(web, (_, v) => Array.isArray(v) ? undefined : v))), tui: out}))
 """
+
+# `import x, { a, b as c } from 'pkg'`, `export { a } from 'pkg'`, `import 'pkg'`, `import('pkg')`.
+_IMPORT = re.compile(r"""(?:import|export)\s+(type\s+)?([\w*${},\s]*?)\s*from\s*['"]([^'"]+)['"]|import\s*\(?\s*['"]([^'"]+)['"]""")
+_LOCAL = re.compile(r"^(@/|@hermes/)")
+_PACKAGE = re.compile(r"(@[\w.-]+/)?[\w-][\w.-]*(/[\w.-]+)*")
+_JSX = {"jsx", "jsxs", "jsxDEV", "Fragment"}
+# Callable, constructible, and every property is itself: enough for a module top level to run.
+_STUB = """const handler = { get: (t, k) => (k === Symbol.toPrimitive ? () => '' : k === 'then' ? undefined : stub), apply: () => stub, construct: () => stub }
+const stub = new Proxy(function () {}, handler)
+export default stub
+"""
+
+
+def _stub_packages(root: Path) -> None:
+    """Write an ESM stub under ``node_modules`` for every third-party module ``apps/`` imports, exporting
+    each name some file imports from it."""
+    names: dict[str, set[str]] = defaultdict(set)
+    for path in (root / "apps").rglob("*"):
+        if path.suffix not in (".ts", ".tsx", ".mts") or not path.is_file():
+            continue
+        for type_only, clause, spec, bare in _IMPORT.findall(path.read_text(encoding="utf-8")):
+            spec = (spec or bare).split("?")[0]
+            if _LOCAL.match(spec) or not _PACKAGE.fullmatch(spec):
+                continue  # app code, a relative path, node:/bun: built-ins, or a string that only looks like an import
+            exported = names[spec]
+            braces = re.search(r"\{([^}]*)\}", clause or "")
+            for part in (braces.group(1).split(",") if braces and not type_only else []):
+                name = re.split(r"\s+as\s+", part.strip())[0]
+                if re.fullmatch(r"[A-Za-z_$][\w$]*", name) and name != "default":
+                    exported.add(name)
+    names["react/jsx-runtime"] |= _JSX
+    names["react/jsx-dev-runtime"] |= _JSX
+    for spec, exported in names.items():
+        parts = spec.split("/")
+        package = "/".join(parts[:2] if spec.startswith("@") else parts[:1])
+        sub = spec[len(package) + 1:]
+        folder = root / "node_modules" / package
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "package.json").write_text(json.dumps({"name": package, "type": "module", "main": "index.js"}))
+        target = folder / (sub if re.search(r"\.\w+$", sub) else f"{sub}.js") if sub else folder / "index.js"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        assets = (".css", ".svg", ".png", ".woff", ".woff2")
+        target.write_text("" if target.suffix in assets else _STUB + "".join(f"export const {n} = stub\n" for n in sorted(exported)))
 
 
 def flatten(node, prefix: str = "") -> dict[str, str]:
@@ -96,23 +153,19 @@ def english(core: Path, sha: str) -> dict[str, dict[str, str]]:
     core_en = flatten(yaml.safe_load(_git(core, "show", f"{sha}:locales/en.yaml")))
     with tempfile.TemporaryDirectory(prefix="i18n-en-") as tmp:
         root = Path(tmp)
-        archive = _git(core, "archive", sha, *TUI_PATHS)
+        archive = _git(core, "archive", sha, *TS_PATHS)
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             tar.extractall(root, filter="data")
-        (root / "node_modules" / "@hermes").mkdir(parents=True)
+        _stub_packages(root)
+        (root / "node_modules" / "@hermes").mkdir(parents=True, exist_ok=True)
         (root / "node_modules" / "@hermes" / "shared").symlink_to(root / "apps" / "shared")
-        # Only the two field-copy tables are needed. Do not initialize the Electron UI or icons.
-        settings = root / "apps/desktop/src/app/settings/constants.ts"
-        source = settings.read_text()
-        tables = source[source.index("export const FIELD_LABELS:"):source.index("export const SECTIONS:")]
-        settings.write_text("import { defineFieldCopy } from './field-copy'\n" + tables)
         (root / "tsconfig.json").write_text(json.dumps({"compilerOptions": {"paths": {"@/*": ["./apps/desktop/src/*"]}}}))
         (root / "flatten.ts").write_text(_FLATTEN_TS)
         bun = shutil.which("bun") or "bun"
         result = subprocess.run([bun, "--no-install", "flatten.ts"], env={"PATH": str(Path(bun).parent), "HOME": tmp}, cwd=root, capture_output=True, text=True)
         if result.returncode:
-            raise RuntimeError(f"TUI English extraction failed at {sha[:10]}: {result.stderr[-800:]}")
-        catalogs = json.loads(result.stdout)
+            raise RuntimeError(f"TS English extraction failed at {sha[:10]}: {result.stderr[-800:]}")
+        catalogs = json.loads((root / "english.json").read_text(encoding="utf-8"))
     if not all(catalogs[key] for key in ("tui", "desktop", "web")) or not core_en:
         raise ValueError("Empty English catalog; refusing sync")
     return {"core": core_en, **catalogs}
