@@ -1,3 +1,11 @@
+redesign.agentCapability.skills.summary: "{0} compétence(s) active(s) pour cet agent. Désactivez celles qu’il ne doit pas utiliser."
+redesign.agentCapability.tools.summary: "{0} ensemble(s) d’outils actif(s) · {1} outil(s). Désactivez ceux que cet agent ne doit pas utiliser."
+redesign.portalProjects.importDone: "Classements locaux synchronisés avec ce Hermes : {0}."
+redesign.portalProjects.importPartial: "Discussions synchronisées : {0} ; échecs à réessayer : {1}."
+redesign.routines.schedule.everyMinutes: "Toutes les {0} minutes"
+redesign.sshAgentTools.rowBadge: "Outils de l'agent"
+redesign.sshAgentTools.toggleDesc: "Permet à votre agent d'exécuter les outils de terminal et de fichiers sur cette machine via SSH."
+redesign.sshAgentTools.toggleTitle: "Autoriser les outils de l'agent"
 agents.activeCount: '{0} actifs'
 agents.ageDays: il y a {0}j
 agents.ageHours: il y a {0}h

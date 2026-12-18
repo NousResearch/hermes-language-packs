@@ -1,3 +1,14 @@
+redesign.agentCapability.skills.summary: "{0} Skills für diesen Agenten an. Schalte ab, was er nicht nutzen soll."
+redesign.agentCapability.tools.summary: "{0} Toolsets an · {1} Tools. Schalte ab, was dieser Agent nicht nutzen soll."
+redesign.connections.filters.activeFilters: "{0} Filter"
+redesign.machineVersions.updateAllConfirm: "{0} Rechner aktualisieren"
+redesign.portalProjects.importDone: "Lokale Projektzuordnungen mit diesem Hermes synchronisiert: {0}."
+redesign.portalProjects.importPartial: "Synchronisierte Chats: {0}; fehlgeschlagen (erneut versuchbar): {1}."
+redesign.portalProjects.importPrompt: "Lokale Projektzuordnungen von Chats mit diesem Hermes synchronisieren ({0})?"
+redesign.portalProjects.importRetry: "Lokale Projektzuordnungen synchronisieren ({0})…"
+redesign.sshAgentTools.rowBadge: "Agent-Tools"
+redesign.sshAgentTools.toggleDesc: "Erlaubt dem Agenten, Terminal- und Datei-Tools per SSH auf diesem Gerät auszuführen."
+redesign.sshAgentTools.toggleTitle: "Agent-Tools zulassen"
 agents.activeCount: '{0} aktiv'
 agents.ageDays: vor {0}d
 agents.ageHours: vor {0}h

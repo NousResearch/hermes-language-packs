@@ -1,3 +1,12 @@
+redesign.agentCapability.skills.summary: "{0} habilidades activas para este agente. Desactiva las que no deba usar."
+redesign.agentCapability.tools.summary: "{0} conjuntos activos · {1} herramientas. Desactiva las que este agente no deba usar."
+redesign.portalProjects.importDone: "Asignaciones locales sincronizadas con este Hermes: {0}."
+redesign.portalProjects.importPartial: "Chats sincronizados: {0}; con error (se pueden reintentar): {1}."
+redesign.portalProjects.importPrompt: "¿Sincronizar con este Hermes las asignaciones locales de chats a proyectos ({0})?"
+redesign.portalProjects.importRetry: "Sincronizar asignaciones locales a proyectos ({0})…"
+redesign.sshAgentTools.rowBadge: "Herramientas del agente"
+redesign.sshAgentTools.toggleDesc: "Permite que tu agente ejecute herramientas de terminal y archivos en esta máquina por SSH."
+redesign.sshAgentTools.toggleTitle: "Permitir herramientas del agente"
 agents.activeCount: '{0} activos'
 agents.ageDays: hace {0}d
 agents.ageHours: hace {0}h

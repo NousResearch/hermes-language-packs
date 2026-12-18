@@ -1,3 +1,18 @@
+redesign.agentCapability.skills.summary: "Включено навыков для этого агента: {0}. Выключите те, что ему не нужны."
+redesign.agentCapability.tools.summary: "Наборов включено: {0} · инструментов: {1}. Выключите те, что не нужны этому агенту."
+redesign.agentOverview.routinesValue: "{0} рутин"
+redesign.chatItems.itemsButton: "Элементов: {0}"
+redesign.designSystem.tokenCount: "Токенов: {0}"
+redesign.library.range: "{0}–{1} из {2}"
+redesign.machineVersions.updateAllConfirm: "Обновить машины: {0}"
+redesign.portalProjects.importDone: "Локальные привязки к проектам синхронизированы с этим Hermes: {0}."
+redesign.portalProjects.importPartial: "Синхронизировано чатов: {0}; не удалось (можно повторить): {1}."
+redesign.portalProjects.importPrompt: "Синхронизировать с этим Hermes локальные привязки чатов к проектам ({0})?"
+redesign.portalProjects.importRetry: "Синхронизировать локальные привязки к проектам ({0})…"
+redesign.settingsPages.archiveChats.afterDays: "Через {0} дн."
+redesign.sshAgentTools.rowBadge: "Инструменты агента"
+redesign.sshAgentTools.toggleDesc: "Позволяет агенту запускать инструменты терминала и файлов на этой машине по SSH."
+redesign.sshAgentTools.toggleTitle: "Разрешить инструменты агента"
 agents.ageDays: '{0}д назад'
 agents.ageHours: '{0}ч назад'
 agents.ageMinutes: '{0}м назад'
