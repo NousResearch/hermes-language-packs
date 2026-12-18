@@ -8,6 +8,14 @@ No GitHub sign-in is required. On builds with the on-demand catalog integration,
 
 For a manual install on a compatible build, use `hermes plugins install NousResearch/hermes-language-packs` and enable the plugin. Desktop and dashboard support require the corresponding Hermes clients. This repository does not publish an update to those clients by itself.
 
+## Who runs translation sync?
+
+Hermes contributors add English in `hermes-agent`. **Pack maintainers** review the [credential-free preview](.github/workflows/language-packs-tooling.yml) and own the translation run here. In manual mode, after English changes land and before requesting a new core pin, a maintainer selects [Actions → language-packs-sync → Run workflow](https://github.com/NousResearch/hermes-language-packs/actions/workflows/language-packs-sync.yml) on `main`.
+
+A successful schedule tick alone does not mean translations were published. Check that the **sync** job ran and that [the checkpoint](tools/language-packs/.source-sha) matches the processed Hermes revision. An unchanged revision is skipped; a checkpoint does not guarantee every language is complete. If sync is disabled, ask a pack administrator to review the [spending limit and run mode](tools/language-packs/README.md) first. Do not put credentials in a PR.
+
+Publishing translations here and approving a new bundled snapshot in the Hermes catalog are separate steps.
+
 ## Contributing translations
 
 The 16 language IDs are `af`, `ar`, `de`, `es`, `fr`, `ga`, `hu`, `it`, `ja`, `ko`, `pt`, `ru`, `tr`, `uk`, `zh`, and `zh-hant`. Desktop coverage is partial, especially for `af`, `ga`, `hu`, `it`, `ko`, `pt`, `tr`, and `uk`.
