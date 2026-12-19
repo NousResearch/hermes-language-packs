@@ -4,6 +4,7 @@ agents.ageHours: '{0} 小时前'
 agents.ageMinutes: '{0} 分钟前'
 agents.ageNow: 刚刚
 agents.ageSeconds: '{0} 秒前'
+agents.agentsCount#*: '{0} 个代理'
 agents.close: 关闭代理
 agents.delegation: 派发 {0}
 agents.done: 完成
@@ -30,6 +31,7 @@ agents.subtitle: 当前回合的子代理实时活动。
 agents.title: 派生树
 agents.tokens: '{0} 词元'
 agents.toolsCount: '{0} 个工具'
+agents.toolsCount#*: '{0} 个工具'
 agents.transcriptTruncated: 显示最新 16 KiB
 agents.transcriptUnavailable: 实时记录不可用
 agents.updatedAgo: 更新于 {0}
@@ -189,6 +191,7 @@ assistant.mcpSetup.removeTitle: 移除 MCP 服务器
 assistant.mcpSetup.removed: 已移除 {0}
 assistant.mcpSetup.sendFailed: 无法发送 MCP 设置响应
 assistant.mcpSetup.toolCount: '{0} 个工具'
+assistant.mcpSetup.toolCount#*: '{0} 个工具'
 assistant.mcpSetup.updateAction: 更新
 assistant.mcpSetup.updateTitle: 更新 MCP 服务器
 assistant.mcpSetup.updated: 已更新 {0}
@@ -230,9 +233,13 @@ assistant.thread.errorCodes.billing.body: 请充值额度，以继续在 {0} 上
 assistant.thread.errorCodes.billing.title: '{0} 额度已用完'
 assistant.thread.errorCodes.content_policy_blocked.body: '{0} 的安全过滤器拒绝了它。请修改消息后重新发送。'
 assistant.thread.errorCodes.content_policy_blocked.title: '{0} 拒绝了此消息'
+assistant.thread.errorCodes.context_overflow.body#*: 对话已超出 {1} 的上下文窗口。请压缩对话以继续。
+assistant.thread.errorCodes.context_overflow.body#1:none: 对话已超出模型的上下文窗口。请压缩对话以继续。
 assistant.thread.errorCodes.context_overflow.title: 此聊天过长
 assistant.thread.errorCodes.cron_session_read_only.body: 它只运行该任务，因此你的消息未被执行。请新建聊天后再发送。
 assistant.thread.errorCodes.cron_session_read_only.title: 此聊天属于一个定时任务
+assistant.thread.errorCodes.data_policy_denied.body#*: 此聊天包含来自已连接应用的结果。{0} 上的 {1} 可能会用你的数据进行训练，因此 Hermes 没有发送。请选择不训练的模型，或新建聊天。
+assistant.thread.errorCodes.data_policy_denied.body#1:none: 此聊天包含来自已连接应用的结果。{0} 上的 此模型 可能会用你的数据进行训练，因此 Hermes 没有发送。请选择不训练的模型，或新建聊天。
 assistant.thread.errorCodes.data_policy_denied.title: 此聊天需要不使用你的数据训练的模型
 assistant.thread.errorCodes.disk_full.body: Hermes 无法保存此对话。请释放空间后重试。
 assistant.thread.errorCodes.disk_full.title: 磁盘已满
@@ -263,6 +270,10 @@ assistant.thread.errorCodes.local_runtime_unavailable.bodyNoRetry: 本地模型�
 assistant.thread.errorCodes.local_runtime_unavailable.title: 无法连接本地模型服务器
 assistant.thread.errorCodes.loop_error.body: 处理回复时出现问题。请重试；若再次发生，请从错误详情中发送诊断信息。
 assistant.thread.errorCodes.loop_error.title: Hermes 无法完成此步骤
+assistant.thread.errorCodes.model_not_found.body#*: '{0} 未在你的账户上提供 {1}。请选择其他模型。'
+assistant.thread.errorCodes.model_not_found.body#1:none: '{0} 未在你的账户上提供 此模型。请选择其他模型。'
+assistant.thread.errorCodes.model_not_found.title#*: '{1} 不可用'
+assistant.thread.errorCodes.model_not_found.title#1:none: 此模型 不可用
 assistant.thread.errorCodes.no_reply.body: Hermes 已完成本轮，但回复未送达此窗口。请重试以重新发送。
 assistant.thread.errorCodes.no_reply.title: 未收到回复
 assistant.thread.errorCodes.overloaded.body: '{0} 负载过高，无法处理此请求。请稍后重试。'
@@ -270,6 +281,8 @@ assistant.thread.errorCodes.overloaded.title: '{0} 当前繁忙'
 assistant.thread.errorCodes.payload_too_large.body: 请求（含附件）超出了 {0} 的大小限制。请压缩对话或移除附件。
 assistant.thread.errorCodes.payload_too_large.title: 此消息过大
 assistant.thread.errorCodes.provider_policy_blocked.body: 你的 {0} 隐私设置排除了此模型的所有端点。请在 {0} 上更改设置，或选择其他模型。
+assistant.thread.errorCodes.provider_policy_blocked.title#*: '{0} 设置阻止了 {1}'
+assistant.thread.errorCodes.provider_policy_blocked.title#1:none: '{0} 设置阻止了 此模型'
 assistant.thread.errorCodes.rate_limit.body: 你已达到 {0} 的速率限制。请稍等片刻后重试。
 assistant.thread.errorCodes.rate_limit.title: '{0} 当前繁忙'
 assistant.thread.errorCodes.server_error.body: '{0} 返回了服务器错误。请稍后重试。'
@@ -282,9 +295,15 @@ assistant.thread.errorCodes.stream_drop.body: 回复完成前连接已断开。�
 assistant.thread.errorCodes.stream_drop.title: 流式连接错误
 assistant.thread.errorCodes.timeout.body: Hermes 无法连接到 {0}。请检查网络连接后重试。
 assistant.thread.errorCodes.timeout.title: 无法连接 {0}
+assistant.thread.errorCodes.truncated.body#*: '{1} 的回复在完成前中断了。点击“继续”从中断处接着生成。'
+assistant.thread.errorCodes.truncated.body#1:none: 模型 的回复在完成前中断了。点击“继续”从中断处接着生成。
 assistant.thread.errorCodes.truncated.title: 回复被截断
 assistant.thread.errorCodes.upstream_blocked.body: '{0} 前端的防火墙在请求到达模型前将其拒绝。请切换服务商，或为其设置自定义 User-Agent。'
 assistant.thread.errorCodes.upstream_blocked.title: '{0} 拦截了此请求'
+assistant.thread.errorCodes.upstream_rate_limit.body#*: '{1} 在 {0} 的上游受到速率限制，与你的账户无关。请稍后重试。'
+assistant.thread.errorCodes.upstream_rate_limit.body#1:none: 此模型 在 {0} 的上游受到速率限制，与你的账户无关。请稍后重试。
+assistant.thread.errorCodes.upstream_rate_limit.title#*: '{1} 当前繁忙'
+assistant.thread.errorCodes.upstream_rate_limit.title#1:none: 此模型 当前繁忙
 assistant.thread.errorCodes.usage_window.body: 你的方案包含的用量已用完，将在重置后恢复。在 /billing topup 中添加额度即可继续。
 assistant.thread.errorCodes.usage_window.title: 包含用量已用完
 assistant.thread.errorCodes.workspace_unavailable.body: 此聊天使用的文件夹已被移动或删除，因此你的消息未被执行。请重新创建该文件夹，或使用“移动到项目”为聊天指定其他文件夹，然后重试。
@@ -334,6 +353,8 @@ assistant.thread.errorStartNewChatLink: 新建聊天
 assistant.thread.errorStartNewSession: 开始新会话
 assistant.thread.errorSwitchModelFailed: 无法切换模型
 assistant.thread.errorSwitchProvider: 切换服务商
+assistant.thread.errorSwitchToModel#*: 切换到 {0}（{1}）
+assistant.thread.errorSwitchToModel#1:none: 切换到 {0}
 assistant.thread.errorUpgradePlan: 升级套餐
 assistant.thread.errorUseCredits: 开启用额度继续
 assistant.thread.errorUseCreditsFailed: 无法开启用额度继续
@@ -342,6 +363,7 @@ assistant.thread.failedTurnRetry.action: 再次发送
 assistant.thread.failedTurnRetry.after: ，如果你仍希望我执行它。
 assistant.thread.failedTurnRetry.before: 你的请求未被处理。
 assistant.thread.filesChanged: '{0} 个文件已更改'
+assistant.thread.filesChanged#*: '{0} 个文件已更改'
 assistant.thread.goForward: 前进
 assistant.thread.loadingLocalModel: 正在将 {0} 载入内存
 assistant.thread.loadingResponse: Hermes 正在加载回复
@@ -356,6 +378,7 @@ assistant.thread.readAloudFailed: 朗读失败
 assistant.thread.readAloudFullResponseHint: 按住 Shift 点击：朗读完整回复
 assistant.thread.refresh: 刷新
 assistant.thread.reply: 回复
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: 你
 assistant.thread.replyingTo: 正在回复 {0}
 assistant.thread.restoreBody: 此提示之后的所有消息将从对话中移除，并从此处重新运行该提示。
@@ -365,6 +388,8 @@ assistant.thread.restoreFromHere: 恢复检查点 — 从此提示重新运行
 assistant.thread.restoreNext: 恢复下一个检查点
 assistant.thread.restorePrevious: 恢复上一个检查点
 assistant.thread.restoreTitle: 恢复到此检查点？
+assistant.thread.resumeWhenBackgroundDone#*: '{0} 个后台任务完成后将自动继续'
+assistant.thread.resumeWhenBackgroundDone#0=1: 后台任务完成后将自动继续
 assistant.thread.reviewChanges: 查看
 assistant.thread.reviewGroup: '{0} 次自我改进回顾'
 assistant.thread.reviewingToolOutput: 正在分析工具输出
@@ -414,12 +439,14 @@ assistant.tool.copyQuery: 复制查询
 assistant.tool.copyResults: 复制结果
 assistant.tool.copyUrl: 复制 URL
 assistant.tool.failedCalls: '{0} 次工具调用失败'
+assistant.tool.failedCalls#*: '{0} 次工具调用失败'
 assistant.tool.failedMany: '{0} 个步骤失败'
 assistant.tool.failedOne: 1 个步骤失败
 assistant.tool.loadFullOutputFailed: 无法加载完整输出
 assistant.tool.loadingFullOutput: 加载中…
 assistant.tool.memoryWriteNoted: 已记下记忆写入
 assistant.tool.notRecordedCalls: 另有 {0} 次工具调用未记录
+assistant.tool.notRecordedCalls#*: 另有 {0} 次工具调用未记录
 assistant.tool.outputAlt: 工具输出
 assistant.tool.prefixes.browser: 浏览器
 assistant.tool.prefixes.web: 网页
@@ -452,7 +479,9 @@ assistant.tool.titleTemplates.actionQuoted: '{0}“{1}”'
 assistant.tool.titleTemplates.actionTarget: '{0}{1}'
 assistant.tool.titleTemplates.prefixedDone: '{0}{1}'
 assistant.tool.titleTemplates.runningPrefixedTool: 正在运行{0}{1}
+assistant.tool.titleTemplates.runningPrefixedTool#*: 正在运行{0}{1}
 assistant.tool.titleTemplates.runningTool: 正在运行 {0}
+assistant.tool.titleTemplates.runningTool#*: 正在运行 {0}
 assistant.tool.titles.browser_click.done: 已点击页面元素
 assistant.tool.titles.browser_click.pending: 正在点击页面元素
 assistant.tool.titles.browser_click.pendingAction: 正在点击
@@ -821,6 +850,8 @@ commandCenter.pets.noneAvailable: 暂无可用宠物——请在下方选择一�
 commandCenter.pets.placeholder: 搜索宠物…
 commandCenter.pets.staleBackend: 请重启 Hermes 以使用宠物功能——当前后端版本过旧。
 commandCenter.pets.title: 宠物
+commandCenter.pets.toggleFailed#*: 无法开启宠物显示。
+commandCenter.pets.toggleFailed#0:none: 无法关闭宠物显示。
 commandCenter.pets.turnOff: 关闭
 commandCenter.pets.turnOn: 开启
 commandCenter.pinSession: 置顶会话
@@ -850,6 +881,7 @@ commandCenter.settingsFields: 设置字段
 commandCenter.sharedGatewayRestartConfirm: 全部重启
 commandCenter.sharedGatewayRestartDescription: 此设备上的所有机器人都会重新连接：{0}
 commandCenter.sharedGatewayRestartTitle: 重启共享网关？
+commandCenter.sharedGatewayRestarted#*: 共享网关已重启（{0} 个机器人）
 commandCenter.startInBranch: 在 {0} 中开始新对话
 commandCenter.statApiCalls: API 调用
 commandCenter.statCost: 预估成本
@@ -915,6 +947,7 @@ composer.attachUrlDesc: Hermes 将抓取该页面并作为本回合的上下文�
 composer.attachUrlTitle: 附加 URL
 composer.attachmentOnly: 仅附件回合
 composer.attachments: '{0} 个附件'
+composer.attachments#*: '{0} 个附件'
 composer.browseAllSessions: 浏览所有会话…
 composer.cancelDictation: 取消听写
 composer.changeModel: 切换模型
@@ -1138,6 +1171,8 @@ composer.voiceAccessNextPinned: 下次通话：此选项下不可用。请登录
 composer.voiceAccessNextSubscription: 下次通话：你的 {0} 套餐
 composer.voiceAccessNoSubscription: '{0} 没有登录选项：它使用你的 {1} API 密钥。'
 composer.voiceAccessNotSignedIn: '{0} 登录：未连接'
+composer.voiceAccessNous#*: Nous 额度：可用（付费 Nous 账户）
+composer.voiceAccessNous#0:none: Nous 额度：不可用（需要付费 Nous 账户）
 composer.voiceAccessNousOnly: 仅 Nous 额度
 composer.voiceAccessNousRefresh: Nous 额度：通话开始时会刷新你的 Nous 登录
 composer.voiceAccessSignedIn: '{0} 登录：已连接'
@@ -1222,6 +1257,7 @@ connectorsPage.accounts.aliasTaken: 该名称已被使用。
 connectorsPage.accounts.heading: 账号
 connectorsPage.accounts.remove: 移除
 connectorsPage.accounts.rename: 重命名
+connectorsPage.accounts.renameLabel: '{0} 的新名字'
 connectorsPage.accounts.status.expired: 授权已过期
 connectorsPage.accounts.status.failed: 连接失败
 connectorsPage.accounts.status.inactive: 未启用
@@ -1314,10 +1350,13 @@ cron.control.catchUpHint: Hermes 未运行期间错过的运行如何处理。
 cron.control.catchUpLabel: 错过的运行
 cron.control.failedStop: 无法停止运行
 cron.control.finishedFirst: 运行在停止前已结束
+cron.control.lastCancelled#*: '上次运行已取消: {0}'
+cron.control.lastCancelled#0:none: 上次运行已取消
 cron.control.nothingToStop: 没有正在进行的运行
 cron.control.stop: 停止
 cron.control.stopped: 运行已取消
 cron.control.stopping: 正在停止…
+cron.count#*: '{0} 个任务'
 cron.createAction: 创建定时任务
 cron.createDesc: 排程一个提示词以自动运行。使用 cron 语法或类似"每 15 分钟"的自然语言。
 cron.createTitle: 新建定时任务
@@ -1460,6 +1499,8 @@ desktop.imageDownloadFailed: 图片下载失败
 desktop.imagePreviewFailed: 图片预览失败
 desktop.imageSaved: 图片已保存
 desktop.imageWriteFailed: 无法将图片写入磁盘。
+desktop.machineUnreachable#*: 无法连接到 {0}
+desktop.machineUnreachable#0:none: 无法连接到机器
 desktop.modelSwitchConfirmBody: 此模型切换需要确认。
 desktop.modelSwitchConfirmLabel: 仍然切换
 desktop.modelSwitchConfirmTitle: 切换到 {0}？
@@ -1517,6 +1558,8 @@ desktop.unknownProfile: 未知配置档案
 desktop.warningLine: 警告：{0}
 desktop.yoloArmed: 此对话已启用 YOLO
 desktop.yoloOff: YOLO 已关闭
+desktop.yoloSystem#*: 此会话 YOLO 已开启
+desktop.yoloSystem#0:none: 此会话 YOLO 已关闭
 desktop.yoloToggleFailed: 无法切换 YOLO
 desktop.zoomIn: 放大
 desktop.zoomOut: 缩小
@@ -1604,9 +1647,13 @@ firstRun.tours.full: 全部展示给我
 firstRun.tours.quick: 快速导览
 firstRun.tours.skip: 跳过，来做点东西
 firstRun.useName: 使用“{0}”
+freePlanLimit.body#*: 您的免费额度将于 {0} 重置。付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Hermes 在云端运行。即使您关闭电脑，Hermes 也能继续工作。
+freePlanLimit.body#0:none: 付费套餐每月 20 美元起，包含适用于所有模型的使用额度，还可让 Hermes 在云端运行。即使您关闭电脑，Hermes 也能继续工作。
 freePlanLimit.sendPrompt: 发送上一条消息
 freePlanLimit.sendWhenResets: 额度重置后发送
 freePlanLimit.sendsAt: 将于 {0} 发送
+freePlanLimit.status#*: 免费额度已用尽 · {0} 重置
+freePlanLimit.status#0:none: 免费额度已用尽
 freePlanLimit.title: 您的免费额度已用尽
 freePlanLimit.viewPlans: 查看套餐
 freePlanLimit.welcomeBack: 欢迎回来！要我发送您上一条消息吗？
@@ -1709,6 +1756,7 @@ install.installLocalDesc: 下载 Hermes，创建 Python 环境，并在这台电
 install.installLocalTitle: 本地安装 Hermes
 install.installTo: 将安装到
 install.lines: '{0} 行'
+install.lines#*: '{0} 行'
 install.localStartUnavailable: 无法启动本地安装。请重启 Hermes Desktop 后重试。
 install.noOutput: 暂无输出。
 install.oneTimeTitle: Hermes 需要一次性安装
@@ -1738,6 +1786,8 @@ install.stageStates.running: 安装中
 install.stageStates.skipped: 已跳过
 install.stageStates.succeeded: 完成
 install.testConnection: 测试连接
+install.testSucceeded#*: 已连接到 {0} ({1})。
+install.testSucceeded#1:none: 已连接到 {0}。
 install.tokenDesc: 粘贴远程网关 .env 文件中的会话令牌。
 install.tokenTitle: 会话令牌
 install.transcriptSaved: 完整记录已保存到
@@ -2001,6 +2051,7 @@ messaging.openLogs: 打开日志
 messaging.openSetupGuide: 打开设置指南
 messaging.pairingLockedOut: 批准失败次数过多，该平台已被暂时锁定，请稍后再试。
 messaging.pendingAria: '{0} 条待处理配对请求'
+messaging.pendingAria#*: '{0} 条待处理配对请求'
 messaging.pendingRequests: 待处理请求（{0}）
 messaging.platformDisabled: '{0} 已禁用'
 messaging.platformEnabled: '{0} 已启用'
@@ -2099,6 +2150,8 @@ messaging.turnOn: 开启 {0}
 messaging.unknown: 未知
 messaging.unsavedChanges: 有未保存的更改
 messaging.waitingChip: '{0} 个等待中'
+messaging.waitingSince#*: '{0} 分钟前'
+messaging.waitingSince#0=0: 刚刚
 modelAssignment.confirmAction: 确认
 modelAssignment.confirmDetail: 仅在你接受此权衡时确认。
 modelAssignment.confirmTitle: 模型选择警告
@@ -2120,6 +2173,7 @@ modelPicker.limitNames.month: 每月
 modelPicker.limitNames.top_tier: 每月大型模型
 modelPicker.limitNames.week: 每周
 modelPicker.limitReached: 已达{0}上限
+modelPicker.limitReached#*: 已达{0}上限
 modelPicker.limitThenCredits: 付费模型现在使用你的额度（按量付费）
 modelPicker.limitThenCreditsLarge: 大型模型现在使用你的额度（按量付费）
 modelPicker.limitThenWait: 在此之前仅可使用免费模型
@@ -2165,6 +2219,7 @@ notifications.backendOutOfDateMessage: 你的 Hermes 后端早于当前桌面构
 notifications.backendOutOfDateTitle: 后端版本过旧
 notifications.clearAll: 全部清除
 notifications.configIssues.message: Hermes 在 config.yaml 中发现 {0} 个问题。修复前这些设置可能会被忽略。
+notifications.configIssues.message#*: Hermes 在 config.yaml 中发现 {0} 个问题。修复前这些设置可能会被忽略。
 notifications.configIssues.title: config.yaml 存在问题
 notifications.copyDetail: 复制详情
 notifications.copyDetailFailed: 无法复制通知详情
@@ -2177,6 +2232,8 @@ notifications.errors.diskFull: 磁盘已满 — 请腾出一些空间后再试�
 notifications.errors.elevenLabsNeedsKey: ElevenLabs STT 需要 ELEVENLABS_API_KEY。
 notifications.errors.elevenLabsRejectedKey: ElevenLabs 拒绝了该 API key (401)。
 notifications.errors.errorPage: 服务器返回了错误 ({0})。请重试。
+notifications.errors.errorPage#*: 服务器返回了错误 ({0})。请重试。
+notifications.errors.errorPage#0:none: 服务器返回了错误。请重试。
 notifications.errors.gatewayAuthFailed: 网关认证失败 — 请检查你的 API_SERVER_KEY。
 notifications.errors.gatewayConnectionChanged: 此操作进行期间 Hermes 重新连接了。请重试。
 notifications.errors.gatewayDisconnected: 与 Hermes 的连接已断开。它会自动重新连接；请稍后重试。
@@ -2201,6 +2258,7 @@ notifications.mcp.needsAuthTitle: MCP 服务器需要重新认证
 notifications.mcp.signIn: 登录
 notifications.mcp.view: 查看
 notifications.more: 另外 {0} 条通知
+notifications.more#*: 另外 {0} 条通知
 notifications.native.accessReadBody: 只读：{0}
 notifications.native.accessReadWriteBody: 读写：{0}
 notifications.native.accessTitle: 需要文件夹访问权限
@@ -2228,6 +2286,7 @@ notifications.show: 显示
 notifications.updateDesktopApp: 更新应用
 notifications.updateHermes: 更新 Hermes
 notifications.updateReadyMessage: 有 {0} 项新更改可用。
+notifications.updateReadyMessage#*: 有 {0} 项新更改可用。
 notifications.updateReadyMessageAppInstaller: Hermes 新版本已就绪。现在更新，Windows 会自动完成。
 notifications.updateReadyMessageUnknown: 有新更新可用。
 notifications.updateReadyTitle: 有可用更新
@@ -2237,6 +2296,8 @@ notifications.voice.ackSteer: 好的，我加上。
 notifications.voice.ackWeb: 我这就查一下。
 notifications.voice.authFallbackQuota: 你的 {1} 语音额度已用完，因此本次 {0} 通话使用你的 {2} API 密钥（按分钟计费）。
 notifications.voice.authFallbackRefused: 你的 {1} 套餐拒绝了 {0}，因此本次通话使用你的 {2} API 密钥（按分钟计费）。
+notifications.voice.authFallbackToNous#*: 你的 {2} API 密钥无法接通这次 {0} 通话，因此改用你的 Nous 额度（按秒计费）。
+notifications.voice.authFallbackToNous#3:none: 你的 {1} 套餐无法接通这次 {0} 通话，因此改用你的 Nous 额度（按秒计费）。
 notifications.voice.autoFallback: '{0} 无法使用你的 {1} 账户启动，因此本次通话自动改用{2}。'
 notifications.voice.configureSpeechToText: 配置语音转文字后即可使用语音模式。
 notifications.voice.couldNotStartSession: 无法启动语音会话
@@ -2276,6 +2337,8 @@ notifications.voice.speechFailed: 无法朗读回复：{0} 出错。回复仍保
 notifications.voice.speechKeyRejected: 无法朗读回复：{0} 拒绝了密钥。请在 设置 > 语音 中修复。
 notifications.voice.speechProviderUnknown: 语音服务商
 notifications.voice.speechUnavailable: 无法朗读回复：此智能体未设置语音。回复会保留在聊天中。
+notifications.voice.subscriptionRefused#*: '{0} 无法使用你的 {1} 套餐启动：语音额度已用完或套餐不含语音。将 {0} 切换到你的 {2} API 密钥即可继续。'
+notifications.voice.subscriptionRefused#3:none: '{0} 无法使用你的 {1} 套餐启动：语音额度已用完或套餐不含语音。添加 {2} API 密钥即可继续。'
 notifications.voice.transcriptionFailed: 语音转写失败
 notifications.voice.transcriptionUnavailable: 语音转写暂不可用。
 notifications.voice.tryRecordingAgain: 请再录一次。
@@ -2403,6 +2466,7 @@ preview.console.selected: 已选择 {0} 条
 preview.console.sendEntry: 将此条目发送到对话
 preview.console.sendToChat: 发送到对话
 preview.console.sentMessage: 已将 {0} 条日志添加到输入框
+preview.console.sentMessage#*: 已将 {0} 条日志添加到输入框
 preview.console.sentTitle: 已发送到对话
 preview.console.title: 预览控制台
 preview.diff: 差异
@@ -2418,6 +2482,8 @@ preview.linkHint: ⌘/Ctrl+点击在预览面板打开
 preview.loading: 正在加载预览
 preview.missingBody: '{0} 已被删除、移动，或其临时位置已被清除。此标签页不会在下次启动时恢复。'
 preview.missingTitle: 文件已不存在
+preview.noInlineBody#*: '{0} 仍可作为上下文附件。'
+preview.noInlineBody#0:none: 此文件类型 仍可作为上下文附件。
 preview.noInlineTitle: 没有内联预览
 preview.openInBrowser: 在浏览器中打开
 preview.openInExternal: 在外部打开
@@ -2434,6 +2500,7 @@ preview.reportExport.checking: 正在检查这台电脑可以导出的格式…
 preview.reportExport.doneMessage: '{0}，位于 {1}'
 preview.reportExport.doneTitle: 报告已导出
 preview.reportExport.exportAction: 导出 {0} 种格式
+preview.reportExport.exportAction#*: 导出 {0} 种格式
 preview.reportExport.exporting: 正在导出…
 preview.reportExport.failedTitle: 导出失败
 preview.reportExport.openCopy: 打开副本
@@ -2463,6 +2530,7 @@ preview.unknownSize: 大小未知
 preview.unpin: 从工作区取消固定
 preview.unsavedChanges: 未保存的更改
 preview.web.addComments: 添加 {0} 条批注
+preview.web.addComments#*: 添加 {0} 条批注
 preview.web.address: 地址
 preview.web.addressPlaceholder: 输入地址
 preview.web.annotate: 标注
@@ -2482,10 +2550,15 @@ preview.web.failedToLoad: 预览加载失败
 preview.web.fallbackTitle: 预览
 preview.web.fileChanged: 文件已变更，正在重新加载预览：{0}
 preview.web.filesChanged: '{0} 个文件变更，正在重新加载预览：{1}'
+preview.web.finishedRestarting#*: 'Hermes 已完成预览服务器重启: {0}'
+preview.web.finishedRestarting#0:none: Hermes 已完成预览服务器重启
 preview.web.goBack: 后退
 preview.web.goForward: 前进
 preview.web.hideConsole: 隐藏预览控制台
 preview.web.hideDevTools: 隐藏预览 DevTools
+preview.web.loadFailedConsole#*: '加载失败 ({0}): {1}'
+preview.web.loadFailedConsole#0:none: '加载失败: {1}'
+preview.web.loadFailedConsole#0=0: '加载失败: {1}'
 preview.web.lookingRestart: Hermes 正在查找要重启的预览服务器 ({0})
 preview.web.moduleMimeDescription: 模块脚本使用了错误的 MIME 类型。这通常表示静态文件服务器正在服务 Vite/React 应用，而不是项目开发服务器。
 preview.web.openDevTools: 打开预览 DevTools
@@ -2534,6 +2607,7 @@ profiles.colorFor: 颜色
 profiles.connectGateway: 管理网关…
 profiles.copySetup: 复制安装命令
 profiles.copying: 复制中…
+profiles.count#*: '{0} 个配置档案'
 profiles.createAction: 创建配置档案
 profiles.createDesc: 配置档案是相互独立的 Hermes 环境：各自拥有独立的配置、技能和 SOUL.md。
 profiles.created: 配置档案已创建
@@ -2641,6 +2715,7 @@ profiles.setColor: 设置颜色 {0}
 profiles.setupCopied: 安装命令已复制
 profiles.showAllProfiles: 显示全部配置档案
 profiles.skills: '{0} 个技能'
+profiles.skills#*: '{0} 个技能'
 profiles.skillsLabel: 技能
 profiles.soulDesc: 内置于此配置档案的系统提示词与人格指令。
 profiles.soulMissing: 此配置档案尚无 SOUL.md 文件。在下方输入指令并保存即可创建。config.yaml 中的人格预设需单独管理。
@@ -2677,6 +2752,8 @@ promptNotices.desktopCommands.importRemote: /import 在网关主机上安装配�
 promptNotices.desktopCommands.noDiff: 自该检查点以来没有更改。
 promptNotices.desktopCommands.processesHeader: 后台进程（{0}）：
 promptNotices.desktopCommands.reopenForRewind: 重新打开此对话以查看回退后的内容。
+promptNotices.desktopCommands.restored#*: 已恢复检查点 {0}。
+promptNotices.desktopCommands.restored#0:none: 已恢复检查点。
 promptNotices.desktopCommands.rewound: 已从此对话中回退 {0} 条消息。
 promptNotices.desktopCommands.rollbackFailed: 回滚失败：{0}
 promptNotices.desktopCommands.rollbackUsage: 用法：/rollback [list] | diff <n|hash> | <n|hash> [file] [--all]
@@ -2717,6 +2794,8 @@ promptNotices.sessionCommands.steerQueued: 引导已排队 — 将在下一次�
 promptNotices.sessionCommands.steerRejected: 引导被拒绝 — 没有进行中的回合，已排队到下一回合
 promptNotices.sessionCommands.steerUsage: 用法：/steer <提示>
 promptNotices.sessionCommands.titleCleared: 已清除会话标题。
+promptNotices.sessionCommands.titleSet#*: 已设置会话标题：{0}（会话初始化完成后生效）
+promptNotices.sessionCommands.titleSet#1:none: 已设置会话标题：{0}
 promptNotices.sessionCommands.undidOne: 已撤销 {0} 条消息 — 被移除的消息已放回输入框
 promptNotices.sessionCommands.undidOther: 已撤销 {0} 条消息 — 被移除的消息已放回输入框
 promptNotices.sessionCommands.undoNothing: 没有可撤销的内容
@@ -3080,6 +3159,7 @@ redesign.appearanceTheme.sidebarViews.slim.1: 更窄的行，仍保留舒适的�
 redesign.capabilitiesPage.0: Hermes 能使用的一切：现有的、已允许的和已登录的。
 redesign.capabilitiesPage.1: 要为某个智能体开启或关闭某项内容，请打开
 redesign.capabilitiesPage.2: 。
+redesign.catalog.agents.agentsCount#*: '{0} 个智能体'
 redesign.catalog.agents.close: 关闭智能体
 redesign.catalog.agents.emptyDesc: 当某个回合派发任务时，子智能体会在此实时显示进度。
 redesign.catalog.agents.emptyTitle: 暂无活跃子智能体
@@ -3181,6 +3261,7 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: 机器状态、日�
 redesign.catalog.commandCenter.sections.sessions: 对话
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 此设备上的所有智能体都会重新连接：{0}
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: 为所有智能体重启 Hermes？
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: Hermes 已重启（{0} 个智能体）
 redesign.catalog.commandCenter.statSessions: 对话
 redesign.catalog.common.bots: 智能体
 redesign.catalog.composer.attachUrlDesc: 智能体将抓取该页面并作为本回合的上下文。
@@ -3232,6 +3313,7 @@ redesign.catalog.cron.blueprints.emptyDesc: 此后端上没有可用的例行任
 redesign.catalog.cron.blueprints.scheduled: 已从蓝图创建例行任务
 redesign.catalog.cron.blueprints.subtitle: 现成的例行任务模板
 redesign.catalog.cron.close: 关闭例行任务
+redesign.catalog.cron.count#*: '{0} 个例行任务'
 redesign.catalog.cron.createAction: 创建例行任务
 redesign.catalog.cron.createDesc: 设置自动运行的提示词。运行时间可使用 Cron 语法或“每 15 分钟”这样的自然语言。
 redesign.catalog.cron.createTitle: 新建例行任务
@@ -3283,6 +3365,8 @@ redesign.catalog.desktop.sessionReconnectFailed: 无法重新连接此对话
 redesign.catalog.desktop.sessionUnavailable: 对话不可用
 redesign.catalog.desktop.setProfileFailed: 设置智能体失败
 redesign.catalog.desktop.unknownProfile: 未知智能体
+redesign.catalog.desktop.yoloSystem#*: 此对话 YOLO 已开启
+redesign.catalog.desktop.yoloSystem#0:none: 此对话 YOLO 已关闭
 redesign.catalog.firstRun.guide.intro: 完成几项可选偏好设置后，即可正常对话。设置过程不会创建对话。
 redesign.catalog.firstRun.guide.upgradeRequired: 此机器上的 Hermes 需要更新才能进行无对话设置。请在该机器上运行 hermes update，重启 Hermes，然后重试。你的对话保持不变。
 redesign.catalog.firstRun.intro.greeting: 你好，我是你的智能体。
@@ -3382,6 +3466,8 @@ redesign.catalog.onboarding.headerTitle: 开始设置你的智能体
 redesign.catalog.preview.saveScopeChanged: 请切换回原来的连接和智能体以保存此草稿。
 redesign.catalog.preview.web.askRestart: 让智能体重启服务器
 redesign.catalog.preview.web.blankPageBody: 在上方输入地址开始浏览，或让智能体打开一个页面。
+redesign.catalog.preview.web.finishedRestarting#*: '智能体已完成预览服务器重启: {0}'
+redesign.catalog.preview.web.finishedRestarting#0:none: 智能体已完成预览服务器重启
 redesign.catalog.preview.web.lookingRestart: 智能体正在查找要重启的预览服务器 ({0})
 redesign.catalog.preview.web.remoteLoopback: 该地址指向运行智能体的那台机器，而不是本机。浏览器面板在本地加载页面，因此远程开发服务器需要端口转发或可访问的主机名。
 redesign.catalog.preview.web.restartFailedMessage: 智能体无法重启服务器。
@@ -3394,6 +3480,7 @@ redesign.catalog.profiles.cloneFromDefaultDesc: 从你的默认智能体复制�
 redesign.catalog.profiles.cloneFromDesc: 从选中的智能体复制设置、技能和 SOUL.md。
 redesign.catalog.profiles.close: 关闭智能体
 redesign.catalog.profiles.connectGateway: 管理机器…
+redesign.catalog.profiles.count#*: '{0} 个智能体'
 redesign.catalog.profiles.createAction: 创建智能体
 redesign.catalog.profiles.createDesc: 每个智能体都有自己的指令、设置和对话，也可以使用不同的技能。
 redesign.catalog.profiles.created: 智能体已创建
@@ -3458,6 +3545,8 @@ redesign.catalog.promptNotices.desktopCommands.subagentsHeader: 子智能体（{
 redesign.catalog.promptNotices.sessionCommands.busy: 对话忙碌中 — 智能体仍在回复。请先停止当前回复（Stop 按钮，或在终端中按 Ctrl+C），然后再运行 /{0}。
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: 对话忙碌中 — 正在运行 /compress；完成后再运行 /{0}。
 redesign.catalog.promptNotices.sessionCommands.titleCleared: 已清除对话标题。
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 已设置对话标题：{0}（对话开始后生效）
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 已设置对话标题：{0}
 redesign.catalog.prompts.gatewayDisconnected: 机器未连接
 redesign.catalog.prompts.secretDesc: 智能体需要一个凭据才能继续。
 redesign.catalog.prompts.sudoCommandUnavailable: 此智能体未提供命令。如果无法在对话中确认，请取消。
@@ -3498,6 +3587,9 @@ redesign.catalog.settings.appearance.textDirectionDesc: 设置对话消息和输
 redesign.catalog.settings.appearance.themeProfileNote: 已为智能体「{0}」保存——每个智能体保留各自的主题。
 redesign.catalog.settings.appearance.tipsDesc: 偶尔显示来自应用和智能体的提示，每条提示只出现一次。开始使用满30天后自动关闭，你可以重新开启。
 redesign.catalog.settings.appearance.toursDesc: 让智能体逐步高亮每个位置，带你熟悉应用。开始使用满30天后自动关闭，你可以重新开启。
+redesign.catalog.settings.backup.pitchPoints.1: 移动应用中无缝使用：在手机上与同样的智能体聊天，历史记录一并保留。
+redesign.catalog.settings.backup.pitchPoints.2: 处处是同一批智能体：桌面端、网页和移动端都连接到同一个地方。
+redesign.catalog.settings.backup.pitchPoints.3: 你的电脑保持原样：这只是复制你的智能体，不会把它们移走。
 redesign.catalog.settings.backup.replaces.0: 记忆
 redesign.catalog.settings.backup.replaces.2: 技能
 redesign.catalog.settings.backup.replaces.4: 例行任务
@@ -3603,6 +3695,8 @@ redesign.catalog.settings.notifications.kinds.inbox.label: 例行任务结果
 redesign.catalog.settings.notifications.kinds.input.description: 智能体提出了问题，或需要密码或密钥。
 redesign.catalog.settings.plugins.installModal.desktopTargetFromPackage: 从上方的包加载到本应用 — 所有智能体共用
 redesign.catalog.settings.plugins.installModal.nextChat: 更多工具将在下一次对话中可用
+redesign.catalog.settings.plugins.installModal.partialInstall#*: 插件只安装了一部分：智能体部分已安装在提交 {0}，但由于仓库在你审阅后有变更，桌面部分未能随之安装。在“高级”中打开强制重装，可用显示的版本替换两部分；或取消，仅保留智能体部分。
+redesign.catalog.settings.plugins.installModal.partialInstall#0:none: 插件只安装了一部分：智能体部分已安装，但由于仓库在你审阅后有变更，桌面部分未能随之安装。在“高级”中打开强制重装，可用显示的版本替换两部分；或取消，仅保留智能体部分。
 redesign.catalog.settings.plugins.installModal.profileLabel: 安装到智能体
 redesign.catalog.settings.profileScope.editsProfile: 此页面的更改将应用于智能体“{0}”。
 redesign.catalog.settings.searchPlaceholder.gateway: 机器连接…
@@ -3655,6 +3749,7 @@ redesign.catalog.shell.statusbar.gatewayTitle: 机器
 redesign.catalog.shell.statusbar.messagingStopped: 消息服务已停止
 redesign.catalog.shell.statusbar.openAgents: 打开智能体
 redesign.catalog.shell.statusbar.openCron: 打开例行任务
+redesign.catalog.shell.statusbar.subagents#*: '{0} 个子智能体'
 redesign.catalog.shell.statusbar.toggleSessionTimer: 对话计时
 redesign.catalog.sidebar.cronJobs: 例行任务
 redesign.catalog.sidebar.filter.profile: 智能体
@@ -3678,6 +3773,8 @@ redesign.catalog.sidebar.projects.moveBusy: 请先停止正在运行的回合，
 redesign.catalog.sidebar.projects.moveFailed: 无法移动对话
 redesign.catalog.sidebar.projects.showAllCount: 显示全部 {0} 个对话
 redesign.catalog.sidebar.projects.showAllSessions: 显示所有对话
+redesign.catalog.sidebar.projects.toggle#*: 展开 {0} 对话
+redesign.catalog.sidebar.projects.toggle#1:none: 收起 {0} 对话
 redesign.catalog.sidebar.row.copyIdFailed: 无法复制对话 ID
 redesign.catalog.sidebar.row.deleteTitle: 删除对话？
 redesign.catalog.sidebar.row.deleted: 对话已删除
@@ -3694,6 +3791,7 @@ redesign.catalog.sidebar.showPinnedDetails: 显示智能体和机器
 redesign.catalog.sidebar.showSessions: 显示对话
 redesign.catalog.skillDeepLink.installDescription: 此技能将在新对话中可用。请仅安装可信来源的内容。
 redesign.catalog.skills.appliesToNewSessions: '{0} 将应用于新对话。'
+redesign.catalog.skills.bulkUpdated#*: 已为新对话更新 {0} 项。
 redesign.catalog.skills.changesApplyNewSessions: 更改将应用于新对话。
 redesign.catalog.skills.openAgentSettings: 智能体设置
 redesign.catalog.skills.openToolLibrary: 浏览工具目录
@@ -3725,6 +3823,7 @@ redesign.catalog.statusStack.control.controlUnavailable: '对话控制不可用:
 redesign.catalog.statusStack.control.dueWaitingForIdle: 已到期，等待对话空闲
 redesign.catalog.statusStack.control.loopDeferredNotice: 活跃目标当前正在控制对话。
 redesign.catalog.statusStack.control.waitSession: 等待对话 {0}
+redesign.catalog.statusStack.subagents#*: '{0} 个子智能体'
 redesign.catalog.tips.items.artifacts.text: 所有对话里的图片、文件和链接，都汇总在资源库中。
 redesign.catalog.tips.items.artifacts.title: 智能体做过的一切
 redesign.catalog.tips.items.command-palette.text: 对话、设置、技能和命令都能从命令面板找到。
@@ -3734,6 +3833,7 @@ redesign.catalog.tips.items.profiles.text: 每个智能体都有自己的指令�
 redesign.catalog.tips.items.profiles.title: 智能体彼此独立
 redesign.catalog.tips.items.skills.text: 技能是一组说明文件，智能体会在需要时自行加载。
 redesign.catalog.titlebar.searchTitle: 搜索对话、视图与操作
+redesign.catalog.titlebar.unreadSessions#*: '{0} 个未读对话'
 redesign.catalog.updates.applyStatus.noReturn: 后端未恢复在线。更新可能未完成——请检查运行 Hermes 的机器。
 redesign.catalog.updates.bundleSwapPendingDesc: 更新后的应用已安装完成，只需重启 Hermes 即可加载新版本。对话记录和设置不会受到影响。
 redesign.catalog.webhooks.disabledBody: Webhook 独立于聊天渠道运作。在此启用以接受传入的 HTTP 事件；仅当订阅投递到 Telegram、Discord、Slack 或其他渠道时才需要聊天渠道。
@@ -4804,6 +4904,7 @@ settings.appearance.embedsAsk: 询问
 settings.appearance.embedsDesc: 富预览会从第三方网站（YouTube、X 等）加载。询问会在你允许前显示占位符；总是会自动加载；关闭则保留纯链接。
 settings.appearance.embedsOff: 关闭
 settings.appearance.embedsReset: 重置 {0} 个已允许的服务
+settings.appearance.embedsReset#*: 重置 {0} 个已允许的服务
 settings.appearance.embedsTitle: 内嵌预览
 settings.appearance.fileBrowserDesc: 打开工作区时，在聊天旁显示文件浏览器。标题栏的切换按钮也会更改此设置。
 settings.appearance.fileBrowserTitle: 文件浏览器
@@ -4827,6 +4928,7 @@ settings.appearance.pet.adoptFailed: 无法领养 {0}
 settings.appearance.pet.chooseDesc: 选择后会自动安装（如需）并设为当前宠物。
 settings.appearance.pet.chooseTitle: 选择宠物
 settings.appearance.pet.count: '{0} 个宠物。'
+settings.appearance.pet.count#*: '{0} 个宠物。'
 settings.appearance.pet.countCapped: 显示 {1} 个中的 {0} 个——输入关键词以缩小范围。
 settings.appearance.pet.delete: 删除 {0}
 settings.appearance.pet.deleteBody: 此操作会永久删除宠物，且无法重新安装。
@@ -4898,6 +5000,7 @@ settings.appearance.themeSearchPlaceholder: 搜索本地主题或 VS Code 市场
 settings.appearance.themeTitle: 主题
 settings.appearance.tipsDesc: 偶尔显示来自应用和 Hermes 的提示，每条提示只出现一次。开始使用满30天后自动关闭，你可以重新开启。
 settings.appearance.tipsReset: 再次显示 {0} 条提示
+settings.appearance.tipsReset#*: 再次显示 {0} 条提示
 settings.appearance.tipsTitle: 应用内提示
 settings.appearance.title: 外观
 settings.appearance.toolViewDesc: 产品模式隐藏原始工具数据；技术模式显示完整输入/输出。
@@ -4933,7 +5036,10 @@ settings.backup.backupSaved: 已保存。
 settings.backup.cancel: 取消
 settings.backup.collision: '{0} 上已有名为 {1} 的智能体。请为这个智能体选一个新名字。'
 settings.backup.copyAgents: 将 {0} 个智能体复制到 {1}
+settings.backup.copyAgents#*: 将 {0} 个智能体复制到 {1}
 settings.backup.doneAgents: '{0} 个智能体现已在 {1} 上，与原有的智能体并列。'
+settings.backup.doneAgents#*: '{0} 个智能体现已在 {1} 上，与原有的智能体并列。'
+settings.backup.doneTitle: 已复制
 settings.backup.down: 离线
 settings.backup.duplicateName: 这里的另一个智能体已经使用了这个名字。
 settings.backup.invalidName: 请使用小写字母、数字、- 和 _（不能是“default”）。
@@ -4987,6 +5093,8 @@ settings.billing.buyCredits.openPortal: 打开门户
 settings.billing.buyCredits.processing: 处理中…正在确认结算
 settings.billing.buyCredits.retry: 重试
 settings.billing.buyCredits.title: 立即购买额度
+settings.billing.charge.added#*: 已添加 ${0}。
+settings.billing.charge.added#0:none: 已添加额度。
 settings.billing.charge.authenticationRequired: 银行要求验证（3DS）。请在门户完成验证以完成本次购买。
 settings.billing.charge.checkBody: 无法检查扣款。
 settings.billing.charge.checkTitle: 无法检查扣款
@@ -5020,6 +5128,8 @@ settings.billing.errors.noPaymentMethod.message: 💳 尚未保存用于终端�
 settings.billing.errors.noPaymentMethod.title: 没有已保存的银行卡
 settings.billing.errors.orgAccessDenied.message: 此令牌未绑定到你可管理的组织
 settings.billing.errors.orgAccessDenied.title: 组织访问被拒绝
+settings.billing.errors.rateLimited.message#*: 🟡 当前扣款请求过多（请约 {0} 分钟后重试）。这不是支付失败。
+settings.billing.errors.rateLimited.message#0=0: 🟡 当前扣款请求过多。这不是支付失败。
 settings.billing.errors.rateLimited.title: 当前扣款请求过多
 settings.billing.errors.remoteSpendingReconnect: '{0} 请从“设置 → 网关”重新连接以重新授权此设备。'
 settings.billing.errors.remoteSpendingRevoked.messageByAdmin: 管理员已停止此终端的远程支出。
@@ -5029,6 +5139,8 @@ settings.billing.errors.roleRequired.message: 添加资金需要组织管理员�
 settings.billing.errors.roleRequired.title: 需要管理员权限
 settings.billing.errors.sessionRevoked.message: 你的会话已登出。请从“设置 → 网关”重新登录。
 settings.billing.errors.sessionRevoked.title: 会话已登出
+settings.billing.errors.stripeUnavailable.message#*: Stripe 遇到问题，请约 {0} 分钟后重试
+settings.billing.errors.stripeUnavailable.message#0=0: Stripe 遇到问题，请稍后重试
 settings.billing.errors.stripeUnavailable.title: Stripe 遇到问题
 settings.billing.errors.timeout.message: 账单请求超时。
 settings.billing.errors.timeout.title: 账单请求超时
@@ -5063,6 +5175,8 @@ settings.billing.plan.checkingChange: 正在检查此变更…
 settings.billing.plan.confirmDowngrade: 确认降级
 settings.billing.plan.current: 当前套餐
 settings.billing.plan.downgrade: 降级
+settings.billing.plan.effectScheduled#*: 更改为 {0}，于 {1} 生效。现在不扣费；在此之前保留当前套餐。每月额度变化：{2}。
+settings.billing.plan.effectScheduled#2:none: 更改为 {0}，于 {1} 生效。现在不扣费；在此之前保留当前套餐。
 settings.billing.plan.empty: 目前没有可切换的套餐。
 settings.billing.plan.notScheduleable: 无法在此安排该变更。
 settings.billing.plan.scheduled: 已安排
@@ -5501,6 +5615,8 @@ settings.gateway.authTitle: 认证
 settings.gateway.cloudConnectFailed: 无法连接到该智能体
 settings.gateway.cloudDesc: 只需登录 Hermes Cloud 一次，即可从你账户下的智能体中选择——无需粘贴 URL。
 settings.gateway.cloudSignInFailed: Hermes Cloud 登录失败
+settings.gateway.connectedTo#*: 已连接到 {0} · Hermes {1}
+settings.gateway.connectedTo#1:none: 已连接到 {0}
 settings.gateway.diagnostics: 诊断
 settings.gateway.diagnosticsDesc: 在文件管理器中显示 desktop.log，网关启动失败时很有用。
 settings.gateway.enterUrlFirst: 请先输入远程 URL。
@@ -5790,7 +5906,12 @@ settings.managedUpdates.updating: 更新中…
 settings.mcp.allServers: 所有服务器
 settings.mcp.authenticate: 认证
 settings.mcp.authenticatedMessage: '{0}：{1} 个工具'
+settings.mcp.authenticatedMessage#*: '{0}：{1} 个工具'
 settings.mcp.authenticatedTitle: 已认证
+settings.mcp.capabilitySummary#*: 已启用 {0} 个工具、{1} 个提示、{2} 个资源
+settings.mcp.capabilitySummary#1=0: 已启用 {0} 个工具、{2} 个资源
+settings.mcp.capabilitySummary#1=0&2=0: 已启用 {0} 个工具
+settings.mcp.capabilitySummary#2=0: 已启用 {0} 个工具、{1} 个提示
 settings.mcp.costTokens: 每次调用约 {0} token
 settings.mcp.deepLinkConfirm: 添加服务器
 settings.mcp.deepLinkDescription: 一个链接请求将此 MCP 服务器添加到 Hermes。请检查下方的完整配置——它来自该链接，而非 Hermes。
@@ -5881,6 +6002,8 @@ settings.model.moaOpenProviders: 打开提供方
 settings.model.moaPreset: 预设
 settings.model.moaReferenceHint: 默认每轮仅建议一次
 settings.model.moaReferenceTitle: 参考 {0}
+settings.model.moaReferenceToggle#*: 禁用参考 {1}
+settings.model.moaReferenceToggle#0:none: 启用参考 {1}
 settings.model.moaSetDefault: 设为默认
 settings.model.moaTitle: 混合智能体（Mixture of Agents）
 settings.model.model: 模型
@@ -5901,6 +6024,7 @@ settings.model.speed: 速度
 settings.model.speedStandard: 标准
 settings.model.staleAuxAfter: " 运行，而不是主模型。"
 settings.model.staleAuxBefore: "{0} 个辅助任务（{1}）仍由 "
+settings.model.staleAuxBefore#*: "{0} 个辅助任务（{1}）仍由 "
 settings.model.staleAuxDismiss: 不再显示
 settings.model.staleAuxOtherProviders: 其他提供方
 settings.model.subagents.catalogFailed: 模型目录不可用。请手动输入提供商和模型，或重试。
@@ -6127,6 +6251,7 @@ settings.pluginPages.empty: 还没有插件提供设置。
 settings.pluginPages.manage: 管理插件
 settings.pluginPages.missing: 该插件没有设置页面，可能已被禁用或卸载。
 settings.pluginPages.pageCount: '{0} 个页面'
+settings.pluginPages.pageCount#*: '{0} 个页面'
 settings.plugins.failed: 失败
 settings.plugins.installModal.advanced: 高级
 settings.plugins.installModal.agentFailed: 智能体插件安装失败
@@ -6160,6 +6285,8 @@ settings.plugins.installModal.missingEnv: 缺少环境变量：{1}。请在设�
 settings.plugins.installModal.missingEnvAction: 去设置
 settings.plugins.installModal.nextChat: 更多工具将在下一次聊天中可用
 settings.plugins.installModal.nothingToInstall: 此包在这里没有可安装的内容。
+settings.plugins.installModal.partialInstall#*: 插件只安装了一部分：代理部分已安装在提交 {0}，但由于仓库在你审阅后有变更，桌面部分未能随之安装。在“高级”中打开强制重装，可用显示的版本替换两部分；或取消，仅保留代理部分。
+settings.plugins.installModal.partialInstall#0:none: 插件只安装了一部分：代理部分已安装，但由于仓库在你审阅后有变更，桌面部分未能随之安装。在“高级”中打开强制重装，可用显示的版本替换两部分；或取消，仅保留代理部分。
 settings.plugins.installModal.pinToCommit: 固定到提交（可选）
 settings.plugins.installModal.pinToCommitHint: 安装同一 SHA 的所有人都会得到相同的代码；固定后插件将拒绝更新，直到重新固定。留空则安装最新提交。
 settings.plugins.installModal.pinToCommitInvalid: 必须是完整的 40 位提交 SHA（不接受分支和标签）。
@@ -6170,12 +6297,19 @@ settings.plugins.installModal.profileLabel: 安装到配置文件
 settings.plugins.installModal.repoLabel: 仓库
 settings.plugins.installModal.reviewRepository: 检查仓库
 settings.plugins.installModal.reviewedByNous: 已由 Nous 审核。
+settings.plugins.installModal.reviewedPin#*: 已审核的固定提交 {0}
+settings.plugins.installModal.reviewedPin#0:none: 已审核的固定提交
 settings.plugins.installModal.runInBackground: 在后台运行
 settings.plugins.installModal.securityIntro: 请仅安装你信任的来源 — 如需了解将添加的内容，可先查看下方仓库。
 settings.plugins.installModal.selectComponent: 请至少选择一个要安装的组件。
+settings.plugins.installModal.serverNotConnected#*: MCP 服务器 {0} 未连接：{1}
+settings.plugins.installModal.serverNotConnected#1:none: MCP 服务器 {0} 未连接。
 settings.plugins.installModal.sourceHeading: 源代码
+settings.plugins.installModal.sourceMoved#*: 自你审阅后仓库已变更。请先审阅新版本（提交 {0}）再安装。
+settings.plugins.installModal.sourceMoved#0:none: 自你审阅后仓库已变更。正在读取新版本…
 settings.plugins.installModal.title: 安装插件
 settings.plugins.installModal.toolsConnected: 已连接 {0} 个工具
+settings.plugins.installModal.toolsConnected#*: 已连接 {0} 个工具
 settings.plugins.installModal.unverified: 未验证
 settings.plugins.installModal.verified: 已验证
 settings.plugins.installModal.versionLabel: 版本
@@ -6308,6 +6442,7 @@ settings.sessions.clearDirFailed: 无法清除默认目录
 settings.sessions.defaultDirDesc: 新会话默认从此文件夹开始，除非你选择其他目录。留空则使用你的 home 目录。
 settings.sessions.defaultDirTitle: 默认项目目录
 settings.sessions.defaultDirUpdated: 默认项目目录已更新
+settings.sessions.defaultDirUpdated#*: 默认项目目录已更新
 settings.sessions.defaultsTo: 默认使用 {0}。
 settings.sessions.deleteConfirm: 永久删除“{0}”？此操作无法撤销。
 settings.sessions.deleteFailed: 删除失败
@@ -6317,6 +6452,7 @@ settings.sessions.emptyArchivedTitle: 暂无归档
 settings.sessions.failedLoad: 无法加载已归档会话
 settings.sessions.loading: 正在加载已归档会话…
 settings.sessions.messages: '{0} 条消息'
+settings.sessions.messages#*: '{0} 条消息'
 settings.sessions.notSet: 未设置
 settings.sessions.restored: 已恢复
 settings.sessions.unarchive: 取消归档
@@ -6391,6 +6527,7 @@ settings.toolsets.browserRealProfile.prompt.title: 让网站保持登录状态
 settings.toolsets.browserRealProfile.reimportSignins: 重新导入登录信息
 settings.toolsets.browserRealProfile.signinsFailed: 无法将登录信息导入应用内浏览器
 settings.toolsets.browserRealProfile.signinsImported: 已使用浏览器配置文件中的 {0} 个 Cookie 登录应用内浏览器。
+settings.toolsets.browserRealProfile.signinsImported#*: 已使用浏览器配置文件中的 {0} 个 Cookie 登录应用内浏览器。
 settings.toolsets.browserRealProfile.signinsImportedTitle: 应用内浏览器登录
 settings.toolsets.browserRealProfile.signinsRemote: 此后端运行在另一台机器上，因此不会将其浏览器配置文件导入应用内浏览器。
 settings.toolsets.browserRealProfile.unavailable: 不可用：运行 Hermes 的机器没有将 Chrome、Edge、Brave 或 Chromium 设为默认浏览器，因此没有可复制的配置文件。云端智能体始终没有。
@@ -6405,6 +6542,7 @@ settings.toolsets.failedSelectModel: 选择 {0} 失败
 settings.toolsets.loadingConfig: 正在加载配置
 settings.toolsets.loadingModels: 正在加载模型目录…
 settings.toolsets.modelCount: '{0} 个模型'
+settings.toolsets.modelCount#*: '{0} 个模型'
 settings.toolsets.modelDefault: 默认
 settings.toolsets.modelInUse: 使用中
 settings.toolsets.modelInactiveHint: 请先选择此后端，然后再更改其模型。
@@ -6649,6 +6787,8 @@ shell.modelMenu.favorites: 收藏
 shell.modelMenu.followDefault: 使用设置中的默认模型
 shell.modelMenu.free: 免费
 shell.modelMenu.limited: 已限额
+shell.modelMenu.limitedTip#*: '{0} 已达到用量上限，将于 {1} 重置；现在就可以先选好之后要用的模型。'
+shell.modelMenu.limitedTip#1:none: '{0} 已达到用量上限；现在就可以先选好重置后要用的模型。'
 shell.modelMenu.limitedUntil: 限额至 {0}
 shell.modelMenu.localSetup.action: 设置
 shell.modelMenu.localSetup.text: '{0} 适合这台电脑 · 下载 {1}'
@@ -6660,17 +6800,28 @@ shell.modelMenu.noModels: 未找到模型
 shell.modelMenu.pickDeferred: '{0} 将从你的下一条消息开始生效'
 shell.modelMenu.poolAccount: 账户 {0}
 shell.modelMenu.poolAccounts: '{0} 个账户'
+shell.modelMenu.poolAccounts#*: '{0} 个账户'
 shell.modelMenu.poolLimited: '{0}/{1} 个账户已限额'
 shell.modelMenu.poolUnavailable: 请重新登录
 shell.modelMenu.poolUnknown: 用量暂不可用
+shell.modelMenu.priceTitle#*: 输入 {0}/Mtok · 输出 {1}/Mtok · 缓存读取 {2}/Mtok
+shell.modelMenu.priceTitle#2:none: 输入 {0}/Mtok · 输出 {1}/Mtok
 shell.modelMenu.refreshModels: 刷新模型
 shell.modelMenu.removeFavorite: 从收藏中移除
 shell.modelMenu.search: 搜索模型
 shell.modelMenu.sessionExpired: 会话已过期
 shell.modelMenu.sessionExpiredDetail: 你的会话已过期。请重新连接以继续。
+shell.modelMenu.signInExpired#*: '{0} 登录已过期'
+shell.modelMenu.signInExpired#0:none: 登录已过期
 shell.modelMenu.usageLastKnown: 剩余 {0}%（{1}的数据）
+shell.modelMenu.usageLeft#*: 剩余 {0}%
+shell.modelMenu.usageLeft#0:other: 剩余 {0}% · {1} 重置
+shell.modelMenu.usageLeft#0:other&1:none: 剩余 {0}%
 shell.modelMenu.usageTip: '{0} 即将达到用量上限。'
 shell.modelMenu.usageUnavailable: 暂时无法获取用量
+shell.modelMenu.usageWindow#*: '{0}：剩余 {1}%'
+shell.modelMenu.usageWindow#1:other: '{0}：剩余 {1}%，{2} 重置'
+shell.modelMenu.usageWindow#1:other&2:none: '{0}：剩余 {1}%'
 shell.modelOptions.daybreakFailed: Daybreak 更新失败
 shell.modelOptions.effort: 推理强度
 shell.modelOptions.extendedContext: '{0} 上下文'
@@ -6703,6 +6854,7 @@ shell.statusbar.closeAgents: 关闭代理
 shell.statusbar.closeCommandCenter: 关闭命令中心
 shell.statusbar.commit: 提交 {0}
 shell.statusbar.commitsBehind: 落后 {1} {0} 个提交
+shell.statusbar.commitsBehind#*: 落后 {1} {0} 个提交
 shell.statusbar.compressions: 压缩次数：{0}
 shell.statusbar.connectionCloud: '云端: {0}'
 shell.statusbar.connectionRemote: '远程: {0}'
@@ -6774,6 +6926,7 @@ shell.statusbar.restart: 重启
 shell.statusbar.running: '{0} 个运行中'
 shell.statusbar.showTerminal: 显示终端
 shell.statusbar.starmap: 记忆图谱
+shell.statusbar.subagents#*: '{0} 个子代理'
 shell.statusbar.switchModel: 切换模型
 shell.statusbar.systemResources.gpuMemory: 显存
 shell.statusbar.systemResources.gpuUtilization: GPU 利用率
@@ -6865,6 +7018,7 @@ sidebar.loading: 加载中…
 sidebar.logs: 日志
 sidebar.markAllRead: 全部标记为已读
 sidebar.messageCount: '{0} 条消息'
+sidebar.messageCount#*: '{0} 条消息'
 sidebar.nav.artifacts: 产物
 sidebar.nav.capabilities: 技能与工具
 sidebar.nav.cron: 定时任务
@@ -6971,6 +7125,8 @@ sidebar.projects.showAllSessions: 显示所有会话
 sidebar.projects.staleBackend: 请更新 Hermes 后端以创建项目——当前后端比桌面应用旧（设置 → 更新 → 后端）。
 sidebar.projects.startWork: 新建工作树
 sidebar.projects.startWorkFailed: 无法创建工作树
+sidebar.projects.toggle#*: 展开 {0} 会话
+sidebar.projects.toggle#1:none: 收起 {0} 会话
 sidebar.projects.undoHide: 撤销
 sidebar.projects.worktreeProjectLabel: 项目
 sidebar.projects.worktreeProjectNone: 没有包含文件夹的项目
@@ -7002,6 +7158,7 @@ sidebar.row.hideTabBar: 隐藏标签栏
 sidebar.row.markRead: 标记为已读
 sidebar.row.markUnread: 标记为未读
 sidebar.row.messageCount: '{0} 条消息'
+sidebar.row.messageCount#*: '{0} 条消息'
 sidebar.row.needsInput: 需要你输入
 sidebar.row.newWindow: 新窗口
 sidebar.row.openInNewTab: 在新标签页中打开
@@ -7011,9 +7168,13 @@ sidebar.row.openInTerminal: 在终端中打开
 sidebar.row.ownedByProfile: 配置档：{0}
 sidebar.row.pin: 置顶
 sidebar.row.popoverDelegatingAdvanced: '{0} 个子代理运行中'
+sidebar.row.popoverDelegatingAdvanced#*: '{0} 个子代理运行中'
 sidebar.row.popoverDelegatingSimple: 正在收尾 · 剩余 {0} 个任务
+sidebar.row.popoverDelegatingSimple#*: 正在收尾 · 剩余 {0} 个任务
 sidebar.row.popoverWorkingAdvanced: 正在撰写回复 · {0} 个子代理运行中
+sidebar.row.popoverWorkingAdvanced#*: 正在撰写回复 · {0} 个子代理运行中
 sidebar.row.popoverWorkingSimple: 正在撰写回复 · {0} 个任务运行中
+sidebar.row.popoverWorkingSimple#*: 正在撰写回复 · {0} 个任务运行中
 sidebar.row.rename: 重命名…
 sidebar.row.renameDesc: 留空则清除。
 sidebar.row.renameFailed: 重命名失败
@@ -7027,10 +7188,13 @@ sidebar.row.sessionRunning: 会话运行中
 sidebar.row.srAllTasksDoneAdvanced: 所有子代理已完成
 sidebar.row.srAllTasksDoneSimple: 所有任务已完成
 sidebar.row.srDelegatingAdvanced: 回复已就绪，仍有 {0} 个子代理在运行
+sidebar.row.srDelegatingAdvanced#*: 回复已就绪，仍有 {0} 个子代理在运行
 sidebar.row.srDelegatingSimple: 回复已就绪，仍有 {0} 个任务在运行
+sidebar.row.srDelegatingSimple#*: 回复已就绪，仍有 {0} 个任务在运行
 sidebar.row.statusBackgroundAdvanced: 后台任务
 sidebar.row.statusBackgroundSimple: 运行中
 sidebar.row.statusDelegatingAdvanced: '{0} 个子代理'
+sidebar.row.statusDelegatingAdvanced#*: '{0} 个子代理'
 sidebar.row.statusDelegatingSimple: '{0} 个运行中'
 sidebar.row.statusNeedsInput: 需要输入
 sidebar.row.statusNeedsYou: 需要你
@@ -7056,8 +7220,10 @@ sidebar.statusDivider.done: 已完成
 sidebar.statusDivider.working: 进行中
 sidebar.terminal: 终端
 sidebar.toolCallCount: '{0} 次工具调用'
+sidebar.toolCallCount#*: '{0} 次工具调用'
 simplifiedAgents.agents: 智能体
 simplifiedAgents.chatCount: '{0} 个对话'
+simplifiedAgents.chatCount#*: '{0} 个对话'
 simplifiedAgents.chatCountAtLeast: '{0}+ 个对话'
 simplifiedAgents.chats: 对话
 simplifiedAgents.clearSearchToCollapse: 清除搜索以折叠对话
@@ -7097,6 +7263,7 @@ skills.all: 全部
 skills.appliesToNewSessions: '{0} 将应用于新会话。'
 skills.archive: 归档
 skills.bulkNoChange: 没有需要更改的内容。
+skills.bulkUpdated#*: 已为新会话更新 {0} 项。
 skills.changesApplyNewSessions: 更改将应用于新会话。
 skills.configureToolset: 配置 {0}
 skills.configured: 已配置
@@ -7118,6 +7285,7 @@ skills.hub.connectingHubs: 正在连接技能中心…
 skills.hub.featured: 精选技能
 skills.hub.files: 文件
 skills.hub.findings: '{0} 项发现'
+skills.hub.findings#*: '{0} 项发现'
 skills.hub.install: 安装
 skills.hub.installStarted: 正在安装 {0}…
 skills.hub.installed: 已安装
@@ -7133,6 +7301,8 @@ skills.hub.policyBlock: 安装被策略阻止
 skills.hub.preview: 预览
 skills.hub.previewFailed: 技能预览失败
 skills.hub.resultCount: '{0} 个结果（{1}ms）'
+skills.hub.resultCount#*: '{0} 个结果（{1}ms）'
+skills.hub.resultCount#1:none: '{0} 个结果'
 skills.hub.scan: 扫描
 skills.hub.scanFailed: 安全扫描失败
 skills.hub.scanning: 扫描中…
@@ -7175,6 +7345,8 @@ skills.plugins.autoUpdate: 自动更新
 skills.plugins.autoUpdateFailed: 无法更改插件自动更新
 skills.plugins.autoUpdateTip: 网关检查时（每 {0} 小时）自动应用插件更新。更新后的代码在新会话中加载。
 skills.plugins.capabilitiesTitle: 主机能力
+skills.plugins.catalogProvenance#*: 从 Hermes 目录安装，固定提交 {0}。
+skills.plugins.catalogProvenance#0:none: 从 Hermes 目录安装。
 skills.plugins.checkFailed: 无法检查更新
 skills.plugins.checkForUpdates: 检查更新
 skills.plugins.checkUnsupported: 此后端无法检查插件更新。请更新 Hermes 以启用
@@ -7235,6 +7407,8 @@ skills.plugins.previewScriptRevoke: 撤销对 {0} 的访问
 skills.plugins.previewScriptRevokeUnsaved: 无法保存此更改，因此它仅在 Hermes 重启前有效。目前 {0} 在 {1} 上被阻止。
 skills.plugins.previewScriptRevoked: '{0} 不能再在 {1} 上运行脚本。'
 skills.plugins.restartRequired: 需要重启
+skills.plugins.restartRequiredBanner#*: '{0} 个插件需要重启 Hermes 才能生效：{1}。'
+skills.plugins.restartRequiredBanner#0=1: '{1} 需要重启 Hermes 才能生效。'
 skills.plugins.restartRequiredTip: 重启 Hermes 后此插件才会生效。
 skills.plugins.restartRequiredToast: '{0} 已开启。重启 Hermes 后生效。'
 skills.plugins.serverStates.connected: 已连接
@@ -7251,6 +7425,10 @@ skills.plugins.uninstallTip: 从 {1} 卸载 {0}
 skills.plugins.uninstalled: '{0} 已卸载。重启网关后完全卸载。'
 skills.plugins.uninstalledDesktop: '{0} 已卸载。'
 skills.plugins.updateAll: 全部更新
+skills.plugins.updateAllDone#*: 已更新 {0} 个，{1} 个需要审核，{2} 个失败
+skills.plugins.updateAllDone#1=0: 已更新 {0} 个，{2} 个失败
+skills.plugins.updateAllDone#1=0&2=0: 已更新 {0} 个
+skills.plugins.updateAllDone#2=0: 已更新 {0} 个，{1} 个需要审核
 skills.plugins.updateAllFailed: 无法更新插件
 skills.plugins.updateAllNone: 所有插件均已是最新
 skills.plugins.updateAllTip: 检查所有已安装的插件，并应用无需审核的更新
@@ -7258,6 +7436,7 @@ skills.plugins.updateFailed: 无法更新 {0}
 skills.plugins.updateToPin: 更新到 {0}
 skills.plugins.updated: '{0} 已更新到当前目录固定提交。重启网关后生效。'
 skills.plugins.updatesAvailable: 有 {0} 个插件更新可用
+skills.plugins.updatesAvailable#*: 有 {0} 个插件更新可用
 skills.plugins.updatesSection: 更新
 skills.plugins.updatingAll: 正在更新…
 skills.plugins.useDesktopHalfInApp: 在应用中使用 {0}
@@ -7282,6 +7461,8 @@ skills.sortMostUsedDesc: ↓ 最常用
 skills.tabPlugins: 插件
 skills.tabSkills: 技能
 skills.tabToolsets: 工具集
+skills.toggleToolset#*: 开启 {0} 工具集
+skills.toggleToolset#1:none: 关闭 {0} 工具集
 skills.toolSecretsHint: 此智能体使用的 API 密钥、端点和提供商。提供商登录凭据可能在智能体之间共享；使用同一 Nous 账户的智能体会共享托管连接器账户。
 skills.toolsetDisabled: 工具集已禁用
 skills.toolsetEnabled: 工具集已启用
@@ -7303,6 +7484,7 @@ starmap.importBtn: 加载
 starmap.importEmpty: 粘贴图谱代码以加载。
 starmap.importMap: 导入图谱
 starmap.importSuccess: 已加载包含 {0} 个节点的图谱。
+starmap.importSuccess#*: 已加载包含 {0} 个节点的图谱。
 starmap.importedBadge: 导入的图谱
 starmap.loadFailed: 无法加载记忆图谱
 starmap.loading: 加载中…
@@ -7357,6 +7539,7 @@ statusStack.coding.scopeBranch: 分支
 statusStack.coding.scopeLastTurn: 上一轮
 statusStack.coding.scopeUncommitted: 未提交
 statusStack.coding.sessionBranches: '{0} 个分支'
+statusStack.coding.sessionBranches#*: '{0} 个分支'
 statusStack.coding.sessionBranchesTitle: 此对话正在处理的分支
 statusStack.coding.stage: 暂存
 statusStack.coding.stageAll: 全部暂存
@@ -7406,11 +7589,14 @@ statusStack.control.dueWaitingForIdle: 已到期，等待会话空闲
 statusStack.control.gateAttempts: 尝试 {0}/{1}
 statusStack.control.gateCommand: 命令
 statusStack.control.gateLastExit: '退出代码: {0}'
+statusStack.control.gateLastExit#*: '退出代码: {0}'
+statusStack.control.gateLastExit#0:none: 等待中
 statusStack.control.gateTimeout: 超时 {0} 秒
 statusStack.control.goalActions: 目标操作
 statusStack.control.goalActiveTurns: 第 {0}/{1} 轮
 statusStack.control.goalDetailsTitle: 目标详情
 statusStack.control.goalDoneTurns: 共 {0} 轮
+statusStack.control.goalDoneTurns#*: 共 {0} 轮
 statusStack.control.goalIdleDays: 已闲置 {0} 天
 statusStack.control.goalIdleHours: 已闲置 {0} 小时
 statusStack.control.goalTurn: 第 {0} 轮
@@ -7420,6 +7606,7 @@ statusStack.control.heartbeatEveryHours: 每 {0} 小时
 statusStack.control.heartbeatEveryMinutes: 每 {0} 分钟
 statusStack.control.heartbeatEverySeconds: 每 {0} 秒
 statusStack.control.heartbeatFiredCount: 已触发 {0} 次
+statusStack.control.heartbeatFiredCount#*: 已触发 {0} 次
 statusStack.control.heartbeatNext: 下次 {0}
 statusStack.control.heartbeatPaused: 心跳暂停
 statusStack.control.loopActions: 循环操作
@@ -7437,6 +7624,7 @@ statusStack.control.loopPaused: 循环暂停
 statusStack.control.loopPromptLabel: 提示词
 statusStack.control.loopRunCount: 运行 {0}/{1}
 statusStack.control.loopRuns: 运行 {0} 次
+statusStack.control.loopRuns#*: 运行 {0} 次
 statusStack.control.loopSelfPaced: 自节奏
 statusStack.control.loopUntilLabel: 终止条件
 statusStack.control.noCriteria: 无条件
@@ -7474,7 +7662,9 @@ statusStack.running: 运行中
 statusStack.showStack: 显示状态面板
 statusStack.stop: 停止
 statusStack.subagent: 子代理
+statusStack.subagents#*: '{0} 个子代理'
 statusStack.tasksRunning: '{0} 个任务运行中'
+statusStack.tasksRunning#*: '{0} 个任务运行中'
 statusStack.todos: 任务 {0}/{1}
 tips.close: 不再显示这条提示
 tips.items.artifacts.text: 所有会话里的图片、文件和链接，都汇总在这里。
@@ -7514,6 +7704,7 @@ titlebar.showRightSidebar: 显示右侧栏
 titlebar.showSidebar: 显示侧边栏
 titlebar.swapSidebarSides: 交换侧边栏位置
 titlebar.unmuteHaptics: 开启触感反馈
+titlebar.unreadSessions#*: '{0} 个未读会话'
 ui.logs.bottom: 日志底部
 ui.logs.search: 搜索日志…
 ui.logs.top: 日志顶部
@@ -7525,6 +7716,8 @@ ui.pagination.previousAria: 前往上一页
 ui.search.clear: 清除搜索
 ui.sidebar.description: 显示移动端侧边栏。
 ui.sidebar.title: 侧边栏
+ui.sidebar.toggle#*: 显示侧边栏
+ui.sidebar.toggle#0:none: 隐藏侧边栏
 updates.allSetTitle: 已是最新
 updates.appName: Hermes
 updates.applyStatus.failed: 后端更新失败。
@@ -7613,6 +7806,7 @@ updates.maybeLater: 稍后再说
 updates.minAgo: '{0} 分钟前'
 updates.mixedBlockerBody: Hermes 可以关闭下方列出的本地预览。其他进程必须手动关闭，更新才能继续。
 updates.moreChanges: 另有 {0} 项更改。
+updates.moreChanges#*: 另有 {0} 项更改。
 updates.never: 从未
 updates.notAvailableTitle: 更新不可用
 updates.notNow: 暂不
@@ -7641,6 +7835,7 @@ updates.unsupportedMessage: 此版本的 Hermes 无法在应用内自行更新�
 updates.updateNow: 立即更新
 updates.updatePreparingBackground: 正在后台准备更新…
 updates.updateReady: 新更新已就绪（包含 {0} 项变更）。
+updates.updateReady#*: 新更新已就绪（包含 {0} 项变更）。
 updates.updateReadyUnknown: 新更新已就绪。
 updates.updateStagedReady: 更新已就绪 — 重启即可应用
 updates.version: 版本 {0}
@@ -7672,6 +7867,7 @@ updates.wait.continueInBackground: 在后台继续
 updates.wait.forceAction: 停止活跃任务并立即更新
 updates.wait.forceConfirmAction: 停止并立即更新
 updates.wait.forceConfirmBody: 这将中断 {0} 个正在运行的任务，以便后端立即重启。
+updates.wait.forceConfirmBody#*: 这将中断 {0} 个正在运行的任务，以便后端立即重启。
 updates.wait.forceConfirmTitle: 停止活跃任务并立即更新？
 updates.wait.forcing: 正在停止活跃任务…
 updates.wait.keepWaiting: 继续等待
@@ -7681,10 +7877,14 @@ updates.wait.kindRoutine: 运行中的例程
 updates.wait.kindSubagent: 子代理
 updates.wait.kindWork: 活跃任务
 updates.wait.openChat: 打开对话
+updates.wait.pillHint#*: 等待中 · {0}
+updates.wait.pillHint#0=0: 等待中
 updates.wait.pillTooltip: 后端更新正在等待 {0} 个活跃任务完成 — 点击查看
+updates.wait.pillTooltip#*: 后端更新正在等待 {0} 个活跃任务完成 — 点击查看
 updates.wait.preflightBody: 进行中的工作不会被自动中断。现在开始更新将等待这些任务完成后再重启。
 updates.wait.preflightErrorHeading: 无法检查活跃任务
 updates.wait.preflightHeading: 当前有 {0} 个活跃任务正在运行
+updates.wait.preflightHeading#*: 当前有 {0} 个活跃任务正在运行
 updates.wait.retryCheck: 重新检查
 updates.wait.updateWhenIdle: 空闲时更新
 updates.wait.waitingBody: 进行中的工作不会被中断。这些任务完成后，更新会自动继续。
@@ -7749,6 +7949,8 @@ webhooks.search: 搜索 Webhook…
 webhooks.secretOnce: 密钥（仅显示一次）
 webhooks.signatureOptions.generic: 通用（带时间戳）
 webhooks.subscriptions: 订阅（{0}）
+webhooks.toggleFailed#*: 开启“{0}”失败
+webhooks.toggleFailed#1:none: 关闭“{0}”失败
 zones.closeAll: 全部关闭
 zones.closeOthers: 关闭其他
 zones.closeRunningBody: 此对话仍在运行（或正在等待你的输入）。关闭标签只会隐藏它——会话将保留进度，可从侧边栏重新打开。
@@ -7787,6 +7989,7 @@ zones.showStripTab: 显示 {0}
 zones.showTabStrip: 显示标签
 zones.tabActions: '{0} 的操作'
 zones.tabCount: '{0} 个标签页'
+zones.tabCount#*: '{0} 个标签页'
 zones.templateColumns: 列
 zones.templateGrid: 网格
 zones.templatePriority: 优先

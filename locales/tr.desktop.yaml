@@ -48,6 +48,7 @@ assistant.thread.errorRetry: Yeniden dene
 assistant.thread.errorRetryScheduledCancel: İptal
 assistant.thread.errorSwitchProvider: Sağlayıcı değiştir
 assistant.thread.refresh: Yenile
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Düşünüyor
 assistant.thread.thought: Düşündü
 assistant.tool.actions.reading: Okuyor
@@ -601,6 +602,7 @@ settings.appearance.redesign.toolViewTitle: Araç çağrıları
 settings.appearance.themeTitle: Tema
 settings.appearance.translucencyModeClear: Temizle
 settings.backup.cancel: İptal
+settings.backup.doneTitle: Kopyalandı
 settings.backup.replaces.0: Bellek
 settings.backup.replaces.2: Skill'ler
 settings.backup.retry: Yeniden dene
@@ -829,6 +831,7 @@ sidebar.projects.menu: İşlemler
 sidebar.projects.menuDelete: Sil
 sidebar.projects.removeFolder: Kaldır
 sidebar.projects.removeFromSidebar: Kenar çubuğundan gizle
+sidebar.projects.shareAgentsSave: Kaydet
 sidebar.row.archive: Arşivle
 sidebar.row.deleteTitle: Oturum silinsin mi?
 sidebar.row.deleted: Oturum silindi

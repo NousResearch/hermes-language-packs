@@ -4,7 +4,9 @@
     python scripts/regenerate_desktop.py --core <core> --ref HEAD --exported <dir> [--langs de ja]
 
 Per language:
-  1. fill only missing keys with a known English source and a mechanically valid translation;
+  1. fill only missing keys with a known English source and a mechanically valid translation; a
+     function's ``<key>#<case>`` lines (plural forms, optional parts) only as a whole set, and only
+     where the pack does not word that function already;
   2. every Desktop key still missing takes this language's translation of the same English from any
      surface, exactly as ``sync.py`` reuses one (its dry run, so nothing is translated or judged).
 ``plugin.yaml``'s patch version moves when a catalog changes. ``.source-sha`` stays: the next sync
@@ -22,8 +24,8 @@ import yaml
 
 import sync
 from extract_english import english, resolve
-from checks import check
-from packs import load_pack, overlay_source, save_pack
+from checks import check, check_case
+from packs import CASE, CASE_SOURCES, case_parts, case_source, load_pack, overlay_source, save_pack
 
 SURFACE = "desktop"
 
@@ -32,10 +34,19 @@ def source_english(head: dict[str, str], key: str) -> str | None:
     return head.get(key, overlay_source(head, key))
 
 
-def merge(lang: str, exported: dict[str, str], head: dict[str, str]) -> dict:
+def merge(lang: str, exported: dict[str, str], head: dict[str, str], cases: dict[str, str]) -> dict:
+    """Add exported lines the pack lacks. A function's ``<key>#<case>`` lines go in together or not
+    at all, and never where the pack already words that function some other way (its own cases, or
+    a ``<key>`` template other than the export's default case): mixing two wordings of one message
+    would render neither."""
     pack = load_pack(sync.PACK, lang, SURFACE)
-    stats = {"exported": len(exported), "added": 0, "invalid": 0, "untracked": 0}
+    stats = {"exported": len(exported), "added": 0, "invalid": 0, "untracked": 0, "kept": 0}
+    functions: dict[str, dict[str, str]] = {}
     for key, text in exported.items():
+        parts = case_parts(key)
+        if parts:
+            functions.setdefault(parts[0], {})[key] = text
+            continue
         if key in pack:
             continue
         en = source_english(head, key)
@@ -46,6 +57,20 @@ def merge(lang: str, exported: dict[str, str], head: dict[str, str]) -> dict:
         else:
             stats["added"] += 1
             pack[key] = text
+    worded = {parts[0] for key in pack if (parts := case_parts(key))}
+    for base, lines in functions.items():
+        default = lines.get(f"{base}{CASE}*")
+        if base in worded or (base in pack and pack[base] != default):
+            stats["kept"] += len(lines)
+            continue
+        source = case_source(head, cases, next(iter(lines)))
+        if source is None:
+            stats["untracked"] += len(lines)
+        elif any(check_case(source, key, text) for key, text in lines.items()):
+            stats["invalid"] += len(lines)
+        else:
+            stats["added"] += len(lines)
+            pack.update(lines)
     if stats["added"]:
         save_pack(sync.PACK, lang, SURFACE, pack)
     return stats
@@ -70,7 +95,7 @@ def main() -> None:
     for lang in langs:
         path = args.exported / f"{lang}.desktop.yaml"
         exported = {str(k): v for k, v in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items()} if path.is_file() else {}
-        stats = merge(lang, exported, head[SURFACE])
+        stats = merge(lang, exported, head[SURFACE], head[CASE_SOURCES])
         result = sync.sync_language(lang, config, head, base, {}, dry_run=True)
         reused = {sid.split(":", 1)[1]: text for sid, text in result.reused.items() if sid.startswith(f"{SURFACE}:")}
         pack = load_pack(sync.PACK, lang, SURFACE)

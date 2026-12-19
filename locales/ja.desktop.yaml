@@ -5,6 +5,7 @@ agents.ageMinutes: '{0}分前'
 agents.ageNow: たった今
 agents.ageSeconds: '{0}秒前'
 agents.agentsCount: '{0} エージェント'
+agents.agentsCount#*: '{0} エージェント'
 agents.close: エージェントを閉じる
 agents.delegation: 委任 {0}
 agents.done: 完了
@@ -31,6 +32,7 @@ agents.subtitle: 現在のターンのライブサブエージェントのアク
 agents.title: スポーンツリー
 agents.tokens: '{0} トーク'
 agents.toolsCount: '{0} ツール'
+agents.toolsCount#*: '{0} ツール'
 agents.transcriptTruncated: 最新の 16 KiB を表示
 agents.transcriptUnavailable: ライブログは利用できません
 agents.updatedAgo: '{0} に更新'
@@ -220,9 +222,13 @@ assistant.thread.errorCodes.billing.body: '{0} で有料モデルを使い続け
 assistant.thread.errorCodes.billing.title: '{0} のクレジットが不足しています'
 assistant.thread.errorCodes.content_policy_blocked.body: '{0} の安全フィルターにより拒否されました。メッセージを編集して再送してください。'
 assistant.thread.errorCodes.content_policy_blocked.title: '{0} がこのメッセージを拒否しました'
+assistant.thread.errorCodes.context_overflow.body#*: 会話が {1} のコンテキストウィンドウに収まらなくなりました。続けるには会話を圧縮してください。
+assistant.thread.errorCodes.context_overflow.body#1:none: 会話がモデルのコンテキストウィンドウに収まらなくなりました。続けるには会話を圧縮してください。
 assistant.thread.errorCodes.context_overflow.title: このチャットは長すぎます
 assistant.thread.errorCodes.cron_session_read_only.body: このチャットはそのジョブの実行専用のため、メッセージは実行されませんでした。送信するには新しいチャットを開始してください。
 assistant.thread.errorCodes.cron_session_read_only.title: このチャットはスケジュールされたジョブ用です
+assistant.thread.errorCodes.data_policy_denied.body#*: このチャットには接続済みアプリの結果が含まれています。{0} の {1} はあなたのデータで学習する可能性があるため、Hermes は送信しませんでした。学習しないモデルを選ぶか、新しいチャットを開始してください。
+assistant.thread.errorCodes.data_policy_denied.body#1:none: このチャットには接続済みアプリの結果が含まれています。{0} の このモデル はあなたのデータで学習する可能性があるため、Hermes は送信しませんでした。学習しないモデルを選ぶか、新しいチャットを開始してください。
 assistant.thread.errorCodes.data_policy_denied.title: このチャットには、あなたのデータで学習しないモデルが必要です
 assistant.thread.errorCodes.disk_full.body: Hermes はこの会話を保存できませんでした。空き容量を確保してから再試行してください。
 assistant.thread.errorCodes.disk_full.title: ディスクがいっぱいです
@@ -253,6 +259,10 @@ assistant.thread.errorCodes.local_runtime_unavailable.bodyNoRetry: ローカル�
 assistant.thread.errorCodes.local_runtime_unavailable.title: ローカルモデルサーバーに接続できません
 assistant.thread.errorCodes.loop_error.body: 返信の処理中に問題が発生しました。再試行してください。再び発生する場合は、詳細から診断情報を送信してください。
 assistant.thread.errorCodes.loop_error.title: Hermes はこのステップを完了できませんでした
+assistant.thread.errorCodes.model_not_found.body#*: '{0} はお使いのアカウントで {1} を提供していません。別のモデルを選んでください。'
+assistant.thread.errorCodes.model_not_found.body#1:none: '{0} はお使いのアカウントで このモデル を提供していません。別のモデルを選んでください。'
+assistant.thread.errorCodes.model_not_found.title#*: '{1} は利用できません'
+assistant.thread.errorCodes.model_not_found.title#1:none: このモデル は利用できません
 assistant.thread.errorCodes.no_reply.body: Hermes はこのターンを完了しましたが、返信がこのウィンドウに届きませんでした。再試行してもう一度送信してください。
 assistant.thread.errorCodes.no_reply.title: 返信が届きませんでした
 assistant.thread.errorCodes.overloaded.body: '{0} は過負荷のため、このリクエストを処理できませんでした。少ししてから再試行してください。'
@@ -260,6 +270,8 @@ assistant.thread.errorCodes.overloaded.title: '{0} は現在混み合ってい�
 assistant.thread.errorCodes.payload_too_large.body: 添付ファイルを含むリクエストが {0} のサイズ上限を超えています。会話を圧縮するか、添付ファイルを削除してください。
 assistant.thread.errorCodes.payload_too_large.title: このメッセージは大きすぎます
 assistant.thread.errorCodes.provider_policy_blocked.body: '{0} のプライバシー設定により、このモデルのエンドポイントがすべて除外されています。{0} で設定を変更するか、別のモデルを選んでください。'
+assistant.thread.errorCodes.provider_policy_blocked.title#*: '{0} の設定で {1} がブロックされています'
+assistant.thread.errorCodes.provider_policy_blocked.title#1:none: '{0} の設定で このモデル がブロックされています'
 assistant.thread.errorCodes.rate_limit.body: '{0} のレート制限に達しました。少し待ってから再試行してください。'
 assistant.thread.errorCodes.rate_limit.title: '{0} は現在混み合っています'
 assistant.thread.errorCodes.server_error.body: '{0} がサーバーエラーを返しました。少ししてから再試行してください。'
@@ -272,9 +284,15 @@ assistant.thread.errorCodes.stream_drop.body: 返信が完了する前に接続�
 assistant.thread.errorCodes.stream_drop.title: ストリーミング接続のエラー
 assistant.thread.errorCodes.timeout.body: Hermes は {0} に接続できませんでした。接続を確認してから再試行してください。
 assistant.thread.errorCodes.timeout.title: '{0} に接続できません'
+assistant.thread.errorCodes.truncated.body#*: '{1} の返答が完了前に止まりました。「続行」で中断したところから再開できます。'
+assistant.thread.errorCodes.truncated.body#1:none: モデル の返答が完了前に止まりました。「続行」で中断したところから再開できます。
 assistant.thread.errorCodes.truncated.title: 返信が途中で切れました
 assistant.thread.errorCodes.upstream_blocked.body: '{0} の手前にあるファイアウォールが、モデルに届く前にリクエストを拒否しました。プロバイダーを切り替えるか、カスタムの User-Agent を設定してください。'
 assistant.thread.errorCodes.upstream_blocked.title: '{0} がこのリクエストをブロックしました'
+assistant.thread.errorCodes.upstream_rate_limit.body#*: '{1} は {0} の提供元でレート制限されています（お使いのアカウントの制限ではありません）。少ししてから再試行してください。'
+assistant.thread.errorCodes.upstream_rate_limit.body#1:none: このモデル は {0} の提供元でレート制限されています（お使いのアカウントの制限ではありません）。少ししてから再試行してください。
+assistant.thread.errorCodes.upstream_rate_limit.title#*: '{1} は現在混み合っています'
+assistant.thread.errorCodes.upstream_rate_limit.title#1:none: このモデル は現在混み合っています
 assistant.thread.errorCodes.usage_window.body: プランに含まれる利用量はリセットまで使い切りました。続けるには /billing topup でクレジットを追加してください。
 assistant.thread.errorCodes.usage_window.title: 含まれる利用量を使い切りました
 assistant.thread.errorCodes.workspace_unavailable.body: このチャットの作業フォルダーが移動または削除されたため、メッセージは実行されませんでした。フォルダーを作り直すか、「Move to project」で別のフォルダーを割り当ててから、もう一度お試しください。
@@ -324,6 +342,8 @@ assistant.thread.errorStartNewChatLink: 新しいチャットを開始
 assistant.thread.errorStartNewSession: 新しいセッションを開始
 assistant.thread.errorSwitchModelFailed: モデルを切り替えられませんでした
 assistant.thread.errorSwitchProvider: プロバイダーを切り替え
+assistant.thread.errorSwitchToModel#*: '{0} に切り替え（{1}）'
+assistant.thread.errorSwitchToModel#1:none: '{0} に切り替え'
 assistant.thread.errorUpgradePlan: プランをアップグレード
 assistant.thread.errorUseCredits: クレジットで続行を有効にする
 assistant.thread.errorUseCreditsFailed: クレジットで続行を有効にできませんでした
@@ -331,6 +351,7 @@ assistant.thread.failedTurnRetry.action: もう一度送信
 assistant.thread.failedTurnRetry.after: してください。
 assistant.thread.failedTurnRetry.before: リクエストは処理されませんでした。まだ実行したい場合は、
 assistant.thread.filesChanged: '{0} 件のファイルを変更'
+assistant.thread.filesChanged#*: '{0} 件のファイルを変更'
 assistant.thread.goForward: 進む
 assistant.thread.loadingResponse: Hermes が応答を読み込み中
 assistant.thread.loadingSession: セッションを読み込み中
@@ -343,6 +364,7 @@ assistant.thread.readAloudFailed: 読み上げに失敗しました
 assistant.thread.readAloudFullResponseHint: 'Shiftを押しながらクリック: 回答全体を読み上げ'
 assistant.thread.refresh: 更新
 assistant.thread.reply: 返信
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: あなた
 assistant.thread.replyingTo: '{0}への返信'
 assistant.thread.restoreBody: このプロンプト以降のメッセージは会話から削除され、ここからプロンプトが再実行されます。
@@ -352,6 +374,8 @@ assistant.thread.restoreFromHere: チェックポイントを復元 — この�
 assistant.thread.restoreNext: 次のチェックポイントに戻す
 assistant.thread.restorePrevious: 前のチェックポイントに戻す
 assistant.thread.restoreTitle: このチェックポイントに復元しますか？
+assistant.thread.resumeWhenBackgroundDone#*: '{0} 件のバックグラウンドタスクの完了後に再開します'
+assistant.thread.resumeWhenBackgroundDone#0=1: バックグラウンドタスクの完了後に再開します
 assistant.thread.reviewChanges: レビュー
 assistant.thread.reviewGroup: 自己改善レビュー {0} 件
 assistant.thread.reviewingToolOutput: ツールの出力を確認中
@@ -400,12 +424,14 @@ assistant.tool.copyQuery: クエリをコピー
 assistant.tool.copyResults: 結果をコピー
 assistant.tool.copyUrl: URL をコピー
 assistant.tool.failedCalls: '失敗したツール呼び出し: {0}'
+assistant.tool.failedCalls#*: '失敗したツール呼び出し: {0}'
 assistant.tool.failedMany: '{0} つのステップが失敗しました'
 assistant.tool.failedOne: 1 つのステップが失敗しました
 assistant.tool.loadFullOutputFailed: 完全な出力を読み込めませんでした
 assistant.tool.loadingFullOutput: 読み込み中…
 assistant.tool.memoryWriteNoted: メモリへの書き込みを記録
 assistant.tool.notRecordedCalls: '記録されていない追加のツール呼び出し: {0}'
+assistant.tool.notRecordedCalls#*: '記録されていない追加のツール呼び出し: {0}'
 assistant.tool.outputAlt: ツール出力
 assistant.tool.prefixes.browser: ブラウザー
 assistant.tool.previewSummary: プレビューを表示中（合計 {0}）
@@ -437,7 +463,9 @@ assistant.tool.titleTemplates.actionQuoted: 「{1}」を{0}
 assistant.tool.titleTemplates.actionTarget: '{1} を{0}'
 assistant.tool.titleTemplates.prefixedDone: '{1} を{0}'
 assistant.tool.titleTemplates.runningPrefixedTool: '{0} {1}を実行中'
+assistant.tool.titleTemplates.runningPrefixedTool#*: '{0} {1}を実行中'
 assistant.tool.titleTemplates.runningTool: '{0}を実行中'
+assistant.tool.titleTemplates.runningTool#*: '{0}を実行中'
 assistant.tool.titles.browser_click.done: ページ要素をクリックしました
 assistant.tool.titles.browser_click.pending: ページ要素をクリック中
 assistant.tool.titles.browser_click.pendingAction: クリック中
@@ -778,6 +806,8 @@ commandCenter.pets.noneAvailable: 利用可能なペットがありません。
 commandCenter.pets.placeholder: ペットを検索…
 commandCenter.pets.staleBackend: ペット機能を使うには Hermes を再起動してください。
 commandCenter.pets.title: ペット
+commandCenter.pets.toggleFailed#*: ペットをオンにできませんでした。
+commandCenter.pets.toggleFailed#0:none: ペットをオフにできませんでした。
 commandCenter.pets.turnOff: オフ
 commandCenter.pets.turnOn: オン
 commandCenter.pinSession: セッションをピン留め
@@ -806,6 +836,7 @@ commandCenter.settingsFields: 設定フィールド
 commandCenter.sharedGatewayRestartConfirm: すべて再起動
 commandCenter.sharedGatewayRestartDescription: 'このデバイス上のすべてのボットが再接続します: {0}'
 commandCenter.sharedGatewayRestartTitle: 共有ゲートウェイを再起動しますか？
+commandCenter.sharedGatewayRestarted#*: 共有ゲートウェイを再起動しました（{0} ボット）
 commandCenter.startInBranch: '{0} で新しい会話'
 commandCenter.statApiCalls: API コール
 commandCenter.statCost: 推定コスト
@@ -871,6 +902,7 @@ composer.attachUrlDesc: Hermes がページを取得し、このターンのコ�
 composer.attachUrlTitle: URL を添付
 composer.attachmentOnly: 添付のみのターン
 composer.attachments: '{0} 件の添付'
+composer.attachments#*: '{0} 件の添付'
 composer.browseAllSessions: すべてのセッションを表示…
 composer.cancelDictation: 音声入力をキャンセル
 composer.changeModel: モデルを変更
@@ -1093,6 +1125,8 @@ composer.voiceAccessNextPinned: '次の通話: この設定では利用できま
 composer.voiceAccessNextSubscription: '次の通話: {0} プラン'
 composer.voiceAccessNoSubscription: '{0} にはサインインの選択肢がありません。{1} API キーで動作します。'
 composer.voiceAccessNotSignedIn: '{0} サインイン: 未接続'
+composer.voiceAccessNous#*: 'Nous クレジット: 利用可能（有料 Nous アカウント）'
+composer.voiceAccessNous#0:none: 'Nous クレジット: 利用不可（有料 Nous アカウントが必要）'
 composer.voiceAccessNousOnly: Nous クレジットのみ
 composer.voiceAccessNousRefresh: 'Nous クレジット: 通話開始時に Nous のログインが更新されます'
 composer.voiceAccessSignedIn: '{0} サインイン: 接続済み'
@@ -1161,6 +1195,7 @@ connectorsPage.accounts.aliasTaken: その名前はすでに使われていま�
 connectorsPage.accounts.heading: アカウント
 connectorsPage.accounts.remove: 削除
 connectorsPage.accounts.rename: 名前を変更
+connectorsPage.accounts.renameLabel: '{0} の新しい名前'
 connectorsPage.accounts.status.inactive: 非アクティブ
 connectorsPage.accounts.status.pending: サインイン待ち
 connectorsPage.add.authNone: なし
@@ -1246,10 +1281,13 @@ cron.control.catchUpHint: Hermes が動いていない間に見逃した実行�
 cron.control.catchUpLabel: 見逃した実行
 cron.control.failedStop: 実行を停止できませんでした
 cron.control.finishedFirst: 停止する前に実行が終了しました
+cron.control.lastCancelled#*: '前回の実行はキャンセルされました: {0}'
+cron.control.lastCancelled#0:none: 前回の実行はキャンセルされました
 cron.control.nothingToStop: 実行中のジョブはありません
 cron.control.stop: 停止
 cron.control.stopped: 実行をキャンセルしました
 cron.control.stopping: 停止中…
+cron.count#*: '{0} 件のジョブ'
 cron.createAction: Cron を作成
 cron.createDesc: プロンプトを自動実行するスケジュールを設定します。Cron 構文または「15 分ごと」などのフレーズを使用します。
 cron.createTitle: 新しい Cron ジョブ
@@ -1392,6 +1430,8 @@ desktop.imageDownloadFailed: 画像のダウンロードに失敗しました
 desktop.imagePreviewFailed: 画像のプレビューに失敗しました
 desktop.imageSaved: 画像を保存しました
 desktop.imageWriteFailed: 画像のディスクへの書き込みに失敗しました。
+desktop.machineUnreachable#*: '{0} に接続できません'
+desktop.machineUnreachable#0:none: マシンに接続できません
 desktop.modelSwitchConfirmBody: このモデル切り替えには確認が必要です。
 desktop.modelSwitchConfirmLabel: それでも切り替える
 desktop.modelSwitchConfirmTitle: '{0} に切り替えますか？'
@@ -1449,6 +1489,8 @@ desktop.unknownProfile: 不明なプロファイル
 desktop.warningLine: '警告: {0}'
 desktop.yoloArmed: このチャットでは YOLO が有効になっています
 desktop.yoloOff: YOLO オフ
+desktop.yoloSystem#*: このセッションの YOLO オン
+desktop.yoloSystem#0:none: このセッションの YOLO オフ
 desktop.yoloToggleFailed: YOLO を切り替えられませんでした
 desktop.zoomIn: 拡大
 desktop.zoomOut: 縮小
@@ -1534,9 +1576,13 @@ firstRun.tours.full: すべて見せて
 firstRun.tours.quick: クイックツアー
 firstRun.tours.skip: スキップして何か作ろう
 firstRun.useName: 「{0}」を使う
+freePlanLimit.body#*: 無料枠は{0}にリセットされます。月額20米ドルからのプランには、どのモデルでも使える利用枠と、クラウドで動く Hermes が含まれます。パソコンの電源を切っても Hermes は作業を続けます。
+freePlanLimit.body#0:none: 月額20米ドルからのプランには、どのモデルでも使える利用枠と、クラウドで動く Hermes が含まれます。パソコンの電源を切っても Hermes は作業を続けます。
 freePlanLimit.sendPrompt: 先ほどのメッセージを送信
 freePlanLimit.sendWhenResets: リセット時に送信
 freePlanLimit.sendsAt: '{0}に送信予定'
+freePlanLimit.status#*: 無料枠の上限に到達 · {0}にリセット
+freePlanLimit.status#0:none: 無料枠の上限に到達
 freePlanLimit.title: 無料枠を使い切りました
 freePlanLimit.viewPlans: プランを見る
 freePlanLimit.welcomeBack: おかえりなさい。先ほどのメッセージを送信しますか？
@@ -1615,6 +1661,7 @@ install.installLocalDesc: Hermes をダウンロードし、Python 環境を作�
 install.installLocalTitle: Hermes をローカルにインストール
 install.installTo: インストール先
 install.lines: '{0} 行'
+install.lines#*: '{0} 行'
 install.localStartUnavailable: ローカルインストールを開始できません。Hermes Desktop を再起動して、もう一度お試しください。
 install.noOutput: まだ出力がありません。
 install.oneTimeTitle: Hermes には一度限りのインストールが必要です
@@ -1643,6 +1690,8 @@ install.stageStates.running: インストール中
 install.stageStates.skipped: スキップ
 install.stageStates.succeeded: 完了
 install.testConnection: 接続をテスト
+install.testSucceeded#*: '{0} ({1}) に接続しました。'
+install.testSucceeded#1:none: '{0} に接続しました。'
 install.tokenDesc: リモートゲートウェイの .env ファイルからセッショントークンを貼り付けます。
 install.tokenTitle: セッショントークン
 install.transcriptSaved: 'フルトランスクリプトを保存しました:'
@@ -1923,6 +1972,7 @@ modelPicker.limitNames.month: 月間
 modelPicker.limitNames.top_tier: 大型モデルの月間
 modelPicker.limitNames.week: 週間
 modelPicker.limitReached: '{0}の上限に達しました'
+modelPicker.limitReached#*: '{0}の上限に達しました'
 modelPicker.limitThenCredits: 有料モデルはクレジットを使用中（従量課金）
 modelPicker.limitThenCreditsLarge: 大型モデルはクレジットを使用中（従量課金）
 modelPicker.limitThenWait: それまでは無料モデルのみ
@@ -1967,6 +2017,7 @@ notifications.backendOutOfDateMessage: Hermes バックエンドがこのデス�
 notifications.backendOutOfDateTitle: バックエンドが古いです
 notifications.clearAll: すべてクリア
 notifications.configIssues.message: config.yaml に {0} 件の問題が見つかりました。修正するまで該当の設定は無視される場合があります。
+notifications.configIssues.message#*: config.yaml に {0} 件の問題が見つかりました。修正するまで該当の設定は無視される場合があります。
 notifications.configIssues.title: config.yaml に問題があります
 notifications.copyDetail: 詳細をコピー
 notifications.copyDetailFailed: 通知の詳細をコピーできませんでした
@@ -1979,6 +2030,8 @@ notifications.errors.diskFull: ディスク容量不足です — 空きを作�
 notifications.errors.elevenLabsNeedsKey: ElevenLabs STT には ELEVENLABS_API_KEY が必要です。
 notifications.errors.elevenLabsRejectedKey: ElevenLabs が API キーを拒否しました (401)。
 notifications.errors.errorPage: サーバーがエラーを返しました ({0})。もう一度お試しください。
+notifications.errors.errorPage#*: サーバーがエラーを返しました ({0})。もう一度お試しください。
+notifications.errors.errorPage#0:none: サーバーがエラーを返しました。もう一度お試しください。
 notifications.errors.gatewayAuthFailed: ゲートウェイ認証に失敗しました — API_SERVER_KEY を確認してください。
 notifications.errors.gatewayConnectionChanged: 処理中に Hermes が再接続しました。もう一度お試しください。
 notifications.errors.gatewayDisconnected: Hermes との接続が切れました。自動的に再接続します。少し待ってから再度お試しください。
@@ -2003,6 +2056,7 @@ notifications.mcp.needsAuthTitle: MCP サーバーの再認証が必要です
 notifications.mcp.signIn: サインイン
 notifications.mcp.view: 表示
 notifications.more: 他 {0} 件の通知
+notifications.more#*: 他 {0} 件の通知
 notifications.native.accessReadBody: '読み取り専用: {0}'
 notifications.native.accessReadWriteBody: '読み取り/書き込み: {0}'
 notifications.native.accessTitle: フォルダーアクセスが必要です
@@ -2030,6 +2084,7 @@ notifications.show: 表示
 notifications.updateDesktopApp: アプリを更新
 notifications.updateHermes: Hermes を更新
 notifications.updateReadyMessage: '{0} 件の新しい変更が利用可能です。'
+notifications.updateReadyMessage#*: '{0} 件の新しい変更が利用可能です。'
 notifications.updateReadyMessageUnknown: 新しい更新が利用可能です。
 notifications.updateReadyTitle: 更新の準備ができました
 notifications.voice.ackCode: 対応中です。
@@ -2038,6 +2093,8 @@ notifications.voice.ackSteer: 了解です、追加します。
 notifications.voice.ackWeb: 今確認します。
 notifications.voice.authFallbackQuota: '{1} の音声枠を使い切ったため、この {0} 通話は {2} API キーで行います（分単位で課金）。'
 notifications.voice.authFallbackRefused: '{1} プランで {0} が拒否されたため、この通話は {2} API キーで行います（分単位で課金）。'
+notifications.voice.authFallbackToNous#*: '{2} API キーではこの {0} 通話を受けられなかったため、Nous クレジットで通話します（秒単位で課金）。'
+notifications.voice.authFallbackToNous#3:none: '{1} プランではこの {0} 通話を受けられなかったため、Nous クレジットで通話します（秒単位で課金）。'
 notifications.voice.autoFallback: '{0} はお使いの {1} アカウントで開始できなかったため、この通話では自動で{2}を使います。'
 notifications.voice.configureSpeechToText: 音声モードを使用するには音声認識を設定してください。
 notifications.voice.couldNotStartSession: 音声セッションを開始できませんでした
@@ -2077,6 +2134,8 @@ notifications.voice.speechFailed: '返答を読み上げられません: {0} で
 notifications.voice.speechKeyRejected: '返答を読み上げられません: {0} がキーを拒否しました。設定 > 音声 で修正してください。'
 notifications.voice.speechProviderUnknown: 音声プロバイダー
 notifications.voice.speechUnavailable: '返答を読み上げられません: このエージェントには音声が設定されていません。返答はチャットに残ります。'
+notifications.voice.subscriptionRefused#*: '{1} プランで {0} を開始できませんでした。音声枠を使い切ったか、プランに音声が含まれていません。続けるには {0} を {2} API キーに切り替えてください。'
+notifications.voice.subscriptionRefused#3:none: '{1} プランで {0} を開始できませんでした。音声枠を使い切ったか、プランに音声が含まれていません。続けるには {2} API キーを追加してください。'
 notifications.voice.transcriptionFailed: 音声文字起こしに失敗しました
 notifications.voice.transcriptionUnavailable: 音声文字起こしはまだ利用できません。
 notifications.voice.tryRecordingAgain: もう一度録音してください。
@@ -2202,6 +2261,7 @@ preview.console.selected: '{0} 件選択'
 preview.console.sendEntry: このエントリーをチャットに送信
 preview.console.sendToChat: チャットに送信
 preview.console.sentMessage: '{0} 件のログエントリーがコンポーザーに追加されました'
+preview.console.sentMessage#*: '{0} 件のログエントリーがコンポーザーに追加されました'
 preview.console.sentTitle: チャットに送信しました
 preview.console.title: プレビューコンソール
 preview.diff: 差分
@@ -2217,6 +2277,8 @@ preview.linkHint: ⌘/Ctrl+クリックでプレビューペイン
 preview.loading: プレビューを読み込み中
 preview.missingBody: '{0} は削除・移動されたか、一時的な場所が消去されました。このタブは次回の起動時には復元されません。'
 preview.missingTitle: ファイルは存在しません
+preview.noInlineBody#*: '{0} はコンテキストとして添付できます。'
+preview.noInlineBody#0:none: このファイルタイプ はコンテキストとして添付できます。
 preview.noInlineTitle: インラインプレビューなし
 preview.openInBrowser: ブラウザで開く
 preview.openInExternal: 外部で開く
@@ -2233,6 +2295,7 @@ preview.reportExport.checking: このコンピューターでエクスポート�
 preview.reportExport.doneMessage: '{1} に {0}'
 preview.reportExport.doneTitle: レポートをエクスポートしました
 preview.reportExport.exportAction: '{0} 形式をエクスポート'
+preview.reportExport.exportAction#*: '{0} 形式をエクスポート'
 preview.reportExport.exporting: エクスポート中…
 preview.reportExport.failedTitle: エクスポートに失敗しました
 preview.reportExport.openCopy: コピーを開く
@@ -2272,10 +2335,15 @@ preview.web.failedToLoad: プレビューの読み込みに失敗しました
 preview.web.fallbackTitle: プレビュー
 preview.web.fileChanged: 'ファイルが変更され、プレビューを再読み込み中: {0}'
 preview.web.filesChanged: '{0} 件のファイルが変更され、プレビューを再読み込み中: {1}'
+preview.web.finishedRestarting#*: 'Hermes がプレビューサーバーの再起動を完了しました: {0}'
+preview.web.finishedRestarting#0:none: Hermes がプレビューサーバーの再起動を完了しました
 preview.web.goBack: 戻る
 preview.web.goForward: 進む
 preview.web.hideConsole: プレビューコンソールを非表示
 preview.web.hideDevTools: プレビュー DevTools を非表示
+preview.web.loadFailedConsole#*: '読み込みに失敗しました ({0}): {1}'
+preview.web.loadFailedConsole#0:none: '読み込みに失敗しました: {1}'
+preview.web.loadFailedConsole#0=0: '読み込みに失敗しました: {1}'
 preview.web.lookingRestart: Hermes は再起動するプレビューサーバーを検索中です ({0})
 preview.web.moduleMimeDescription: モジュールスクリプトが間違った MIME タイプで提供されています。通常、静的ファイルサーバーがプロジェクトの開発サーバーの代わりに Vite/React アプリを提供していることを意味します。
 preview.web.openDevTools: プレビュー DevTools を開く
@@ -2323,6 +2391,7 @@ profiles.color: カラー…
 profiles.colorFor: カラー
 profiles.copySetup: セットアップをコピー
 profiles.copying: コピー中...
+profiles.count#*: '{0} プロファイル'
 profiles.createAction: プロファイルを作成
 profiles.createDesc: プロファイルは独立した Hermes 環境です：設定、スキル、SOUL.md が別々になります。
 profiles.created: 作成しました
@@ -2422,6 +2491,7 @@ profiles.setColor: カラー {0} に設定
 profiles.setupCopied: セットアップコマンドをコピーしました
 profiles.showAllProfiles: すべてのプロファイルを表示
 profiles.skills: '{0} スキル'
+profiles.skills#*: '{0} スキル'
 profiles.skillsLabel: スキル
 profiles.soulDesc: このプロファイルに組み込まれたシステムプロンプトとペルソナの指示。
 profiles.soulMissing: このプロファイルにはまだ SOUL.md がありません。下に指示を入力して保存すると作成できます。config.yaml のペルソナ設定は別途管理されます。
@@ -2458,6 +2528,8 @@ promptNotices.desktopCommands.importRemote: /import はゲートウェイのホ�
 promptNotices.desktopCommands.noDiff: そのチェックポイント以降の変更はありません。
 promptNotices.desktopCommands.processesHeader: 'バックグラウンドプロセス（{0}）:'
 promptNotices.desktopCommands.reopenForRewind: 巻き戻した会話を表示するには、このチャットを開き直してください。
+promptNotices.desktopCommands.restored#*: チェックポイント {0} を復元しました。
+promptNotices.desktopCommands.restored#0:none: チェックポイントを復元しました。
 promptNotices.desktopCommands.rewound: この会話から {0} 件のメッセージを巻き戻しました。
 promptNotices.desktopCommands.rollbackFailed: 'ロールバックに失敗しました: {0}'
 promptNotices.desktopCommands.rollbackUsage: '使い方: /rollback [list] | diff <n|hash> | <n|hash> [file] [--all]'
@@ -2498,6 +2570,8 @@ promptNotices.sessionCommands.steerQueued: '誘導を予約しました — 次�
 promptNotices.sessionCommands.steerRejected: 誘導は拒否されました — 実行中のターンがないため、次のターンに追加しました
 promptNotices.sessionCommands.steerUsage: '使い方: /steer <プロンプト>'
 promptNotices.sessionCommands.titleCleared: セッションのタイトルを消去しました。
+promptNotices.sessionCommands.titleSet#*: 'セッションのタイトルを設定しました: {0}（セッションの初期化後に反映）'
+promptNotices.sessionCommands.titleSet#1:none: 'セッションのタイトルを設定しました: {0}'
 promptNotices.sessionCommands.undidOne: '{0} 件のメッセージを元に戻しました — 削除したメッセージは入力欄にあります'
 promptNotices.sessionCommands.undidOther: '{0} 件のメッセージを元に戻しました — 削除したメッセージは入力欄にあります'
 promptNotices.sessionCommands.undoNothing: 元に戻すものはありません
@@ -2934,6 +3008,7 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: マシンのステ�
 redesign.catalog.commandCenter.sections.sessions: チャット
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 'このデバイス上のすべてのエージェントが再接続します: {0}'
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: すべてのエージェントの Hermes を再起動しますか？
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: Hermes を再起動しました（エージェント {0} 件）
 redesign.catalog.commandCenter.statSessions: チャット
 redesign.catalog.commandCenter.unpinSession: チャットのピン留めを解除
 redesign.catalog.common.bots: エージェント
@@ -2976,6 +3051,7 @@ redesign.catalog.cron.blueprints.scheduled: ブループリントからルーテ
 redesign.catalog.cron.blueprints.subtitle: すぐに使えるルーティン
 redesign.catalog.cron.close: ルーティンを閉じる
 redesign.catalog.cron.control.nothingToStop: 実行中のルーティンはありません
+redesign.catalog.cron.count#*: ルーティン {0} 件
 redesign.catalog.cron.createAction: ルーティンを作成
 redesign.catalog.cron.createDesc: プロンプトを自動実行するルーティンを作成します。Cron 構文または「15 分ごと」などのフレーズを使用します。
 redesign.catalog.cron.createTitle: 新しいルーティン
@@ -3020,6 +3096,8 @@ redesign.catalog.desktop.sessionReconnectFailed: このチャットに再接続�
 redesign.catalog.desktop.sessionUnavailable: チャットが利用できません
 redesign.catalog.desktop.setProfileFailed: エージェントの設定に失敗しました
 redesign.catalog.desktop.unknownProfile: 不明なエージェント
+redesign.catalog.desktop.yoloSystem#*: このチャットの YOLO オン
+redesign.catalog.desktop.yoloSystem#0:none: このチャットの YOLO オフ
 redesign.catalog.firstRun.guide.upgradeRequired: チャットなしのセットアップには、このマシン上の Hermes の更新が必要です。そのマシンで hermes update を実行し、Hermes を再起動してから再試行してください。チャットは変更されません。
 redesign.catalog.firstRun.intro.greeting: こんにちは、あなたのエージェントです。
 redesign.catalog.gatewayGroupOpen.lookupFailed: マシンでこのグループを検索できませんでした。もう一度お試しください。
@@ -3072,6 +3150,8 @@ redesign.catalog.onboarding.headerTitle: エージェントのセットアップ
 redesign.catalog.preview.saveScopeChanged: この下書きを保存するには、元の接続とエージェントに戻ってください。
 redesign.catalog.preview.web.askRestart: エージェントにサーバーの再起動を依頼
 redesign.catalog.preview.web.blankPageBody: 上のアドレス欄に入力するか、エージェントにページを開くよう頼んでください。
+redesign.catalog.preview.web.finishedRestarting#*: 'エージェントがプレビューサーバーの再起動を完了しました: {0}'
+redesign.catalog.preview.web.finishedRestarting#0:none: エージェントがプレビューサーバーの再起動を完了しました
 redesign.catalog.preview.web.lookingRestart: エージェントは再起動するプレビューサーバーを検索中です ({0})
 redesign.catalog.preview.web.restartFailedMessage: エージェントがサーバーを再起動できませんでした。
 redesign.catalog.preview.web.restarting: エージェントがサーバーを再起動中...
@@ -3082,6 +3162,7 @@ redesign.catalog.profiles.cloneFromDefault: デフォルトのエージェント
 redesign.catalog.profiles.cloneFromDefaultDesc: デフォルトのエージェントから設定、スキル、SOUL.md をコピーします。
 redesign.catalog.profiles.cloneFromDesc: 選択したエージェントから設定、スキル、SOUL.md をコピーします。
 redesign.catalog.profiles.close: エージェントを閉じる
+redesign.catalog.profiles.count#*: エージェント {0} 件
 redesign.catalog.profiles.createAction: エージェントを作成
 redesign.catalog.profiles.createDesc: エージェントごとに独自の指示、設定、スキル、チャットを持ちます。
 redesign.catalog.profiles.created: エージェントを作成しました
@@ -3141,6 +3222,8 @@ redesign.catalog.promptNotices.desktopCommands.savedOnHost: '接続先のマシ�
 redesign.catalog.promptNotices.sessionCommands.busy: チャットが使用中です — エージェントはまだ応答中です。先に現在の応答を停止してから（停止ボタン、またはターミナルでは Ctrl+C）/{0} を実行してください。
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: チャットが使用中です — /compress を実行中です。完了したら /{0} を実行してください。
 redesign.catalog.promptNotices.sessionCommands.titleCleared: チャットのタイトルを消去しました。
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 'チャットのタイトルを設定しました: {0}（チャットの開始後に反映）'
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 'チャットのタイトルを設定しました: {0}'
 redesign.catalog.prompts.gatewayDisconnected: マシンに接続されていません
 redesign.catalog.prompts.secretDesc: エージェントは続行するための認証情報が必要です。
 redesign.catalog.prompts.sudoDesc: sudo パスワードを入力する前にコマンドを確認してください。パスワードは実行するエージェントに送信され、このチャット中キャッシュされます。
@@ -3171,6 +3254,9 @@ redesign.catalog.settings.appearance.themeProfileNote: エージェント「{0}�
 redesign.catalog.settings.appearance.tipsDesc: アプリやエージェントからのヒントをときどき表示します。各ヒントは一度だけ表示されます。利用開始から30日後に自動でオフになりますが、再びオンにできます。
 redesign.catalog.settings.appearance.toursDesc: 各ステップを強調しながら、エージェントがアプリを案内します。利用開始から30日後に自動でオフになりますが、再びオンにできます。
 redesign.catalog.settings.appearance.vibeHeartsDesc: 感謝や愛情を伝える言葉、ハート絵文字に反応して浮かぶハート。上のメッセージリアクションとは別です。
+redesign.catalog.settings.backup.pitchPoints.1: モバイルアプリでもシームレス：スマホから、履歴も含めて同じエージェントとチャットできます。
+redesign.catalog.settings.backup.pitchPoints.2: どこでも同じエージェント：デスクトップ、Web、モバイルがすべて同じ場所につながります。
+redesign.catalog.settings.backup.pitchPoints.3: このコンピューターはそのまま：エージェントをコピーするだけで、ここから移動はしません。
 redesign.catalog.settings.backup.replaces.0: メモリ
 redesign.catalog.settings.backup.replaces.2: スキル
 redesign.catalog.settings.backup.replaces.4: ルーティン
@@ -3320,6 +3406,7 @@ redesign.catalog.sidebar.showPinnedDetails: エージェントとマシンを表
 redesign.catalog.sidebar.showSessions: チャットを表示
 redesign.catalog.skillDeepLink.installDescription: このスキルは新しいチャットで利用できます。信頼できる提供元からのみインストールしてください。
 redesign.catalog.skills.appliesToNewSessions: '{0} は新しいチャットに適用されます。'
+redesign.catalog.skills.bulkUpdated#*: '{0} 件を新しいチャット向けに更新しました。'
 redesign.catalog.skills.changesApplyNewSessions: 変更は新しいチャットに適用されます。
 redesign.catalog.skills.openAgentSettings: エージェント設定
 redesign.catalog.skills.openToolLibrary: ツールカタログを見る
@@ -3343,6 +3430,7 @@ redesign.catalog.tips.items.profiles.text: それぞれのエージェントが�
 redesign.catalog.tips.items.profiles.title: エージェントごとに独立
 redesign.catalog.tips.items.skills.text: スキルは手順書のフォルダで、必要な場面でエージェントが自分で読み込みます。
 redesign.catalog.titlebar.searchTitle: チャット、ビュー、アクションを検索
+redesign.catalog.titlebar.unreadSessions#*: 未読チャット {0} 件
 redesign.catalog.updates.applyStatus.noReturn: バックエンドがオンラインに戻りませんでした。更新が完了していない可能性があります。Hermes を実行しているマシンを確認してください。
 redesign.catalog.updates.bundleOutOfSyncDesc: Hermes ランタイムは更新されましたが、デスクトップアプリ自体は古いビルドのままです。アプリを更新するまで、新しいインターフェース機能（エージェントモードなど）は表示されません。下の更新を実行してアプリを再ビルドしてください。それでもこの警告が消えない場合は、最新のデスクトップインストーラーから再インストールしてください。
 redesign.catalog.webhooks.restartGateway: Hermes を再起動
@@ -4407,6 +4495,7 @@ settings.appearance.embedsAsk: 確認
 settings.appearance.embedsDesc: リッチプレビューは第三者サイト（YouTube、X など）から読み込まれます。確認は許可するまでプレースホルダーを表示し、常には自動で読み込み、オフはリンクのままにします。
 settings.appearance.embedsOff: オフ
 settings.appearance.embedsReset: 許可した{0}件のサービスをリセット
+settings.appearance.embedsReset#*: 許可した{0}件のサービスをリセット
 settings.appearance.embedsTitle: インライン埋め込み
 settings.appearance.fileBrowserDesc: ワークスペースを開いているとき、チャットの横にファイルブラウザを表示します。タイトルバーのボタンでも切り替わります。
 settings.appearance.fileBrowserTitle: ファイルブラウザ
@@ -4430,6 +4519,7 @@ settings.appearance.pet.adoptFailed: '{0} を採用できませんでした'
 settings.appearance.pet.chooseDesc: 選ぶと（必要に応じて）インストールされ、アクティブになります。
 settings.appearance.pet.chooseTitle: ペットを選ぶ
 settings.appearance.pet.count: '{0} 件のペット。'
+settings.appearance.pet.count#*: '{0} 件のペット。'
 settings.appearance.pet.countCapped: '{1} 件中 {0} 件を表示中——入力して絞り込めます。'
 settings.appearance.pet.delete: '{0} を削除'
 settings.appearance.pet.deleteBody: ペットを完全に削除します。再インストールはできません。
@@ -4500,6 +4590,7 @@ settings.appearance.themeProfileNote: 「{0}」プロファイルに保存され
 settings.appearance.themeTitle: テーマ
 settings.appearance.tipsDesc: アプリや Hermes からのヒントをときどき表示します。各ヒントは一度だけ表示されます。利用開始から30日後に自動でオフになりますが、再びオンにできます。
 settings.appearance.tipsReset: '{0}件のヒントをもう一度表示'
+settings.appearance.tipsReset#*: '{0}件のヒントをもう一度表示'
 settings.appearance.tipsTitle: アプリ内ヒント
 settings.appearance.title: 外観
 settings.appearance.toolViewDesc: プロダクト表示は生のツールペイロードを隠し、テクニカル表示は入出力をすべて表示します。
@@ -4535,7 +4626,10 @@ settings.backup.backupSaved: 保存しました。
 settings.backup.cancel: キャンセル
 settings.backup.collision: '{0} にはすでに {1} という名前のエージェントがあります。このエージェントの新しい名前を選んでください。'
 settings.backup.copyAgents: '{0} 件のエージェントを {1} にコピー'
+settings.backup.copyAgents#*: '{0} 件のエージェントを {1} にコピー'
 settings.backup.doneAgents: '{0} 件のエージェントが、既存のエージェントと並んで {1} に追加されました。'
+settings.backup.doneAgents#*: '{0} 件のエージェントが、既存のエージェントと並んで {1} に追加されました。'
+settings.backup.doneTitle: コピーしました
 settings.backup.down: オフライン
 settings.backup.duplicateName: ここにある別のエージェントがすでにこの名前になっています。
 settings.backup.invalidName: 小文字、数字、- と _ を使ってください（「default」は不可）。
@@ -4882,6 +4976,8 @@ settings.gateway.authNeedsPassword: このゲートウェイはユーザー名�
 settings.gateway.authSignedInOauth: このゲートウェイは OAuth を使用します。サインイン済みです。セッションは自動的に更新されます。
 settings.gateway.authSignedInPassword: このゲートウェイはユーザー名とパスワードを使用します。サインイン済みです。セッションは自動的に更新されます。
 settings.gateway.authTitle: 認証
+settings.gateway.connectedTo#*: '{0} · Hermes {1} に接続しました'
+settings.gateway.connectedTo#1:none: '{0} に接続しました'
 settings.gateway.diagnostics: 診断
 settings.gateway.diagnosticsDesc: ファイルマネージャーで desktop.log を表示します。ゲートウェイの起動に失敗した際に役立ちます。
 settings.gateway.enterUrlFirst: 最初にリモート URL を入力してください。
@@ -5153,7 +5249,12 @@ settings.managedUpdates.updating: 更新中…
 settings.mcp.allServers: すべてのサーバー
 settings.mcp.authenticate: 認証
 settings.mcp.authenticatedMessage: '{0}: ツール {1} 個'
+settings.mcp.authenticatedMessage#*: '{0}: ツール {1} 個'
 settings.mcp.authenticatedTitle: 認証済み
+settings.mcp.capabilitySummary#*: ツール {0} 個、プロンプト {1} 個、リソース {2} 個 を有効化
+settings.mcp.capabilitySummary#1=0: ツール {0} 個、リソース {2} 個 を有効化
+settings.mcp.capabilitySummary#1=0&2=0: ツール {0} 個 を有効化
+settings.mcp.capabilitySummary#2=0: ツール {0} 個、プロンプト {1} 個 を有効化
 settings.mcp.costTokens: 1 呼び出しあたり約 {0} トークン
 settings.mcp.deepLinkConfirm: サーバーを追加
 settings.mcp.deepLinkDescription: リンクがこの MCP サーバーを Hermes に追加するよう要求しました。下の設定はリンク側から来たものです。内容を必ず確認してください。
@@ -5240,6 +5341,8 @@ settings.model.moaOpenProviders: プロバイダーを開く
 settings.model.moaPreset: プリセット
 settings.model.moaReferenceHint: 既定では各ターンに一度だけ助言
 settings.model.moaReferenceTitle: 参照 {0}
+settings.model.moaReferenceToggle#*: 参照 {1} を無効化
+settings.model.moaReferenceToggle#0:none: 参照 {1} を有効化
 settings.model.moaSetDefault: デフォルトに設定
 settings.model.moaTitle: エージェント混合（Mixture of Agents）
 settings.model.model: モデル
@@ -5259,6 +5362,7 @@ settings.model.speed: 速度
 settings.model.speedStandard: 標準
 settings.model.staleAuxAfter: " で実行され、メインモデルは使用されません。"
 settings.model.staleAuxBefore: "{0} 件の補助タスク（{1}）は引き続き "
+settings.model.staleAuxBefore#*: "{0} 件の補助タスク（{1}）は引き続き "
 settings.model.staleAuxDismiss: 今後表示しない
 settings.model.staleAuxOtherProviders: 別のプロバイダー
 settings.model.subagents.catalogFailed: モデルカタログを取得できません。プロバイダーとモデルを手動で入力するか、再試行してください。
@@ -5485,6 +5589,7 @@ settings.pluginPages.empty: 設定を持つプラグインはまだありませ�
 settings.pluginPages.manage: プラグインを管理
 settings.pluginPages.missing: このプラグインには設定ページがありません。無効化またはアンインストールされた可能性があります。
 settings.pluginPages.pageCount: '{0} ページ'
+settings.pluginPages.pageCount#*: '{0} ページ'
 settings.plugins.failed: 失敗
 settings.plugins.installModal.advanced: 詳細設定
 settings.plugins.installModal.install: インストール
@@ -5499,12 +5604,21 @@ settings.plugins.installModal.legacyBackendConfirm: このバックエンドは�
 settings.plugins.installModal.missingEnvAction: セットアップする
 settings.plugins.installModal.nextChat: ほかのツールは次のチャットで使えます
 settings.plugins.installModal.nothingToInstall: このパッケージにはここでインストールするものがありません。
+settings.plugins.installModal.partialInstall#*: プラグインは一部だけインストールされました。エージェント部分はコミット {0} でインストール済みですが、レビュー後にリポジトリが変更されたため、デスクトップ部分は続けてインストールできませんでした。「詳細」で強制再インストールをオンにすると両方を表示中のバージョンに置き換えます。キャンセルするとエージェント部分だけが残ります。
+settings.plugins.installModal.partialInstall#0:none: プラグインは一部だけインストールされました。エージェント部分はインストール済みですが、レビュー後にリポジトリが変更されたため、デスクトップ部分は続けてインストールできませんでした。「詳細」で強制再インストールをオンにすると両方を表示中のバージョンに置き換えます。キャンセルするとエージェント部分だけが残ります。
 settings.plugins.installModal.repoLabel: リポジトリ
 settings.plugins.installModal.reviewRepository: リポジトリを確認
 settings.plugins.installModal.reviewedByNous: Nous がレビュー済み。
+settings.plugins.installModal.reviewedPin#*: レビュー済みのピン {0}
+settings.plugins.installModal.reviewedPin#0:none: レビュー済みのピン
 settings.plugins.installModal.runInBackground: バックグラウンドで実行
+settings.plugins.installModal.serverNotConnected#*: 'MCP サーバー {0} は接続されていません: {1}'
+settings.plugins.installModal.serverNotConnected#1:none: MCP サーバー {0} は接続されていません。
+settings.plugins.installModal.sourceMoved#*: レビュー後にリポジトリが変更されました。インストールする前に新しいバージョン（コミット {0}）を確認してください。
+settings.plugins.installModal.sourceMoved#0:none: レビュー後にリポジトリが変更されました。新しいバージョンを読み込んでいます…
 settings.plugins.installModal.title: プラグインをインストール
 settings.plugins.installModal.toolsConnected: '{0} 個のツールを接続しました'
+settings.plugins.installModal.toolsConnected#*: '{0} 個のツールを接続しました'
 settings.plugins.installModal.unverified: 未確認
 settings.plugins.installModal.verified: 確認済み
 settings.plugins.installModal.versionLabel: バージョン
@@ -5626,6 +5740,7 @@ settings.sessions.clearDirFailed: デフォルトディレクトリをクリア�
 settings.sessions.defaultDirDesc: 別のフォルダーを選択しない限り、新しいセッションはこのフォルダーで開始します。未設定の場合はホームディレクトリが使用されます。
 settings.sessions.defaultDirTitle: デフォルトのプロジェクトディレクトリ
 settings.sessions.defaultDirUpdated: デフォルトのプロジェクトディレクトリを更新しました
+settings.sessions.defaultDirUpdated#*: デフォルトのプロジェクトディレクトリを更新しました
 settings.sessions.defaultsTo: 'デフォルト: {0}。'
 settings.sessions.deleteConfirm: '"{0}" を完全に削除しますか？この操作は元に戻せません。'
 settings.sessions.deleteFailed: 削除に失敗しました
@@ -5635,6 +5750,7 @@ settings.sessions.emptyArchivedTitle: アーカイブがありません
 settings.sessions.failedLoad: アーカイブ済みセッションを読み込めませんでした
 settings.sessions.loading: アーカイブ済みセッションを読み込み中…
 settings.sessions.messages: '{0} 件のメッセージ'
+settings.sessions.messages#*: '{0} 件のメッセージ'
 settings.sessions.notSet: 未設定
 settings.sessions.restored: 復元しました
 settings.sessions.unarchive: アーカイブを解除
@@ -5709,6 +5825,7 @@ settings.toolsets.browserRealProfile.prompt.title: サイトにログインし�
 settings.toolsets.browserRealProfile.reimportSignins: ログイン情報を再インポート
 settings.toolsets.browserRealProfile.signinsFailed: アプリ内ブラウザにログイン情報をインポートできませんでした
 settings.toolsets.browserRealProfile.signinsImported: ブラウザプロファイルの Cookie {0} 件でアプリ内ブラウザにログインしました。
+settings.toolsets.browserRealProfile.signinsImported#*: ブラウザプロファイルの Cookie {0} 件でアプリ内ブラウザにログインしました。
 settings.toolsets.browserRealProfile.signinsImportedTitle: アプリ内ブラウザのログイン
 settings.toolsets.browserRealProfile.signinsRemote: このバックエンドは別のマシンで動作しているため、そのブラウザプロファイルはアプリ内ブラウザにインポートされません。
 settings.toolsets.browserRealProfile.unavailable: 使用できません。Hermes を実行しているマシンに既定ブラウザとして Chrome、Edge、Brave、Chromium のいずれも設定されていないため、コピーするプロファイルがありません。クラウドエージェントには常にありません。
@@ -5963,6 +6080,8 @@ shell.modelMenu.favorites: お気に入り
 shell.modelMenu.followDefault: 設定のデフォルトを使用
 shell.modelMenu.free: 無料
 shell.modelMenu.limited: 制限中
+shell.modelMenu.limitedTip#*: '{0} が利用上限に達しました。{1} にリセットされます。リセット後に使うモデルは今のうちに選べます。'
+shell.modelMenu.limitedTip#1:none: '{0} が利用上限に達しました。リセット後に使うモデルは今のうちに選べます。'
 shell.modelMenu.limitedUntil: '{0} まで制限中'
 shell.modelMenu.localSetup.action: 設定する
 shell.modelMenu.localSetup.text: '{0} はこのマシンで動きます · {1} をダウンロード'
@@ -5974,17 +6093,28 @@ shell.modelMenu.noModels: モデルが見つかりません
 shell.modelMenu.pickDeferred: '{0} は次のメッセージから適用されます'
 shell.modelMenu.poolAccount: アカウント {0}
 shell.modelMenu.poolAccounts: '{0} アカウント'
+shell.modelMenu.poolAccounts#*: '{0} アカウント'
 shell.modelMenu.poolLimited: '{1} アカウント中 {0} 件が制限中'
 shell.modelMenu.poolUnavailable: 再ログインしてください
 shell.modelMenu.poolUnknown: 使用量を取得できません
+shell.modelMenu.priceTitle#*: 入力 {0}/Mtok · 出力 {1}/Mtok · キャッシュ読み取り {2}/Mtok
+shell.modelMenu.priceTitle#2:none: 入力 {0}/Mtok · 出力 {1}/Mtok
 shell.modelMenu.refreshModels: モデルを更新
 shell.modelMenu.removeFavorite: お気に入りから削除
 shell.modelMenu.search: モデルを検索
 shell.modelMenu.sessionExpired: セッションの有効期限切れ
 shell.modelMenu.sessionExpiredDetail: セッションの有効期限が切れました。再接続して続行してください。
+shell.modelMenu.signInExpired#*: '{0} のサインインの有効期限が切れました'
+shell.modelMenu.signInExpired#0:none: サインインの有効期限が切れました
 shell.modelMenu.usageLastKnown: 残り {0}%（{1}時点）
+shell.modelMenu.usageLeft#*: 残り {0}%
+shell.modelMenu.usageLeft#0:other: 残り {0}% · {1} にリセット
+shell.modelMenu.usageLeft#0:other&1:none: 残り {0}%
 shell.modelMenu.usageTip: '{0} は利用上限に近づいています。'
 shell.modelMenu.usageUnavailable: 現在、使用状況を取得できません
+shell.modelMenu.usageWindow#*: '{0}: 残り {1}%'
+shell.modelMenu.usageWindow#1:other: '{0}: 残り {1}%、{2} にリセット'
+shell.modelMenu.usageWindow#1:other&2:none: '{0}: 残り {1}%'
 shell.modelOptions.daybreakFailed: Daybreak の更新に失敗しました
 shell.modelOptions.effort: 努力度
 shell.modelOptions.extendedContext: '{0} コンテキスト'
@@ -6016,6 +6146,7 @@ shell.statusbar.closeAgents: エージェントを閉じる
 shell.statusbar.closeCommandCenter: コマンドセンターを閉じる
 shell.statusbar.commit: コミット {0}
 shell.statusbar.commitsBehind: '{1} より {0} コミット遅れています'
+shell.statusbar.commitsBehind#*: '{1} より {0} コミット遅れています'
 shell.statusbar.compressions: '圧縮回数: {0}'
 shell.statusbar.connectionCloud: 'クラウド: {0}'
 shell.statusbar.connectionRemote: 'リモート: {0}'
@@ -6083,6 +6214,7 @@ shell.statusbar.running: '{0} 実行中'
 shell.statusbar.showTerminal: ターミナルを表示
 shell.statusbar.starmap: メモリグラフ
 shell.statusbar.subagents: '{0} サブエージェント'
+shell.statusbar.subagents#*: '{0} サブエージェント'
 shell.statusbar.switchModel: モデルを切り替え
 shell.statusbar.systemResources.gpuMemory: GPU メモリ
 shell.statusbar.systemResources.gpuUtilization: GPU 使用率
@@ -6166,6 +6298,7 @@ sidebar.loading: 読み込み中…
 sidebar.logs: ログ
 sidebar.markAllRead: すべて既読にする
 sidebar.messageCount: '{0} 件のメッセージ'
+sidebar.messageCount#*: '{0} 件のメッセージ'
 sidebar.nav.artifacts: アーティファクト
 sidebar.nav.capabilities: スキルとツール
 sidebar.nav.cron: スケジュール済みジョブ
@@ -6300,9 +6433,13 @@ sidebar.row.openInTerminal: ターミナルで開く
 sidebar.row.ownedByProfile: 'プロファイル: {0}'
 sidebar.row.pin: ピン留め
 sidebar.row.popoverDelegatingAdvanced: '{0}件のサブエージェントを実行中'
+sidebar.row.popoverDelegatingAdvanced#*: '{0}件のサブエージェントを実行中'
 sidebar.row.popoverDelegatingSimple: 仕上げ中 · 残り{0}件のタスク
+sidebar.row.popoverDelegatingSimple#*: 仕上げ中 · 残り{0}件のタスク
 sidebar.row.popoverWorkingAdvanced: 返信を作成中 · {0}件のサブエージェントを実行中
+sidebar.row.popoverWorkingAdvanced#*: 返信を作成中 · {0}件のサブエージェントを実行中
 sidebar.row.popoverWorkingSimple: 返信を作成中 · {0}件のタスクを実行中
+sidebar.row.popoverWorkingSimple#*: 返信を作成中 · {0}件のタスクを実行中
 sidebar.row.rename: 名前を変更…
 sidebar.row.renameDesc: 空欄にするとクリアされます。
 sidebar.row.renameFailed: 名前の変更に失敗しました
@@ -6316,10 +6453,13 @@ sidebar.row.sessionRunning: セッション実行中
 sidebar.row.srAllTasksDoneAdvanced: すべてのサブエージェントが完了しました
 sidebar.row.srAllTasksDoneSimple: すべてのタスクが完了しました
 sidebar.row.srDelegatingAdvanced: 返信完了、{0}件のサブエージェントが実行中
+sidebar.row.srDelegatingAdvanced#*: 返信完了、{0}件のサブエージェントが実行中
 sidebar.row.srDelegatingSimple: 返信完了、{0}件のタスクが実行中
+sidebar.row.srDelegatingSimple#*: 返信完了、{0}件のタスクが実行中
 sidebar.row.statusBackgroundAdvanced: バックグラウンドジョブ
 sidebar.row.statusBackgroundSimple: 実行中
 sidebar.row.statusDelegatingAdvanced: '{0} サブエージェント'
+sidebar.row.statusDelegatingAdvanced#*: '{0} サブエージェント'
 sidebar.row.statusDelegatingSimple: '{0}件実行中'
 sidebar.row.statusNeedsInput: 入力待ち
 sidebar.row.statusNeedsYou: 確認待ち
@@ -6344,8 +6484,10 @@ sidebar.statusDivider.done: 完了
 sidebar.statusDivider.working: 実行中
 sidebar.terminal: ターミナル
 sidebar.toolCallCount: '{0} 件のツール呼び出し'
+sidebar.toolCallCount#*: '{0} 件のツール呼び出し'
 simplifiedAgents.agents: エージェント
 simplifiedAgents.chatCount: '{0} 件のチャット'
+simplifiedAgents.chatCount#*: '{0} 件のチャット'
 simplifiedAgents.chatCountAtLeast: '{0} 件以上のチャット'
 simplifiedAgents.chats: チャット
 simplifiedAgents.clearSearchToCollapse: チャットを折りたたむには検索をクリアしてください
@@ -6385,6 +6527,7 @@ skills.all: すべて
 skills.appliesToNewSessions: '{0} は新しいセッションに適用されます。'
 skills.archive: アーカイブ
 skills.bulkNoChange: 変更するものはありません。
+skills.bulkUpdated#*: '{0} 件を新しいセッション向けに更新しました。'
 skills.changesApplyNewSessions: 変更は新しいセッションに適用されます。
 skills.configureToolset: '{0} を設定'
 skills.configured: 設定済み
@@ -6462,6 +6605,8 @@ skills.plugins.previewScriptRevoke: '{0} へのアクセスを取り消す'
 skills.plugins.previewScriptRevokeUnsaved: 変更を保存できなかったため、Hermes を再起動するまでの一時的な設定です。現在 {0} は {1} でブロックされています。
 skills.plugins.previewScriptRevoked: '{0} は {1} でスクリプトを実行できなくなりました。'
 skills.plugins.restartRequired: 再起動が必要
+skills.plugins.restartRequiredBanner#*: '{0} 個のプラグインを反映するには Hermes の再起動が必要です：{1}。'
+skills.plugins.restartRequiredBanner#0=1: '{1} を反映するには Hermes の再起動が必要です。'
 skills.plugins.restartRequiredTip: このプラグインを有効にするには Hermes を再起動してください。
 skills.plugins.restartRequiredToast: '{0} をオンにしました。反映するには Hermes を再起動してください。'
 skills.plugins.serverStates.connected: 接続済み
@@ -6470,10 +6615,15 @@ skills.plugins.settingsForm.required: 必須
 skills.plugins.uninstall: アンインストール
 skills.plugins.uninstallFailed: '{0} をアンインストールできませんでした'
 skills.plugins.updateAll: すべて更新
+skills.plugins.updateAllDone#*: '{0} 件更新、{1} 件は確認が必要、{2} 件失敗'
+skills.plugins.updateAllDone#1=0: '{0} 件更新、{2} 件失敗'
+skills.plugins.updateAllDone#1=0&2=0: '{0} 件更新'
+skills.plugins.updateAllDone#2=0: '{0} 件更新、{1} 件は確認が必要'
 skills.plugins.updateAllFailed: プラグインを更新できませんでした
 skills.plugins.updateAllNone: すべてのプラグインは最新です
 skills.plugins.updateAllTip: インストール済みのすべてのプラグインを確認し、確認不要な更新を適用します
 skills.plugins.updatesAvailable: '{0} 件のプラグイン更新があります'
+skills.plugins.updatesAvailable#*: '{0} 件のプラグイン更新があります'
 skills.plugins.updatesSection: 更新
 skills.plugins.updatingAll: 更新中…
 skills.plugins.useDesktopHalfInApp: アプリで {0} を使う
@@ -6498,6 +6648,8 @@ skills.sortMostUsedDesc: ↓ 使用頻度順
 skills.tabPlugins: プラグイン
 skills.tabSkills: スキル
 skills.tabToolsets: ツールセット
+skills.toggleToolset#*: '{0} ツールセットをオンにする'
+skills.toggleToolset#1:none: '{0} ツールセットをオフにする'
 skills.toolSecretsHint: このエージェントが使う API キー、エンドポイント、プロバイダー。プロバイダーへのログイン情報はエージェント間で共有される場合があります。ホスト型コネクタのアカウントは、同じ Nous アカウントを使うエージェント間で共有されます。
 skills.toolsetDisabled: ツールセットを無効にしました
 skills.toolsetEnabled: ツールセットを有効にしました
@@ -6562,6 +6714,7 @@ statusStack.coding.scopeBranch: ブランチ
 statusStack.coding.scopeLastTurn: 前のターン
 statusStack.coding.scopeUncommitted: 未コミット
 statusStack.coding.sessionBranches: '{0} 個のブランチ'
+statusStack.coding.sessionBranches#*: '{0} 個のブランチ'
 statusStack.coding.sessionBranchesTitle: このチャットが作業中のブランチ
 statusStack.coding.stage: ステージ
 statusStack.coding.stageAll: すべてステージ
@@ -6611,11 +6764,14 @@ statusStack.control.dueWaitingForIdle: 期限到来 — アイドル待ち
 statusStack.control.gateAttempts: 試行 {0}/{1}
 statusStack.control.gateCommand: コマンド
 statusStack.control.gateLastExit: '終了コード: {0}'
+statusStack.control.gateLastExit#*: '終了コード: {0}'
+statusStack.control.gateLastExit#0:none: 保留中
 statusStack.control.gateTimeout: タイムアウト {0}秒
 statusStack.control.goalActions: ゴールのアクション
 statusStack.control.goalActiveTurns: ターン {0}/{1}
 statusStack.control.goalDetailsTitle: ゴールの詳細
 statusStack.control.goalDoneTurns: '{0} ターン'
+statusStack.control.goalDoneTurns#*: '{0} ターン'
 statusStack.control.goalIdleDays: '{0}日間アイドル'
 statusStack.control.goalIdleHours: '{0}時間アイドル'
 statusStack.control.goalTurn: ターン {0}
@@ -6625,6 +6781,7 @@ statusStack.control.heartbeatEveryHours: '{0}時間ごと'
 statusStack.control.heartbeatEveryMinutes: '{0}分ごと'
 statusStack.control.heartbeatEverySeconds: '{0}秒ごと'
 statusStack.control.heartbeatFiredCount: '{0} 回発火'
+statusStack.control.heartbeatFiredCount#*: '{0} 回発火'
 statusStack.control.heartbeatNext: 次回 {0}
 statusStack.control.heartbeatPaused: ハートビート一時停止
 statusStack.control.loopActions: ループのアクション
@@ -6642,6 +6799,7 @@ statusStack.control.loopPaused: ループ一時停止
 statusStack.control.loopPromptLabel: プロンプト
 statusStack.control.loopRunCount: 実行 {0}/{1}
 statusStack.control.loopRuns: '{0} 回実行'
+statusStack.control.loopRuns#*: '{0} 回実行'
 statusStack.control.loopSelfPaced: セルフペース
 statusStack.control.loopUntilLabel: 終了条件
 statusStack.control.noCriteria: 基準なし
@@ -6680,7 +6838,9 @@ statusStack.showStack: ステータススタックを表示
 statusStack.stop: 停止
 statusStack.subagent: サブエージェント
 statusStack.subagents: サブエージェント {0} 件
+statusStack.subagents#*: サブエージェント {0} 件
 statusStack.tasksRunning: '{0} 件のタスクを実行中'
+statusStack.tasksRunning#*: '{0} 件のタスクを実行中'
 statusStack.todos: タスク {0}/{1}
 tips.close: このヒントを今後表示しない
 tips.items.artifacts.text: 全セッションの画像・ファイル・リンクを一箇所にまとめています。
@@ -6716,6 +6876,7 @@ titlebar.showRightSidebar: 右サイドバーを表示
 titlebar.showSidebar: サイドバーを表示
 titlebar.swapSidebarSides: サイドバーの向きを切り替え
 titlebar.unmuteHaptics: 触覚フィードバックをオン
+titlebar.unreadSessions#*: 未読セッション {0} 件
 ui.logs.bottom: ログの末尾
 ui.logs.search: ログを検索…
 ui.logs.top: ログの先頭
@@ -6727,6 +6888,8 @@ ui.pagination.previousAria: 前のページへ
 ui.search.clear: 検索をクリア
 ui.sidebar.description: モバイルサイドバーを表示します。
 ui.sidebar.title: サイドバー
+ui.sidebar.toggle#*: サイドバーを表示
+ui.sidebar.toggle#0:none: サイドバーを非表示
 updates.allSetTitle: 準備完了
 updates.appName: Hermes
 updates.applyStatus.failed: バックエンドの更新に失敗しました。
@@ -6810,6 +6973,7 @@ updates.maybeLater: 後で
 updates.minAgo: '{0} 分前'
 updates.mixedBlockerBody: Hermes は以下のローカルプレビューを閉じることができます。更新を続けるには、他のプロセスを手動で閉じる必要があります。
 updates.moreChanges: さらに {0} 件の変更が含まれています。
+updates.moreChanges#*: さらに {0} 件の変更が含まれています。
 updates.never: 未確認
 updates.notAvailableTitle: 更新は利用できません
 updates.notNow: 今は後で
@@ -6837,6 +7001,7 @@ updates.unsupportedMessage: このバージョンの Hermes はアプリ内か�
 updates.updateNow: 今すぐ更新
 updates.updatePreparingBackground: バックグラウンドで更新を準備中…
 updates.updateReady: 新しい更新の準備ができました ({0} 件の変更を含みます)。
+updates.updateReady#*: 新しい更新の準備ができました ({0} 件の変更を含みます)。
 updates.updateReadyUnknown: 新しい更新の準備ができました。
 updates.updateStagedReady: 更新の準備が完了しました — 再起動して適用
 updates.version: バージョン {0}
@@ -6854,6 +7019,7 @@ updates.wait.continueInBackground: バックグラウンドで続行
 updates.wait.forceAction: 作業を停止して今すぐ更新
 updates.wait.forceConfirmAction: 停止して今すぐ更新
 updates.wait.forceConfirmBody: '{0} 件の実行中タスクを中断し、バックエンドをすぐに再起動します。'
+updates.wait.forceConfirmBody#*: '{0} 件の実行中タスクを中断し、バックエンドをすぐに再起動します。'
 updates.wait.forceConfirmTitle: 実行中の作業を停止して今すぐ更新しますか？
 updates.wait.forcing: 実行中の作業を停止しています…
 updates.wait.keepWaiting: 待機を続ける
@@ -6863,10 +7029,14 @@ updates.wait.kindRoutine: 実行中のルーチン
 updates.wait.kindSubagent: サブエージェント
 updates.wait.kindWork: アクティブなタスク
 updates.wait.openChat: チャットを開く
+updates.wait.pillHint#*: 待機中 · {0}
+updates.wait.pillHint#0=0: 待機中
 updates.wait.pillTooltip: バックエンド更新は {0} 件の作業完了を待機中 — クリックして表示
+updates.wait.pillTooltip#*: バックエンド更新は {0} 件の作業完了を待機中 — クリックして表示
 updates.wait.preflightBody: 実行中の作業が自動で中断されることはありません。今すぐ更新を開始すると、完了を待ってから再起動します。
 updates.wait.preflightErrorHeading: アクティブなタスクを確認できませんでした
 updates.wait.preflightHeading: '{0} 件のアクティブなタスクが実行中です'
+updates.wait.preflightHeading#*: '{0} 件のアクティブなタスクが実行中です'
 updates.wait.retryCheck: 再確認
 updates.wait.updateWhenIdle: 完了後に更新
 updates.wait.waitingBody: 実行中の作業は中断されません。すべて完了すると更新が自動的に続行されます。
@@ -6925,6 +7095,7 @@ zones.showStripTab: '{0} を表示'
 zones.showTabStrip: タブを表示
 zones.tabActions: '{0} の操作'
 zones.tabCount: '{0} 個のタブ'
+zones.tabCount#*: '{0} 個のタブ'
 zones.templateColumns: 列
 zones.templateGrid: グリッド
 zones.templatePriority: 優先

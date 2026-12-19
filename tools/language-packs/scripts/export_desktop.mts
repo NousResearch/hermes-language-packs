@@ -20,23 +20,33 @@
  *  - `redesign.<namespace>.<key>`: the redesign copy modules (`redesign-copy-keys.ts`), where the
  *    language's dictionary differs from English.
  *
- * A function leaf is written as a positional `{0}`/`{1}` template only when it is a pure template:
- * probing with numbers (0, 1, 2, 5) must give the same text as the `{i}` render. Other functions
- * are skipped and render English, counted as `dynamicSkipped` and by reason: `plural` (the text
- * depends on the value: plural forms, conditionals), `typed` (needs arguments of its own type:
- * `.toLowerCase()`, a lookup by an id) and `structured` (returns an object or list, which no pack
- * can carry; each one is named on stderr). Copy that wraps an element in words belongs in a
- * data-only `SlotTemplate` string (`sidebar.projects.branchOffBase: 'branch off {0}'`), which
- * exports like any string. A language
+ * A function leaf is written as a positional `{0}`/`{1}` template when it is a pure template:
+ * probing with numbers (0, 1, 2, 5) gives the `{i}` render, and so does every call of the typed
+ * probe grid (`desktop_cases.mts`). Over an English function with conditions that template is the
+ * function's only case, `<key>#*`. A function whose text depends on its arguments (plural forms,
+ * optional parts) is written as `<key>#<case>` lines (`messageFromCases` in the core runtime),
+ * counted as `functionCases`/`caseLines`, when the core runtime renders them exactly as the
+ * function on every probe call. A core without that runtime gets none (`noRuntime`). The rest is
+ * skipped and renders English, counted as `dynamicSkipped`, by reason, and listed in
+ * `<dir>/unsupported.json`: `typed` (an argument the copy transforms, a list), `condition`
+ * (number formatting, unbounded conditions), `grid` (too many arguments to probe) and
+ * `structured` (returns an object or list, which no pack can carry; named on stderr). Then each
+ * language's pack is registered with Desktop's registry and every function the former language
+ * translates is compared in both shells (`parityClassic`, `parityRedesign`); an exported line that
+ * renders differently fails the run. Copy that wraps an element in words belongs in a data-only
+ * `SlotTemplate` string (`sidebar.projects.branchOffBase: 'branch off {0}'`), which exports like
+ * any string. A language
  * with no Desktop sources gets an empty map. `scripts/regenerate_desktop.py` merges the output into
  * the pack; this script only writes `<dir>/<lang>.desktop.yaml` and prints per-language counts.
  */
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
-import { register } from 'node:module'
+import { createRequire, register } from 'node:module'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+
+import { differences, parameterKinds, probeGrid, type Reason, type Runtime, synthesize } from './desktop_cases.mts'
 
 const LANGS = ['de', 'fr', 'es', 'it', 'pt', 'ru', 'uk', 'tr', 'hu', 'ga', 'af', 'ar', 'ja', 'ko', 'zh', 'zh-hant']
 const PROBES = [0, 1, 2, 5]
@@ -105,6 +115,13 @@ function render(value: unknown): Rendered {
   return { skip: 'structured' }
 }
 
+type Fn = (...a: unknown[]) => unknown
+
+function skipReason(value: unknown): Skip {
+  const rendered = render(value)
+  return 'skip' in rendered ? rendered.skip : 'structured'
+}
+
 function asText(value: unknown): null | string {
   const rendered = render(value)
   return 'text' in rendered ? rendered.text : null
@@ -139,45 +156,125 @@ const { TRANSLATIONS } = await load('catalog.ts')
 const { REDESIGN_OVERLAYS } = await load('redesign/index.ts')
 const { enRedesign } = await load('redesign/en.ts')
 const { REDESIGN_COPY_MODULES } = await load('redesign-copy-keys.ts')
+const registry = await load('registry.ts')
+const shared = await import(pathToFileURL(join(core, 'apps/shared/src/i18n.ts')).href)
 const english = leaves(TRANSLATIONS.en)
 const englishRedesign = leaves(enRedesign)
+// A core whose runtime predates `<key>#<case>` lines gets none: its clients would ignore them.
+const runtime: Runtime | undefined = shared.messageFromCases
+const ts = createRequire(join(core, 'apps/desktop/package.json'))('typescript')
+const params = parameterKinds(ts, join(core, 'apps/desktop'))
 
 mkdirSync(outDir, { recursive: true })
 const report: Record<string, Record<string, number>> = {}
 const structured: string[] = []
+const unsupported: Record<string, Record<string, string[]>> = {}
+const broken: string[] = []
 
 for (const lang of langs) {
   const catalog = lang === 'en' ? undefined : (TRANSLATIONS[lang] ?? (await source(`${lang}.ts`, camel(lang))))
   const overlay = catalog && (REDESIGN_OVERLAYS[lang] ?? (await source(`redesign/${lang}.ts`, `${camel(lang)}Redesign`)))
   const pack = new Map<string, string>()
-  const stats = { classic: 0, redesignCatalog: 0, redesignCopy: 0, sameAsEnglish: 0, dynamicSkipped: 0, plural: 0, typed: 0, structured: 0 }
-  const skip = (key: string, value: unknown) => {
-    const rendered = render(value)
-    if (!('skip' in rendered)) return
+  const stats = {
+    classic: 0, redesignCatalog: 0, redesignCopy: 0, sameAsEnglish: 0, functionCases: 0, caseLines: 0,
+    verifiedTemplates: 0, disprovedTemplates: 0, fractionalDiffers: 0, dynamicSkipped: 0, plural: 0, typed: 0, structured: 0,
+    condition: 0, grid: 0, noRuntime: 0
+  }
+  const skip = (key: string, reason: Reason | Skip | 'noRuntime') => {
     stats.dynamicSkipped++
-    stats[rendered.skip]++
-    if (rendered.skip === 'structured') structured.push(`${lang}:${key}`)
+    stats[reason]++
+    ;((unsupported[lang] ??= {})[reason] ??= []).push(key)
+    if (reason === 'structured') structured.push(`${lang}:${key}`)
+  }
+  /** `asText`, except a function the number probes took for a template but the typed probe grid
+   *  disproves (`code => code === null ? 'Pending' : \`Exit code: ${code}\``): null, so it takes
+   *  the function path. */
+  const proven = (path: string, value: unknown): null | string => {
+    const text = asText(value)
+    const kinds = params.get(path)
+    const grid = typeof value === 'function' && text !== null && kinds ? probeGrid(kinds) : null
+    if (!grid || !differences(value as Fn, (...a: unknown[]) => shared.formatPositional(text, a), grid)) return text
+    stats.disprovedTemplates++
+    return null
+  }
+  /** Write a function that is no pure template as cases, or as a template the probe grid proves. */
+  const exportFunction = (key: string, path: string, value: Fn, below: unknown): boolean => {
+    const kinds = params.get(path)
+    if (!runtime) { skip(key, 'noRuntime'); return false }
+    if (!kinds) { skip(key, 'typed'); return false }
+    const grid = probeGrid(kinds)
+    if (grid && typeof below === 'function' && !differences(value, below as Fn, grid)) { stats.sameAsEnglish++; return false }
+    const fit = synthesize(value, english.get(path) as Fn, kinds, lang, runtime, shared.formatPositional)
+    if ('reason' in fit) { skip(key, fit.reason); return false }
+    if (fit.fractionalDiffers) stats.fractionalDiffers++
+    const entries = Object.entries(fit.cases)
+    if (entries.length === 1 && asText(english.get(path)) !== null) {
+      // One default case over English that is itself a template: a positional template, proven on
+      // the probe grid, that any client renders. Over an English function the sync could not track
+      // a template line, so it stays a `#*` case.
+      pack.set(key, entries[0][1])
+      stats.verifiedTemplates++
+      return true
+    }
+    for (const [name, template] of entries) pack.set(`${key}#${name}`, template)
+    stats.functionCases++
+    stats.caseLines += entries.length
+    return true
   }
 
-  for (const [key, value] of catalog ? leaves(catalog) : []) {
+  const ownLeaves = catalog ? leaves(catalog) : new Map<string, unknown>()
+  /** A template over English that is a function with conditions (a German `{0} Aufträge` over
+   *  English `1 job`/`{0} jobs`) is that function's only case: the sync tracks it by the
+   *  function's English, and a client without case support keeps the English forms. */
+  const setTemplate = (id: string, path: string, text: string): boolean => {
+    if (runtime && asText(english.get(path)) === null) {
+      pack.set(`${id}#*`, text)
+      stats.functionCases++
+      stats.caseLines++
+      return false
+    }
+    pack.set(id, text)
+    return true
+  }
+  /** This pack's classic wording of `key` when it is one template for every call. */
+  const classicTemplate = (key: string) => {
+    const lines = [...pack.keys()].filter(k => k.startsWith(`${key}#`))
+    return pack.get(key) ?? (lines.length === 1 && lines[0] === `${key}#*` ? pack.get(lines[0]) : undefined)
+  }
+
+  for (const [key, value] of ownLeaves) {
     const en = english.get(key)
     if (en === undefined) continue
-    const text = asText(value)
-    if (text === null) { if (value !== en) skip(key, value); continue }
+    const text = proven(key, value)
+    if (text === null) {
+      if (value === en) continue
+      if (typeof value === 'function') exportFunction(key, key, value as Fn, en)
+      else skip(key, skipReason(value))
+      continue
+    }
     if (value === en || text === asText(en)) { stats.sameAsEnglish++; continue }
-    pack.set(key, text)
-    stats.classic++
+    if (setTemplate(key, key, text)) stats.classic++
   }
 
   for (const [key, value] of overlay ? leaves(overlay) : []) {
     const en = english.get(key)
     if (en === undefined) continue
-    const text = asText(value)
-    if (text === null) { skip(`redesign.catalog.${key}`, value); continue }
-    if (text === (pack.get(key) ?? asText(englishRedesign.get(key) ?? en))) continue
-    pack.set(`redesign.catalog.${key}`, text)
-    stats.redesignCatalog++
+    const text = proven(key, value)
+    const id = `redesign.catalog.${key}`
+    if (text === null) {
+      // What the redesigned shell renders under this key without the line: this language's own
+      // wording when it has one, else the English redesign wording.
+      const own = ownLeaves.get(key)
+      const below = own !== undefined && own !== en ? own : (englishRedesign.get(key) ?? en)
+      if (typeof value === 'function' && exportFunction(id, key, value as Fn, below)) stats.redesignCatalog++
+      else if (typeof value !== 'function') skip(id, 'structured')
+      continue
+    }
+    if (text === (classicTemplate(key) ?? asText(englishRedesign.get(key) ?? en))) continue
+    if (setTemplate(id, key, text)) stats.redesignCatalog++
   }
+
+  if (catalog && runtime) broken.push(...parity(lang, catalog, overlay, pack, stats))
 
   // A copy module resolves its own dictionary only for a bundled locale: mark this language bundled
   // in this process so `mod(lang)` returns that dictionary instead of English.
@@ -188,7 +285,7 @@ for (const lang of langs) {
       const base = en.get(key)
       if (base === undefined) continue
       const text = asText(value)
-      if (text === null) { if (value !== base) skip(`redesign.${mod.namespace}.${key}`, value); continue }
+      if (text === null) { if (value !== base) skip(`redesign.${mod.namespace}.${key}`, skipReason(value)); continue }
       if (value === base || text === asText(base)) continue
       pack.set(`redesign.${mod.namespace}.${key}`, text)
       stats.redesignCopy++
@@ -200,6 +297,52 @@ for (const lang of langs) {
   report[lang] = stats
 }
 
+/**
+ * Render every function the former catalog translates through Desktop's own registry with this
+ * pack, in both shells, and compare with the former language on the probe grid. The pack is
+ * registered under a private-use id (`de-x-parity`: same plural rules) so no bundled catalog of the
+ * language can stand in for it. Returns exported keys that render differently: an exporter bug.
+ */
+function parity(lang: string, catalog: unknown, overlay: unknown, pack: Map<string, string>, stats: Record<string, number>): string[] {
+  const id = `${lang}-x-parity`
+  registry.registerAppLocale(id, { translations: Object.fromEntries(pack) }, 'backend')
+  const classic = leaves(registry.resolveTranslations(id, 'classic'))
+  const redesign = leaves(registry.resolveTranslations(id, 'redesign'))
+  const own = leaves(catalog)
+  const reworded = overlay ? leaves(overlay) : new Map<string, unknown>()
+  const lines = new Set([...pack.keys()].map(k => k.split('#')[0]))
+  const exported = (key: string) => lines.has(key)
+  const bad: string[] = []
+  const counts = { functionsTranslated: 0, parityClassic: 0, parityRedesign: 0, parityUnprobed: 0 }
+  for (const [key, en] of english) {
+    if (typeof en !== 'function') continue
+    const value = own.get(key)
+    if (value === en && !reworded.has(key)) continue
+    const kinds = params.get(key)
+    const grid = kinds && probeGrid(kinds)
+    counts.functionsTranslated++
+    if (!grid) { counts.parityUnprobed++; continue }
+    const legacyRedesign = reworded.get(key) ?? (value === en ? (englishRedesign.get(key) ?? en) : value)
+    const pairs = [
+      ['classic', value, classic.get(key), key],
+      ['redesign', legacyRedesign, redesign.get(key), `redesign.catalog.${key}`]
+    ] as const
+    for (const [shell, legacy, now, line] of pairs) {
+      if (typeof legacy !== 'function' || typeof now !== 'function') continue
+      if (!differences(legacy as Fn, now as Fn, grid)) counts[shell === 'classic' ? 'parityClassic' : 'parityRedesign']++
+      else if (exported(line) || (shell === 'redesign' && !reworded.has(key) && exported(key))) bad.push(`${lang}:${shell}:${key}`)
+    }
+  }
+  registry.unregisterAppLocaleSource('backend')
+  Object.assign(stats, counts)
+  return bad
+}
+
 writeFileSync(join(outDir, 'revision'), revision + '\n')
+writeFileSync(join(outDir, 'unsupported.json'), JSON.stringify(unsupported, null, 1) + '\n')
 if (structured.length) console.error(`Not text, left in English: ${structured.join(', ')}`)
 console.log(JSON.stringify(report, null, 1))
+if (broken.length) {
+  console.error(`Exported but rendering differently from the former catalog: ${broken.join(', ')}`)
+  process.exit(1)
+}

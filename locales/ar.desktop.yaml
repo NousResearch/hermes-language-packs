@@ -4,6 +4,8 @@ agents.ageHours: قبل {0} س
 agents.ageMinutes: قبل {0} د
 agents.ageNow: الآن
 agents.ageSeconds: قبل {0} ث
+agents.agentsCount#*: '{0} وكلاء'
+agents.agentsCount#0:one: 1 وكيل
 agents.close: إغلاق الوكلاء
 agents.delegation: التفويض {0}
 agents.done: تم
@@ -30,6 +32,7 @@ agents.subtitle: نشاط الوكلاء الفرعيين المباشر للد�
 agents.title: شجرة التوليد
 agents.tokens: '{0} رمز'
 agents.toolsCount: '{0} أداة'
+agents.toolsCount#*: '{0} أداة'
 agents.transcriptTruncated: عرض أحدث 16 KiB
 agents.transcriptUnavailable: السجل المباشر غير متاح
 agents.updatedAgo: تم التحديث {0}
@@ -220,9 +223,13 @@ assistant.thread.errorCodes.billing.body: أضف رصيدًا لمواصلة ا�
 assistant.thread.errorCodes.billing.title: نفد رصيدك في {0}
 assistant.thread.errorCodes.content_policy_blocked.body: رفضها مرشّح الأمان في {0}. عدّل الرسالة وأرسلها مجددًا.
 assistant.thread.errorCodes.content_policy_blocked.title: رفض {0} هذه الرسالة
+assistant.thread.errorCodes.context_overflow.body#*: لم تعد المحادثة تتسع في نافذة سياق {1}. اضغطها للمتابعة.
+assistant.thread.errorCodes.context_overflow.body#1:none: لم تعد المحادثة تتسع في نافذة سياق النموذج. اضغطها للمتابعة.
 assistant.thread.errorCodes.context_overflow.title: هذه المحادثة طويلة جدًا
 assistant.thread.errorCodes.cron_session_read_only.body: إنها تشغّل تلك المهمة فقط، لذا لم تُنفَّذ رسالتك. ابدأ محادثة جديدة لإرسالها.
 assistant.thread.errorCodes.cron_session_read_only.title: هذه المحادثة تابعة لمهمة مجدولة
+assistant.thread.errorCodes.data_policy_denied.body#*: تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب {1} لدى {0} على بياناتك، لذا لم يرسلها Hermes. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.
+assistant.thread.errorCodes.data_policy_denied.body#1:none: تحتوي هذه المحادثة على نتيجة من تطبيق متصل. قد يتدرّب هذا النموذج لدى {0} على بياناتك، لذا لم يرسلها Hermes. اختر نموذجًا لا يفعل ذلك، أو ابدأ محادثة جديدة.
 assistant.thread.errorCodes.data_policy_denied.title: تحتاج هذه المحادثة إلى نموذج لا يتدرّب على بياناتك
 assistant.thread.errorCodes.disk_full.body: تعذّر على Hermes حفظ هذه المحادثة. حرّر بعض المساحة، ثم أعد المحاولة.
 assistant.thread.errorCodes.disk_full.title: القرص ممتلئ
@@ -253,6 +260,10 @@ assistant.thread.errorCodes.local_runtime_unavailable.bodyNoRetry: خادم ال
 assistant.thread.errorCodes.local_runtime_unavailable.title: تعذّر الوصول إلى خادم النماذج المحلي
 assistant.thread.errorCodes.loop_error.body: حدث خطأ أثناء معالجة الرد. أعد المحاولة؛ وإذا تكرر ذلك، أرسل التشخيصات من التفاصيل.
 assistant.thread.errorCodes.loop_error.title: تعذّر على Hermes إنهاء هذه الخطوة
+assistant.thread.errorCodes.model_not_found.body#*: لا يوفّر {0} {1} في حسابك. اختر نموذجًا آخر.
+assistant.thread.errorCodes.model_not_found.body#1:none: لا يوفّر {0} هذا النموذج في حسابك. اختر نموذجًا آخر.
+assistant.thread.errorCodes.model_not_found.title#*: '{1} غير متاح'
+assistant.thread.errorCodes.model_not_found.title#1:none: هذا النموذج غير متاح
 assistant.thread.errorCodes.no_reply.body: أنهى Hermes هذه الجولة، لكن لم يصل أي رد إلى هذه النافذة. أعد المحاولة لإرسالها مجددًا.
 assistant.thread.errorCodes.no_reply.title: لم يصل الرد
 assistant.thread.errorCodes.overloaded.body: '{0} مثقل بالطلبات ولم يتمكن من معالجة هذا الطلب. أعد المحاولة بعد قليل.'
@@ -260,6 +271,8 @@ assistant.thread.errorCodes.overloaded.title: '{0} مشغول الآن'
 assistant.thread.errorCodes.payload_too_large.body: يتجاوز الطلب، بما فيه المرفقات، حد الحجم لدى {0}. اضغط المحادثة أو أزل المرفقات.
 assistant.thread.errorCodes.payload_too_large.title: هذه الرسالة كبيرة جدًا
 assistant.thread.errorCodes.provider_policy_blocked.body: تستبعد إعدادات الخصوصية في {0} جميع نقاط الوصول لهذا النموذج. غيّرها على {0}، أو اختر نموذجًا آخر.
+assistant.thread.errorCodes.provider_policy_blocked.title#*: إعدادات {0} تحظر {1}
+assistant.thread.errorCodes.provider_policy_blocked.title#1:none: إعدادات {0} تحظر هذا النموذج
 assistant.thread.errorCodes.rate_limit.body: بلغت حد الطلبات في {0}. انتظر قليلًا، ثم أعد المحاولة.
 assistant.thread.errorCodes.rate_limit.title: '{0} مشغول الآن'
 assistant.thread.errorCodes.server_error.body: أعاد {0} خطأ في الخادم. أعد المحاولة بعد قليل.
@@ -271,9 +284,15 @@ assistant.thread.errorCodes.ssl_cert_verification.title: تعذّر التحقق
 assistant.thread.errorCodes.stream_drop.title: خطأ في اتصال البث
 assistant.thread.errorCodes.timeout.body: تعذّر على Hermes الوصول إلى {0}. تحقّق من اتصالك، ثم أعد المحاولة.
 assistant.thread.errorCodes.timeout.title: تعذّر الوصول إلى {0}
+assistant.thread.errorCodes.truncated.body#*: توقف {1} قبل أن يُنهي ردّه. اختر «متابعة» ليكمل من حيث توقف.
+assistant.thread.errorCodes.truncated.body#1:none: توقف النموذج قبل أن يُنهي ردّه. اختر «متابعة» ليكمل من حيث توقف.
 assistant.thread.errorCodes.truncated.title: انقطع الرد قبل اكتماله
 assistant.thread.errorCodes.upstream_blocked.body: رفض جدار حماية أمام {0} الطلب قبل وصوله إلى النموذج. بدّل المزوّد، أو عيّن له User-Agent مخصصًا.
 assistant.thread.errorCodes.upstream_blocked.title: حظر {0} هذا الطلب
+assistant.thread.errorCodes.upstream_rate_limit.body#*: '{1} مقيَّد بحد الطلبات لدى مصدر {0}، لا في حسابك. أعد المحاولة بعد قليل.'
+assistant.thread.errorCodes.upstream_rate_limit.body#1:none: هذا النموذج مقيَّد بحد الطلبات لدى مصدر {0}، لا في حسابك. أعد المحاولة بعد قليل.
+assistant.thread.errorCodes.upstream_rate_limit.title#*: '{1} مشغول الآن'
+assistant.thread.errorCodes.upstream_rate_limit.title#1:none: هذا النموذج مشغول الآن
 assistant.thread.errorCodes.usage_window.body: نفد الاستخدام المضمّن في خطتك حتى إعادة التعيين. أضف رصيدًا عبر /billing topup للمتابعة.
 assistant.thread.errorCodes.usage_window.title: نفد الاستخدام المضمّن
 assistant.thread.errorCodes.workspace_unavailable.body: نُقل المجلد الذي تعمل فيه هذه المحادثة أو حُذف، لذا لم تُنفَّذ رسالتك. أعد إنشاء المجلد، أو استخدم «Move to project» لتعيين مجلد آخر للمحادثة، ثم أعد المحاولة.
@@ -318,6 +337,8 @@ assistant.thread.errorStartNewChatLink: بدء محادثة جديدة
 assistant.thread.errorStartNewSession: بدء جلسة جديدة
 assistant.thread.errorSwitchModelFailed: تعذر تبديل النموذج
 assistant.thread.errorSwitchProvider: تبديل المزوّد
+assistant.thread.errorSwitchToModel#*: التبديل إلى {0} ({1})
+assistant.thread.errorSwitchToModel#1:none: التبديل إلى {0}
 assistant.thread.errorUpgradePlan: ترقية الخطة
 assistant.thread.errorUseCredits: تفعيل الاستمرار بالرصيد
 assistant.thread.errorUseCreditsFailed: تعذر تفعيل الاستمرار بالرصيد
@@ -325,6 +346,7 @@ assistant.thread.failedTurnRetry.action: أرسله مرة أخرى
 assistant.thread.failedTurnRetry.after: " إذا كنت لا تزال تريدني أن أنفذه."
 assistant.thread.failedTurnRetry.before: "لم تتم معالجة طلبك. "
 assistant.thread.filesChanged: '{0} ملفات تم تغييرها'
+assistant.thread.filesChanged#*: '{0} ملفات تم تغييرها'
 assistant.thread.goForward: تقدم
 assistant.thread.loadingResponse: جار تحميل الرد...
 assistant.thread.loadingSession: جار تحميل الجلسة...
@@ -337,6 +359,7 @@ assistant.thread.readAloudFailed: فشلت القراءة بصوت عال
 assistant.thread.readAloudFullResponseHint: 'انقر مع الضغط على Shift: قراءة الرد الكامل بصوت عال'
 assistant.thread.refresh: تحديث
 assistant.thread.reply: رد
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: أنت
 assistant.thread.replyingTo: الرد على {0}
 assistant.thread.restoreBody: يُزال كل ما يلي هذا الموجّه من المحادثة، ويُعاد تشغيل الموجّه من هنا.
@@ -346,6 +369,8 @@ assistant.thread.restoreFromHere: استعادة نقطة التحقق — إع�
 assistant.thread.restoreNext: استعادة التالي
 assistant.thread.restorePrevious: استعادة السابق
 assistant.thread.restoreTitle: الاستعادة إلى نقطة التحقق هذه؟
+assistant.thread.resumeWhenBackgroundDone#*: سيُستأنف عند انتهاء {0} مهام خلفية
+assistant.thread.resumeWhenBackgroundDone#0:one: سيُستأنف عند انتهاء المهمة الخلفية
 assistant.thread.reviewChanges: مراجعة
 assistant.thread.reviewGroup: '{0} مراجعات للتحسين الذاتي'
 assistant.thread.reviewingToolOutput: مراجعة مخرجات الأداة
@@ -394,12 +419,14 @@ assistant.tool.copyQuery: نسخ الاستعلام
 assistant.tool.copyResults: نسخ النتائج
 assistant.tool.copyUrl: نسخ الرابط
 assistant.tool.failedCalls: 'عدد استدعاءات الأدوات الفاشلة: {0}'
+assistant.tool.failedCalls#*: 'عدد استدعاءات الأدوات الفاشلة: {0}'
 assistant.tool.failedMany: فشل {0}
 assistant.tool.failedOne: فشل
 assistant.tool.loadFullOutputFailed: تعذر تحميل المخرجات الكاملة
 assistant.tool.loadingFullOutput: جارٍ التحميل…
 assistant.tool.memoryWriteNoted: تم تسجيل كتابة الذاكرة
 assistant.tool.notRecordedCalls: 'عدد استدعاءات الأدوات الإضافية غير المسجلة: {0}'
+assistant.tool.notRecordedCalls#*: 'عدد استدعاءات الأدوات الإضافية غير المسجلة: {0}'
 assistant.tool.outputAlt: إخراج الأداة
 assistant.tool.prefixes.browser: المتصفح
 assistant.tool.prefixes.web: الويب
@@ -760,6 +787,8 @@ commandCenter.pets.noneAvailable: لا توجد حيوانات أليفة متا
 commandCenter.pets.placeholder: البحث في الحيوانات الأليفة...
 commandCenter.pets.staleBackend: أعد تشغيل Hermes لاستخدام الحيوانات الأليفة — الخادم الخلفي أقدم من هذه الميزة.
 commandCenter.pets.title: الحيوانات الأليفة
+commandCenter.pets.toggleFailed#*: تعذّر تشغيل الحيوان الأليف.
+commandCenter.pets.toggleFailed#0:none: تعذّر إيقاف الحيوان الأليف.
 commandCenter.pets.turnOff: إيقاف التشغيل
 commandCenter.pets.turnOn: تشغيل
 commandCenter.pinSession: تثبيت الجلسة
@@ -788,6 +817,7 @@ commandCenter.settingsFields: حقول الإعدادات
 commandCenter.sharedGatewayRestartConfirm: إعادة تشغيل الكل
 commandCenter.sharedGatewayRestartDescription: 'تتم إعادة اتصال جميع البوتات على هذا الجهاز: {0}'
 commandCenter.sharedGatewayRestartTitle: إعادة تشغيل البوابة المشتركة؟
+commandCenter.sharedGatewayRestarted#*: تمت إعادة تشغيل البوابة المشتركة ({0} بوت)
 commandCenter.startInBranch: محادثة جديدة في {0}
 commandCenter.statApiCalls: نداءات API
 commandCenter.statCost: التكلفة
@@ -851,6 +881,7 @@ composer.attachUrlDesc: أضف رابطا إلى الرسالة.
 composer.attachUrlTitle: إرفاق رابط
 composer.attachmentOnly: إرفاق فقط
 composer.attachments: '{0} مرفق'
+composer.attachments#*: '{0} مرفق'
 composer.browseAllSessions: تصفح كل الجلسات…
 composer.cancelDictation: إلغاء الإملاء
 composer.changeModel: تغيير النموذج
@@ -1064,6 +1095,8 @@ composer.voiceAccessNextPinned: 'المكالمة التالية: غير متا�
 composer.voiceAccessNextSubscription: 'المكالمة التالية: خطة {0}'
 composer.voiceAccessNoSubscription: 'لا يتيح {0} تسجيل الدخول باشتراك: يعمل بمفتاح {1} API الخاص بك.'
 composer.voiceAccessNotSignedIn: 'تسجيل الدخول إلى {0}: غير متصل'
+composer.voiceAccessNous#*: 'رصيد Nous: متاح (حساب Nous مدفوع)'
+composer.voiceAccessNous#0:none: 'رصيد Nous: غير متاح (يتطلب حساب Nous مدفوعًا)'
 composer.voiceAccessNousOnly: رصيد Nous فقط
 composer.voiceAccessNousRefresh: 'رصيد Nous: يُحدَّث تسجيل دخولك إلى Nous عند بدء مكالمة'
 composer.voiceAccessSignedIn: 'تسجيل الدخول إلى {0}: متصل'
@@ -1132,6 +1165,7 @@ connectorsPage.accounts.aliasTaken: هذا الاسم مستخدم بالفعل.
 connectorsPage.accounts.heading: الحسابات
 connectorsPage.accounts.remove: إزالة
 connectorsPage.accounts.rename: إعادة تسمية
+connectorsPage.accounts.renameLabel: اسم جديد لـ {0}
 connectorsPage.accounts.status.inactive: غير نشط
 connectorsPage.accounts.status.pending: بانتظار تسجيل الدخول
 connectorsPage.add.authNone: لا شيء
@@ -1206,6 +1240,8 @@ cron.control.catchUpHint: ما يحدث للتشغيلات الفائتة أثن
 cron.control.catchUpLabel: التشغيلات الفائتة
 cron.control.failedStop: تعذّر إيقاف التشغيل
 cron.control.finishedFirst: انتهى التشغيل قبل إيقافه
+cron.control.lastCancelled#*: 'أُلغي آخر تشغيل: {0}'
+cron.control.lastCancelled#0:none: أُلغي آخر تشغيل
 cron.control.nothingToStop: لا يوجد تشغيل جارٍ
 cron.control.stop: إيقاف
 cron.control.stopped: أُلغي التشغيل
@@ -1345,6 +1381,8 @@ desktop.imageDownloadFailed: فشل تنزيل الصورة
 desktop.imagePreviewFailed: فشلت معاينة الصورة
 desktop.imageSaved: تم حفظ الصورة
 desktop.imageWriteFailed: فشل كتابة الصورة
+desktop.machineUnreachable#*: تعذّر الوصول إلى {0}
+desktop.machineUnreachable#0:none: تعذّر الوصول إلى الجهاز
 desktop.modelSwitchConfirmBody: يتطلب تبديل النموذج هذا تأكيدًا.
 desktop.modelSwitchConfirmLabel: التبديل على أي حال
 desktop.modelSwitchConfirmTitle: التبديل إلى {0}؟
@@ -1401,6 +1439,8 @@ desktop.unknownProfile: ملف شخصي غير معروف
 desktop.warningLine: 'تحذير: {0}'
 desktop.yoloArmed: YOLO مفعل
 desktop.yoloOff: YOLO معطل
+desktop.yoloSystem#*: YOLO مفعل للنظام
+desktop.yoloSystem#0:none: YOLO معطل للنظام
 desktop.yoloTitle: وضع YOLO
 desktop.yoloToggleFailed: فشل تبديل YOLO
 desktop.zoomIn: تكبير
@@ -1487,9 +1527,13 @@ firstRun.tours.full: أرني كل شيء
 firstRun.tours.quick: جولة سريعة
 firstRun.tours.skip: تخطَّ، لنصنع شيئًا
 firstRun.useName: استخدام «{0}»
+freePlanLimit.body#*: تتجدد حصتك المجانية الساعة {0}. تبدأ الخطط من 20 دولارًا أمريكيًا شهريًا وتشمل حصة يمكنك استخدامها مع أي نموذج. ويواصل Hermes العمل في السحابة حتى عندما يكون جهازك مطفأً.
+freePlanLimit.body#0:none: تبدأ الخطط من 20 دولارًا أمريكيًا شهريًا وتشمل حصة يمكنك استخدامها مع أي نموذج. ويواصل Hermes العمل في السحابة حتى عندما يكون جهازك مطفأً.
 freePlanLimit.sendPrompt: إرسال الطلب السابق
 freePlanLimit.sendWhenResets: الإرسال عند تجدد الحصة
 freePlanLimit.sendsAt: سيُرسل الطلب الساعة {0}
+freePlanLimit.status#*: نفدت الحصة المجانية · تتجدد الساعة {0}
+freePlanLimit.status#0:none: نفدت الحصة المجانية
 freePlanLimit.title: لقد استنفدت حصتك المجانية
 freePlanLimit.viewPlans: عرض الخطط
 freePlanLimit.welcomeBack: مرحبًا بعودتك! هل تودّ أن أرسل طلبك السابق؟
@@ -1557,6 +1601,7 @@ install.identityProvider: مزود الهوية
 install.installCommand: أمر التثبيت
 install.installTo: سيتم التثبيت في
 install.lines: '{0} سطر'
+install.lines#*: '{0} سطر'
 install.noOutput: لا توجد مخرجات بعد.
 install.oneTimeTitle: يحتاج Hermes إلى تثبيت لمرة واحدة
 install.openLogs: فتح السجلات
@@ -1930,6 +1975,7 @@ modelPicker.limitNames.month: الشهري
 modelPicker.limitNames.top_tier: الشهري للنماذج الكبيرة
 modelPicker.limitNames.week: الأسبوعي
 modelPicker.limitReached: تم بلوغ الحد {0}
+modelPicker.limitReached#*: تم بلوغ الحد {0}
 modelPicker.limitThenCredits: النماذج المدفوعة تستخدم رصيدك الآن (الدفع حسب الاستخدام)
 modelPicker.limitThenCreditsLarge: النماذج الكبيرة تستخدم رصيدك الآن (الدفع حسب الاستخدام)
 modelPicker.limitThenWait: النماذج المجانية فقط حتى ذلك الحين
@@ -1974,6 +2020,7 @@ notifications.backendOutOfDateMessage: خلفية Hermes أقدم من إصدا�
 notifications.backendOutOfDateTitle: الخلفية قديمة
 notifications.clearAll: مسح الكل
 notifications.configIssues.message: عثر Hermes على {0} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.
+notifications.configIssues.message#*: عثر Hermes على {0} من المشكلات في config.yaml. قد يتم تجاهل هذه الإعدادات حتى يتم إصلاحها.
 notifications.configIssues.title: مشكلات في config.yaml
 notifications.copyDetail: نسخ التفاصيل
 notifications.copyDetailFailed: تعذر نسخ تفاصيل الإشعار
@@ -1986,6 +2033,8 @@ notifications.errors.diskFull: القرص ممتلئ — حرّر مساحة ث�
 notifications.errors.elevenLabsNeedsKey: يتطلب ElevenLabs STT المفتاح ELEVENLABS_API_KEY.
 notifications.errors.elevenLabsRejectedKey: رفض ElevenLabs مفتاح API (401).
 notifications.errors.errorPage: أعاد الخادم خطأً ({0}). حاول مرة أخرى.
+notifications.errors.errorPage#*: أعاد الخادم خطأً ({0}). حاول مرة أخرى.
+notifications.errors.errorPage#0:none: أعاد الخادم خطأً. حاول مرة أخرى.
 notifications.errors.gatewayConnectionChanged: أعاد Hermes الاتصال أثناء تنفيذ هذا. حاول مرة أخرى.
 notifications.errors.gatewayDisconnected: انقطع الاتصال بـ Hermes. سيعيد الاتصال تلقائيًا؛ حاول مرة أخرى بعد قليل.
 notifications.errors.gatewayNoReply: يستغرق Hermes وقتًا طويلًا للرد. ربما يكون مشغولًا؛ حاول مرة أخرى بعد قليل.
@@ -2008,6 +2057,7 @@ notifications.mcp.needsAuthTitle: خادم MCP يحتاج إلى إعادة ال
 notifications.mcp.signIn: تسجيل الدخول
 notifications.mcp.view: عرض
 notifications.more: '{0} إشعار إضافي'
+notifications.more#*: '{0} إشعار إضافي'
 notifications.native.accessReadBody: 'قراءة فقط: {0}'
 notifications.native.accessReadWriteBody: 'قراءة وكتابة: {0}'
 notifications.native.accessTitle: مطلوب الوصول إلى مجلد
@@ -2035,6 +2085,7 @@ notifications.show: إظهار
 notifications.updateDesktopApp: تحديث التطبيق
 notifications.updateHermes: تحديث Hermes
 notifications.updateReadyMessage: '{0} تغيير جديد متاح.'
+notifications.updateReadyMessage#*: '{0} تغيير جديد متاح.'
 notifications.updateReadyMessageUnknown: يتوفر تحديث جديد.
 notifications.updateReadyTitle: التحديث جاهز
 notifications.voice.ackCode: أعمل على ذلك.
@@ -2043,6 +2094,8 @@ notifications.voice.ackSteer: حسنًا، سأضيف ذلك.
 notifications.voice.ackWeb: سأتحقق من ذلك الآن.
 notifications.voice.authFallbackQuota: نفدت حصة الصوت في {1}، لذا تعمل مكالمة {0} هذه عبر مفتاح {2} API (يُحتسب بالدقيقة).
 notifications.voice.authFallbackRefused: رفضت خطة {1} تشغيل {0}، لذا تعمل هذه المكالمة عبر مفتاح {2} API (يُحتسب بالدقيقة).
+notifications.voice.authFallbackToNous#*: تعذّر على مفتاح API من {2} استقبال مكالمة {0} هذه، لذا تعمل عبر أرصدة Nous (تُحتسب بالثانية).
+notifications.voice.authFallbackToNous#3:none: تعذّر على خطة {1} استقبال مكالمة {0} هذه، لذا تعمل عبر أرصدة Nous (تُحتسب بالثانية).
 notifications.voice.autoFallback: لم يبدأ {0} بحسابك في {1}، لذا يستخدم الوضع التلقائي {2} لهذه المكالمة.
 notifications.voice.configureSpeechToText: اضبط تحويل الكلام إلى نص لاستخدام وضع الصوت.
 notifications.voice.couldNotStartSession: تعذر بدء جلسة الصوت
@@ -2082,6 +2135,8 @@ notifications.voice.speechFailed: 'تعذّر نطق الردود: فشل {0}. �
 notifications.voice.speechKeyRejected: 'تعذّر نطق الردود: رفض {0} المفتاح. أصلحه من الإعدادات > الصوت.'
 notifications.voice.speechProviderUnknown: مزوّد الصوت
 notifications.voice.speechUnavailable: 'تعذّر نطق الردود: لم يُعدّ صوت لهذا الوكيل. تبقى الردود في المحادثة.'
+notifications.voice.subscriptionRefused#*: 'تعذّر بدء {0} بخطة {1}: نفدت حصة الصوت أو لا تشمل الخطة الصوت. حوّل {0} إلى مفتاح {2} API لمتابعة الحديث.'
+notifications.voice.subscriptionRefused#3:none: 'تعذّر بدء {0} بخطة {1}: نفدت حصة الصوت أو لا تشمل الخطة الصوت. أضف مفتاح {2} API لمتابعة الحديث.'
 notifications.voice.transcriptionFailed: فشل التفريغ النصي
 notifications.voice.transcriptionUnavailable: التفريغ النصي غير متاح.
 notifications.voice.tryRecordingAgain: حاول التسجيل مرة أخرى.
@@ -2204,6 +2259,8 @@ preview.console.select: تحديد الإدخال
 preview.console.selected: '{0} محدد'
 preview.console.sendEntry: إرسال هذا الإدخال إلى المحادثة
 preview.console.sendToChat: إرسال إلى المحادثة
+preview.console.sentMessage#*: أُضيف {0} إدخالات سجل إلى المُنشئ
+preview.console.sentMessage#0:one: أُضيف 1 إدخال سجل إلى المُنشئ
 preview.console.sentTitle: تم الإرسال إلى المحادثة
 preview.console.title: كونسول المعاينة
 preview.diff: الفرق
@@ -2219,6 +2276,8 @@ preview.linkHint: ⌘/Ctrl-نقر لجزء المعاينة
 preview.loading: جار تحميل المعاينة
 preview.missingBody: تم حذف {0} أو نقله، أو أُفرغ موقعه المؤقت. لن تتم استعادة علامة التبويب هذه عند الإطلاق التالي.
 preview.missingTitle: الملف لم يعد موجودا
+preview.noInlineBody#*: '{0} لا يزال بالإمكان إرفاقه كسياق.'
+preview.noInlineBody#0:none: هذا النوع من الملفات لا يزال بالإمكان إرفاقه كسياق.
 preview.noInlineTitle: لا توجد معاينة مضمّنة
 preview.openInBrowser: فتح في المتصفح
 preview.openInExternal: فتح في الخارج
@@ -2235,6 +2294,7 @@ preview.reportExport.checking: جار التحقق مما يمكن لهذا ال
 preview.reportExport.doneMessage: '{0} في {1}'
 preview.reportExport.doneTitle: تم تصدير التقرير
 preview.reportExport.exportAction: تصدير الصيغ ({0})
+preview.reportExport.exportAction#*: تصدير الصيغ ({0})
 preview.reportExport.exporting: جار التصدير…
 preview.reportExport.failedTitle: فشل التصدير
 preview.reportExport.openCopy: فتح النسخة
@@ -2274,10 +2334,15 @@ preview.web.failedToLoad: فشل تحميل المعاينة
 preview.web.fallbackTitle: معاينة
 preview.web.fileChanged: 'تغيّر الملف، جار إعادة تحميل المعاينة: {0}'
 preview.web.filesChanged: '{0} تغييرات ملفات، جار إعادة تحميل المعاينة: {1}'
+preview.web.finishedRestarting#*: 'أنهى Hermes إعادة تشغيل خادم المعاينة: {0}'
+preview.web.finishedRestarting#0:none: أنهى Hermes إعادة تشغيل خادم المعاينة
 preview.web.goBack: رجوع
 preview.web.goForward: تقدم
 preview.web.hideConsole: إخفاء كونسول المعاينة
 preview.web.hideDevTools: إخفاء DevTools المعاينة
+preview.web.loadFailedConsole#*: 'فشل التحميل ({0}): {1}'
+preview.web.loadFailedConsole#0:none: 'فشل التحميل: {1}'
+preview.web.loadFailedConsole#0:zero: 'فشل التحميل: {1}'
 preview.web.lookingRestart: يبحث Hermes عن خادم معاينة لإعادة تشغيله ({0})
 preview.web.moduleMimeDescription: يتم تقديم نصوص الوحدات بنوع MIME خاطئ. عادة ما يعني هذا أن خادم ملفات ثابتة يقدّم تطبيق Vite/React بدلا من خادم تطوير المشروع.
 preview.web.openDevTools: فتح DevTools المعاينة
@@ -2325,6 +2390,7 @@ profiles.color: اللون
 profiles.colorFor: اللون
 profiles.copySetup: نسخ الإعداد
 profiles.copying: جار النسخ...
+profiles.count#*: '{0} ملف شخصي'
 profiles.createAction: إنشاء ملف شخصي
 profiles.createDesc: أنشئ ملفا شخصيا بإعدادات منفصلة.
 profiles.created: تم إنشاء الملف الشخصي
@@ -2423,6 +2489,7 @@ profiles.setColor: ضبط اللون {0}
 profiles.setupCopied: تم نسخ الإعداد
 profiles.showAllProfiles: إظهار كل الملفات الشخصية
 profiles.skills: '{0} مهارة'
+profiles.skills#*: '{0} مهارة'
 profiles.skillsLabel: المهارات
 profiles.soulDesc: الموجّه (prompt) النظامي وتعليمات الشخصية المضمّنة في هذا الملف الشخصي.
 profiles.soulMissing: لا يوجد ملف SOUL.md لهذا الملف الشخصي بعد. أضف التعليمات أدناه واحفظ لإنشائه. تُدار إعدادات الشخصية في config.yaml بشكل منفصل.
@@ -2459,6 +2526,8 @@ promptNotices.desktopCommands.importRemote: يثبّت /import ملفًا شخص
 promptNotices.desktopCommands.noDiff: لا توجد تغييرات منذ نقطة الاستعادة هذه.
 promptNotices.desktopCommands.processesHeader: 'عمليات في الخلفية ({0}):'
 promptNotices.desktopCommands.reopenForRewind: أعد فتح هذه المحادثة لرؤية المحادثة بعد الإرجاع.
+promptNotices.desktopCommands.restored#*: تمت استعادة نقطة الاستعادة {0}.
+promptNotices.desktopCommands.restored#0:none: تمت استعادة نقطة الاستعادة.
 promptNotices.desktopCommands.rewound: تم إرجاع {0} رسالة من هذه المحادثة.
 promptNotices.desktopCommands.rollbackFailed: 'فشلت الاستعادة: {0}'
 promptNotices.desktopCommands.rollbackUsage: 'الاستخدام: /rollback [list] | diff <n|hash> | <n|hash> [file] [--all]'
@@ -2499,6 +2568,8 @@ promptNotices.sessionCommands.steerQueued: 'أُضيف التوجيه إلى ق�
 promptNotices.sessionCommands.steerRejected: رُفض التوجيه — لا يوجد دور نشط، أُضيف إلى قائمة الانتظار للدور التالي
 promptNotices.sessionCommands.steerUsage: 'الاستخدام: /steer <الطلب>'
 promptNotices.sessionCommands.titleCleared: تم مسح عنوان الجلسة.
+promptNotices.sessionCommands.titleSet#*: 'تم تعيين عنوان الجلسة: {0} (في الانتظار حتى تبدأ الجلسة)'
+promptNotices.sessionCommands.titleSet#1:none: 'تم تعيين عنوان الجلسة: {0}'
 promptNotices.sessionCommands.undidOne: تم التراجع عن {0} رسالة — الرسالة المحذوفة موجودة في مربع الكتابة
 promptNotices.sessionCommands.undidOther: تم التراجع عن {0} رسائل — الرسالة المحذوفة موجودة في مربع الكتابة
 promptNotices.sessionCommands.undoNothing: لا يوجد ما يمكن التراجع عنه
@@ -2930,6 +3001,7 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: حالة الجها
 redesign.catalog.commandCenter.sections.sessions: المحادثات
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 'تتم إعادة اتصال جميع الوكلاء على هذا الجهاز: {0}'
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: إعادة تشغيل Hermes لجميع الوكلاء؟
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: 'تمت إعادة تشغيل Hermes (عدد الوكلاء: {0})'
 redesign.catalog.commandCenter.statSessions: المحادثات
 redesign.catalog.commandCenter.unpinSession: إلغاء تثبيت المحادثة
 redesign.catalog.common.bots: الوكلاء
@@ -2956,6 +3028,7 @@ redesign.catalog.composer.portalPlaceholders.1: أعطِ {0} مهمة
 redesign.catalog.composer.queueDroppedBody: أُسقط هذا العنصر في الخلفية لأن محادثته تعذّر استئنافها بعد محاولات متكررة. بقية قائمة الانتظار لم تتأثر.
 redesign.catalog.composer.queueLostDiscardTip: أُعيد تشغيل Hermes أثناء هذا الدور ولا يمكن إكماله. تجاهله لتستمر الأدوار المنتظرة خلفه.
 redesign.catalog.composer.sessionControls: عناصر تحكم المحادثة
+redesign.catalog.cron.count#*: 'عدد المهام الروتينية: {0}'
 redesign.catalog.cron.createDesc: شغّل موجّهًا تلقائيًا وفق جدول. استخدم صياغة cron أو عبارة طبيعية مثل «كل 15 دقيقة».
 redesign.catalog.cron.createTitle: إنشاء مهمة روتينية
 redesign.catalog.cron.customHint: تعبير cron، أو عبارات مثل «كل ساعة» أو «أيام الأسبوع الساعة 9 صباحًا».
@@ -2994,6 +3067,8 @@ redesign.catalog.desktop.sessionReconnectFailed: تعذّر إعادة الات�
 redesign.catalog.desktop.sessionUnavailable: المحادثة غير متاحة
 redesign.catalog.desktop.setProfileFailed: فشل تعيين الوكيل
 redesign.catalog.desktop.unknownProfile: وكيل غير معروف
+redesign.catalog.desktop.yoloSystem#*: YOLO مفعّل لهذه المحادثة
+redesign.catalog.desktop.yoloSystem#0:none: YOLO معطّل لهذه المحادثة
 redesign.catalog.firstRun.guide.upgradeRequired: يحتاج Hermes على هذا الجهاز إلى تحديث للإعداد دون محادثة. شغّل hermes update على ذلك الجهاز، وأعد تشغيل Hermes، ثم أعد المحاولة. محادثاتك لم تتغير.
 redesign.catalog.firstRun.intro.greeting: مرحبًا، أنا وكيلك.
 redesign.catalog.gatewayGroupOpen.lookupFailed: تعذّر العثور على هذه المجموعة على الجهاز. حاول مجددًا.
@@ -3070,6 +3145,8 @@ redesign.catalog.onboarding.headerTitle: لنُعِدّ وكيلك
 redesign.catalog.preview.saveScopeChanged: عُد إلى الاتصال والوكيل الأصليين لحفظ هذه المسودة.
 redesign.catalog.preview.web.askRestart: اطلب من الوكيل إعادة تشغيل الخادم
 redesign.catalog.preview.web.blankPageBody: اكتب عنوانًا في الأعلى للتصفح، أو اطلب من الوكيل فتح صفحة.
+redesign.catalog.preview.web.finishedRestarting#*: 'أنهى الوكيل إعادة تشغيل خادم المعاينة: {0}'
+redesign.catalog.preview.web.finishedRestarting#0:none: أنهى الوكيل إعادة تشغيل خادم المعاينة
 redesign.catalog.preview.web.lookingRestart: يبحث الوكيل عن خادم معاينة لإعادة تشغيله ({0})
 redesign.catalog.preview.web.restartFailedMessage: تعذّر على الوكيل إعادة تشغيل الخادم.
 redesign.catalog.preview.web.restarting: يعيد الوكيل تشغيل الخادم...
@@ -3079,6 +3156,7 @@ redesign.catalog.profiles.allProfiles: كل الوكلاء
 redesign.catalog.profiles.cloneFromDefaultDesc: ابدأ من إعدادات الوكيل الافتراضي.
 redesign.catalog.profiles.cloneFromDesc: ينسخ الإعدادات والمهارات وSOUL.md من الوكيل المحدد.
 redesign.catalog.profiles.close: إغلاق الوكلاء
+redesign.catalog.profiles.count#*: 'عدد الوكلاء: {0}'
 redesign.catalog.profiles.createAction: إنشاء وكيل
 redesign.catalog.profiles.createDesc: أنشئ وكيلاً له تعليماته وإعداداته ومحادثاته الخاصة.
 redesign.catalog.profiles.created: تم إنشاء الوكيل
@@ -3136,6 +3214,8 @@ redesign.catalog.promptNotices.desktopCommands.savedOnHost: 'تم الحفظ ع�
 redesign.catalog.promptNotices.sessionCommands.busy: المحادثة مشغولة — ما زال الوكيل يرد. أوقف الرد الحالي أولاً (زر الإيقاف، أو Ctrl+C في الطرفية)، ثم شغّل /{0}.
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: المحادثة مشغولة — يجري تنفيذ /compress؛ شغّل /{0} عند انتهائه.
 redesign.catalog.promptNotices.sessionCommands.titleCleared: تم مسح عنوان المحادثة.
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 'تم تعيين عنوان المحادثة: {0} (في الانتظار حتى تبدأ المحادثة)'
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 'تم تعيين عنوان المحادثة: {0}'
 redesign.catalog.prompts.gatewayDisconnected: الجهاز غير متصل
 redesign.catalog.prompts.secretDesc: يحتاج الوكيل إلى بيانات اعتماد للمتابعة.
 redesign.catalog.prompts.sudoDesc: راجع الأمر قبل إدخال كلمة مرور sudo. تُرسل كلمة المرور إلى الوكيل الذي ينفّذه وتُحفظ مؤقتًا لهذه المحادثة.
@@ -3163,6 +3243,9 @@ redesign.catalog.settings.appearance.reactionsDesc: تفاعلات إيموجي 
 redesign.catalog.settings.appearance.themeProfileNote: تم الحفظ للوكيل {0} — يحتفظ كل وكيل بثيمه الخاص.
 redesign.catalog.settings.appearance.tipsDesc: نصائح تظهر أحيانًا من التطبيق ووكيلك. تظهر كل نصيحة مرة واحدة. تُعطّل تلقائيًا بعد أول 30 يومًا من الاستخدام، ويمكنك تفعيلها مجددًا.
 redesign.catalog.settings.appearance.toursDesc: دع الوكيل يرشدك في التطبيق مع إبراز كل خطوة. تُعطّل الجولات تلقائيًا بعد أول 30 يومًا من الاستخدام، ويمكنك تفعيلها مجددًا.
+redesign.catalog.settings.backup.pitchPoints.1: 'سلس على تطبيق الجوال: تحدّث مع الوكلاء أنفسهم، مع سجلهم، من هاتفك.'
+redesign.catalog.settings.backup.pitchPoints.2: 'الوكلاء أنفسهم في كل مكان: سطح المكتب والويب والجوال تتصل كلها بمكان واحد.'
+redesign.catalog.settings.backup.pitchPoints.3: 'يبقى حاسوبك كما هو: هذا ينسخ وكلاءك ولا ينقلهم بعيدًا.'
 redesign.catalog.settings.backup.replaces.0: الذاكرة
 redesign.catalog.settings.backup.replaces.2: المهارات
 redesign.catalog.settings.backup.replaces.4: الروتينات
@@ -3298,6 +3381,8 @@ redesign.catalog.sidebar.projectLoadFailed: تعذر تحميل المحادثا
 redesign.catalog.sidebar.projects.createdInPreviousContext: أُنشئ المشروع على الاتصال السابق أو لدى الوكيل السابق. عُد إليه؛ لم يُكتب ملف IDEA.md.
 redesign.catalog.sidebar.projects.showAllCount: إظهار كل المحادثات ({0})
 redesign.catalog.sidebar.projects.showAllSessions: عرض جميع المحادثات
+redesign.catalog.sidebar.projects.toggle#*: إظهار محادثات {0}
+redesign.catalog.sidebar.projects.toggle#1:none: إخفاء محادثات {0}
 redesign.catalog.sidebar.row.copyIdFailed: فشل نسخ معرّف المحادثة
 redesign.catalog.sidebar.row.deleteTitle: حذف المحادثة؟
 redesign.catalog.sidebar.row.deleted: تم حذف المحادثة
@@ -3334,6 +3419,8 @@ redesign.catalog.tips.items.profiles.text: لكل وكيل تعليماته وإ
 redesign.catalog.tips.items.profiles.title: لكل وكيل مساحته الخاصة
 redesign.catalog.tips.items.skills.text: المهارات مجلدات من التعليمات يحمّلها الوكيل عندما يقتضي العمل ذلك.
 redesign.catalog.titlebar.searchTitle: البحث في المحادثات والعروض والإجراءات
+redesign.catalog.titlebar.unreadSessions#*: '{0} محادثات غير مقروءة'
+redesign.catalog.titlebar.unreadSessions#0:one: محادثة واحدة غير مقروءة
 redesign.catalog.updates.applyStatus.noReturn: لم تعد الواجهة الخلفية إلى الاتصال. قد لا يكون التحديث قد اكتمل — تحقق من الجهاز الذي يشغّل Hermes.
 redesign.catalog.updates.bundleOutOfSyncDesc: تم تحديث وقت تشغيل Hermes، لكن تطبيق سطح المكتب نفسه لا يزال إصدارًا قديمًا — لن تظهر ميزات الواجهة الجديدة (مثل وضع الوكيل) حتى يتم تحديث التطبيق. شغّل التحديث أدناه لإعادة بناء التطبيق. إذا لم يختفِ هذا التحذير، فأعد التثبيت من أحدث مثبّت لسطح المكتب.
 redesign.catalog.webhooks.restartGateway: إعادة تشغيل Hermes
@@ -4383,6 +4470,7 @@ settings.appearance.embedsAsk: اسأل
 settings.appearance.embedsDesc: تُحمّل المعاينات الغنية من مواقع طرف ثالث (YouTube، X، …). "اسأل" يعرض عنصرا نائبا حتى تسمح لكل واحد؛ "دائما" يحمّلها تلقائيا؛ "إيقاف" يبقي الروابط عادية.
 settings.appearance.embedsOff: إيقاف
 settings.appearance.embedsReset: إعادة تعيين {0} خدمة مسموح بها
+settings.appearance.embedsReset#*: إعادة تعيين {0} خدمة مسموح بها
 settings.appearance.embedsTitle: التضمينات المضمّنة
 settings.appearance.fileBrowserDesc: عرض مستعرض الملفات بجانب المحادثة عند فتح مساحة عمل. يغيّر زر شريط العنوان هذا الخيار أيضًا.
 settings.appearance.fileBrowserTitle: مستعرض الملفات
@@ -4407,6 +4495,7 @@ settings.appearance.pet.adoptFailed: تعذّر تبني {0}
 settings.appearance.pet.chooseDesc: اختياره يثبّته (إن لزم) ويجعله نشطا.
 settings.appearance.pet.chooseTitle: اختر حيوانا أليفا
 settings.appearance.pet.count: '{0} حيوان أليف.'
+settings.appearance.pet.count#*: '{0} حيوان أليف.'
 settings.appearance.pet.countCapped: عرض {0} من {1} — اكتب لتضييق النتائج.
 settings.appearance.pet.delete: حذف {0}
 settings.appearance.pet.deleteBody: هذا يحذف الحيوان الأليف نهائيا — لا يمكن إعادة تثبيته.
@@ -4465,6 +4554,7 @@ settings.appearance.themeProfileNote: سيطبق هذا الثيم على الم
 settings.appearance.themeTitle: الثيم
 settings.appearance.tipsDesc: نصائح تظهر أحيانًا من التطبيق وHermes. تظهر كل نصيحة مرة واحدة. تُعطّل تلقائيًا بعد أول 30 يومًا من الاستخدام، ويمكنك تفعيلها مجددًا.
 settings.appearance.tipsReset: إظهار {0} نصيحة مرة أخرى
+settings.appearance.tipsReset#*: إظهار {0} نصيحة مرة أخرى
 settings.appearance.tipsTitle: نصائح داخل التطبيق
 settings.appearance.title: المظهر
 settings.appearance.toolViewDesc: تحكم في كيفية عرض نشاط الأدوات داخل المحادثة.
@@ -4498,7 +4588,10 @@ settings.backup.backupSaved: تم الحفظ.
 settings.backup.cancel: إلغاء
 settings.backup.collision: لدى {0} وكيل باسم {1} بالفعل. اختر اسمًا جديدًا لهذا الوكيل.
 settings.backup.copyAgents: نسخ {0} من الوكلاء إلى {1}
+settings.backup.copyAgents#*: نسخ {0} من الوكلاء إلى {1}
 settings.backup.doneAgents: أصبح {0} من الوكلاء على {1}، بجانب الموجودين هناك.
+settings.backup.doneAgents#*: أصبح {0} من الوكلاء على {1}، بجانب الموجودين هناك.
+settings.backup.doneTitle: تم النسخ
 settings.backup.down: غير متصل
 settings.backup.duplicateName: وكيل آخر هنا سيأخذ هذا الاسم بالفعل.
 settings.backup.invalidName: استخدم أحرفًا لاتينية صغيرة وأرقامًا و- و_ (وليس «default»).
@@ -4832,6 +4925,8 @@ settings.gateway.authNeedsPassword: هذه البوابة تستخدم اسم م
 settings.gateway.authSignedInOauth: هذه البوابة تستخدم OAuth. أنت مسجل الدخول والجلسة تتجدد تلقائياً.
 settings.gateway.authSignedInPassword: هذه البوابة تستخدم اسم مستخدم وكلمة مرور. أنت مسجل الدخول والجلسة تتجدد تلقائياً.
 settings.gateway.authTitle: المصادقة
+settings.gateway.connectedTo#*: متصل بـ {0} · Hermes {1}
+settings.gateway.connectedTo#1:none: متصل بـ {0}
 settings.gateway.diagnostics: التشخيصات
 settings.gateway.diagnosticsDesc: اعرض desktop.log في مدير الملفات، وهذا مفيد عند فشل تشغيل البوابة.
 settings.gateway.enterUrlFirst: أدخل رابط البوابة البعيدة أولاً.
@@ -5066,6 +5161,8 @@ settings.model.moaOpenProviders: فتح المزودين
 settings.model.moaPreset: إعداد مسبق
 settings.model.moaReferenceHint: يقدّم المشورة مرة واحدة لكل رسالة افتراضياً
 settings.model.moaReferenceTitle: المرجع {0}
+settings.model.moaReferenceToggle#*: تعطيل المرجع {1}
+settings.model.moaReferenceToggle#0:none: تفعيل المرجع {1}
 settings.model.moaSetDefault: تعيين الافتراضي
 settings.model.moaTitle: مزيج الوكلاء (Mixture of Agents)
 settings.model.model: النموذج
@@ -5085,6 +5182,7 @@ settings.model.speed: السرعة
 settings.model.speedStandard: قياسية
 settings.model.staleAuxAfter: ، وليس على النموذج الرئيسي.
 settings.model.staleAuxBefore: "المهام المساعدة ({0}: {1}) ما زالت تعمل لدى "
+settings.model.staleAuxBefore#*: "المهام المساعدة ({0}: {1}) ما زالت تعمل لدى "
 settings.model.staleAuxDismiss: عدم الإظهار مجددًا
 settings.model.staleAuxOtherProviders: موفّرين آخرين
 settings.model.subagents.catalogFailed: كتالوج النماذج غير متاح. أدخل الموفّر والنموذج يدويًا أو أعد المحاولة.
@@ -5304,6 +5402,7 @@ settings.pluginPages.empty: لا توجد إضافة لها إعدادات بع�
 settings.pluginPages.manage: إدارة الإضافات
 settings.pluginPages.missing: هذه الإضافة ليس لها صفحة إعدادات. ربما عُطّلت أو أُزيلت.
 settings.pluginPages.pageCount: '{0} صفحات'
+settings.pluginPages.pageCount#*: '{0} صفحات'
 settings.plugins.failed: فشل
 settings.plugins.installModal.advanced: متقدم
 settings.plugins.installModal.install: تثبيت
@@ -5317,11 +5416,20 @@ settings.plugins.installModal.legacyBackendConfirm: 'هذه الواجهة ال�
 settings.plugins.installModal.missingEnvAction: إعداده
 settings.plugins.installModal.nextChat: أدوات أخرى متاحة في دردشتك التالية
 settings.plugins.installModal.nothingToInstall: لا تحتوي هذه الحزمة على ما يُثبَّت هنا.
+settings.plugins.installModal.partialInstall#*: 'لم يُثبَّت سوى جزء من هذه الإضافة: جزء الوكيل مثبَّت عند الإيداع {0}، لكن جزء سطح المكتب لم يتمكن من اللحاق به لأن المستودع تغيّر منذ مراجعتك له. فعّل فرض إعادة التثبيت ضمن «متقدم» لاستبدال الجزأين بالإصدار المعروض، أو ألغِ للإبقاء على جزء الوكيل وحده.'
+settings.plugins.installModal.partialInstall#0:none: 'لم يُثبَّت سوى جزء من هذه الإضافة: جزء الوكيل مثبَّت، لكن جزء سطح المكتب لم يتمكن من اللحاق به لأن المستودع تغيّر منذ مراجعتك له. فعّل فرض إعادة التثبيت ضمن «متقدم» لاستبدال الجزأين بالإصدار المعروض، أو ألغِ للإبقاء على جزء الوكيل وحده.'
 settings.plugins.installModal.repoLabel: المستودع
 settings.plugins.installModal.reviewedByNous: راجعته Nous.
+settings.plugins.installModal.reviewedPin#*: الإصدار المثبّت المراجَع {0}
+settings.plugins.installModal.reviewedPin#0:none: الإصدار المثبّت المراجَع
 settings.plugins.installModal.runInBackground: التشغيل في الخلفية
+settings.plugins.installModal.serverNotConnected#*: 'خادم MCP {0} غير متصل: {1}'
+settings.plugins.installModal.serverNotConnected#1:none: خادم MCP {0} غير متصل.
+settings.plugins.installModal.sourceMoved#*: تغيّر المستودع منذ مراجعتك له. راجع الإصدار الجديد (الإيداع {0}) قبل تثبيته.
+settings.plugins.installModal.sourceMoved#0:none: تغيّر المستودع منذ مراجعتك له. جارٍ قراءة الإصدار الجديد…
 settings.plugins.installModal.title: تثبيت الإضافة
 settings.plugins.installModal.toolsConnected: تم توصيل {0} من الأدوات
+settings.plugins.installModal.toolsConnected#*: تم توصيل {0} من الأدوات
 settings.plugins.installModal.unverified: غير موثّق
 settings.plugins.installModal.verified: موثّق
 settings.plugins.installModal.versionLabel: الإصدار
@@ -5447,6 +5555,8 @@ settings.sessions.clear: مسح
 settings.sessions.clearDirFailed: تعذر مسح المجلد الافتراضي
 settings.sessions.defaultDirDesc: تبدأ الجلسات الجديدة في هذا المجلد ما لم تختر غيره. اتركه غير مضبوط لاستخدام مجلدك الرئيسي.
 settings.sessions.defaultDirTitle: مجلد المشروع الافتراضي
+settings.sessions.defaultDirUpdated#*: تم تحديث مجلد المشروع الافتراضي، ابدأ محادثة جديدة ({0}) ليطبق التغيير
+settings.sessions.defaultDirUpdated#0:none: تم تحديث مجلد المشروع الافتراضي، ابدأ محادثة جديدة ليطبق التغيير
 settings.sessions.defaultsTo: الافتراضي هو {0}.
 settings.sessions.deleteConfirm: حذف "{0}" نهائياً؟ لا يمكن التراجع عن هذا.
 settings.sessions.deleteFailed: فشل الحذف
@@ -5455,6 +5565,8 @@ settings.sessions.emptyArchivedDesc: أرشف محادثة لإخفائها هن
 settings.sessions.emptyArchivedTitle: لا توجد محادثات مؤرشفة
 settings.sessions.failedLoad: تعذر تحميل الجلسات المؤرشفة
 settings.sessions.loading: جار تحميل الجلسات المؤرشفة...
+settings.sessions.messages#*: '{0} رسائل'
+settings.sessions.messages#0:one: 1 رسالة
 settings.sessions.notSet: غير مضبوط
 settings.sessions.restored: تمت الاستعادة
 settings.sessions.unarchive: إلغاء الأرشفة
@@ -5514,6 +5626,7 @@ settings.toolsets.browserRealProfile.prompt.notNow: ليس الآن
 settings.toolsets.browserRealProfile.reimportSignins: إعادة استيراد تسجيلات الدخول
 settings.toolsets.browserRealProfile.signinsFailed: تعذر استيراد تسجيلات الدخول إلى المتصفح المدمج
 settings.toolsets.browserRealProfile.signinsImported: تم تسجيل الدخول إلى المتصفح المدمج باستخدام {0} من ملفات تعريف الارتباط من ملف متصفحك.
+settings.toolsets.browserRealProfile.signinsImported#*: تم تسجيل الدخول إلى المتصفح المدمج باستخدام {0} من ملفات تعريف الارتباط من ملف متصفحك.
 settings.toolsets.browserRealProfile.signinsImportedTitle: تسجيلات الدخول في المتصفح المدمج
 settings.toolsets.browserRealProfile.signinsRemote: تعمل هذه الواجهة الخلفية على جهاز آخر، لذا لا يُستورد ملف متصفحها إلى المتصفح المدمج.
 settings.toolsets.browserRealProfile.unavailable: 'غير متاح: لا يحتوي الجهاز الذي يشغّل Hermes على Chrome أو Edge أو Brave أو Chromium كمتصفح افتراضي، فلا يوجد ملف تعريف لنسخه. وكلاء السحابة لا يملكون واحدًا أبدًا.'
@@ -5718,6 +5831,8 @@ shell.modelMenu.favorites: المفضلة
 shell.modelMenu.followDefault: استخدام الافتراضي من الإعدادات
 shell.modelMenu.free: مجاني
 shell.modelMenu.limited: محدود
+shell.modelMenu.limitedTip#*: بلغ {0} حد الاستخدام. يُعاد ضبطه في {1}، ويمكنك اختيار نموذج لما بعد ذلك من الآن.
+shell.modelMenu.limitedTip#1:none: بلغ {0} حد الاستخدام. يمكنك اختيار نموذج لما بعد إعادة الضبط من الآن.
 shell.modelMenu.limitedUntil: محدود حتى {0}
 shell.modelMenu.localSetup.action: إعداد
 shell.modelMenu.localSetup.text: '{0} يناسب هذا الجهاز · تنزيل {1}'
@@ -5729,17 +5844,48 @@ shell.modelMenu.noModels: لا توجد نماذج
 shell.modelMenu.pickDeferred: سيُطبَّق {0} بدءًا من رسالتك التالية
 shell.modelMenu.poolAccount: الحساب {0}
 shell.modelMenu.poolAccounts: 'عدد الحسابات: {0}'
+shell.modelMenu.poolAccounts#*: 'عدد الحسابات: {0}'
 shell.modelMenu.poolLimited: '{0}/{1} من الحسابات محدودة'
 shell.modelMenu.poolUnavailable: سجّل الدخول مجددًا
 shell.modelMenu.poolUnknown: بيانات الاستخدام غير متاحة
+shell.modelMenu.priceTitle#*: الإدخال {0}/Mtok · الإخراج {1}/Mtok · قراءة من الذاكرة المؤقتة {2}/Mtok
+shell.modelMenu.priceTitle#2:none: الإدخال {0}/Mtok · الإخراج {1}/Mtok
 shell.modelMenu.refreshModels: تحديث النماذج
 shell.modelMenu.removeFavorite: إزالة من المفضلة
 shell.modelMenu.search: البحث عن نموذج...
 shell.modelMenu.sessionExpired: انتهت صلاحية الجلسة
 shell.modelMenu.sessionExpiredDetail: انتهت صلاحية جلستك. أعِد الاتصال للمتابعة.
+shell.modelMenu.signInExpired#*: انتهت صلاحية تسجيل الدخول إلى {0}
+shell.modelMenu.signInExpired#0:none: انتهت صلاحية تسجيل الدخول
 shell.modelMenu.usageLastKnown: متبقٍ {0}% حسب قراءة {1}
+shell.modelMenu.usageLeft#*: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:few: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:few&1:none: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:many: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:many&1:none: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:one: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:one&1:none: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:other: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:other&1:none: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:two: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:two&1:none: متبقٍ {0}%
+shell.modelMenu.usageLeft#0:zero: متبقٍ {0}% · يُعاد الضبط {1}
+shell.modelMenu.usageLeft#0:zero&1:none: متبقٍ {0}%
 shell.modelMenu.usageTip: '{0} يقترب من حد الاستخدام.'
 shell.modelMenu.usageUnavailable: الاستخدام غير متاح مؤقتًا
+shell.modelMenu.usageWindow#*: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:few: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:few&2:none: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:many: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:many&2:none: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:one: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:one&2:none: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:other: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:other&2:none: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:two: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:two&2:none: '{0}: متبقٍ {1}%'
+shell.modelMenu.usageWindow#1:zero: '{0}: متبقٍ {1}%، يُعاد الضبط {2}'
+shell.modelMenu.usageWindow#1:zero&2:none: '{0}: متبقٍ {1}%'
 shell.modelOptions.daybreakFailed: فشل تحديث Daybreak
 shell.modelOptions.effort: الجهد
 shell.modelOptions.extendedContext: سياق {0}
@@ -5768,6 +5914,7 @@ shell.statusbar.clientLabel: العميل {0}
 shell.statusbar.closeAgents: إغلاق الوكلاء
 shell.statusbar.closeCommandCenter: إغلاق مركز الأوامر
 shell.statusbar.commitsBehind: '{0} commits خلف {1}'
+shell.statusbar.commitsBehind#*: '{0} commits خلف {1}'
 shell.statusbar.compressions: 'مرات الضغط: {0}'
 shell.statusbar.contextUsage: استخدام السياق
 shell.statusbar.contextUsagePanel.allowance.failed: تعذر تحديث الاستخدام (المحاولة التالية {0})
@@ -5831,6 +5978,7 @@ shell.statusbar.restart: إعادة تشغيل
 shell.statusbar.running: '{0} يعمل'
 shell.statusbar.showTerminal: إظهار الطرفية
 shell.statusbar.subagents: '{0} وكيل فرعي'
+shell.statusbar.subagents#*: '{0} وكيل فرعي'
 shell.statusbar.switchModel: تبديل النموذج
 shell.statusbar.toggleApprovalMode: الموافقات
 shell.statusbar.toggleCommandCenter: مركز الأوامر
@@ -6000,6 +6148,8 @@ sidebar.projects.showAllCount: إظهار كل الجلسات ({0})
 sidebar.projects.showAllSessions: عرض جميع الجلسات
 sidebar.projects.startWork: شجرة عمل جديدة
 sidebar.projects.startWorkFailed: تعذّر إنشاء شجرة العمل
+sidebar.projects.toggle#*: إظهار جلسات {0}
+sidebar.projects.toggle#1:none: إخفاء جلسات {0}
 sidebar.projects.undoHide: تراجع
 sidebar.projects.worktreeProjectLabel: المشروع
 sidebar.projects.worktreeProjectNone: لا توجد مشاريع بمجلد
@@ -6038,7 +6188,14 @@ sidebar.row.openInSplit: فتح في تقسيم
 sidebar.row.openInTerminal: فتح في الطرفية
 sidebar.row.ownedByProfile: مملوكة للملف الشخصي {0}
 sidebar.row.pin: تثبيت
+sidebar.row.popoverDelegatingAdvanced#*: '{0} وكلاء فرعيين قيد التشغيل'
+sidebar.row.popoverDelegatingAdvanced#0:one: 1 وكيل فرعي قيد التشغيل
 sidebar.row.popoverDelegatingSimple: قيد الإنهاء · متبقي {0}
+sidebar.row.popoverDelegatingSimple#*: قيد الإنهاء · متبقي {0}
+sidebar.row.popoverWorkingAdvanced#*: جارٍ كتابة الرد · {0} وكلاء فرعيين قيد التشغيل
+sidebar.row.popoverWorkingAdvanced#0:one: جارٍ كتابة الرد · 1 وكيل فرعي قيد التشغيل
+sidebar.row.popoverWorkingSimple#*: جارٍ كتابة الرد · {0} مهام قيد التشغيل
+sidebar.row.popoverWorkingSimple#0:one: جارٍ كتابة الرد · 1 مهمة قيد التشغيل
 sidebar.row.rename: إعادة تسمية…
 sidebar.row.renameDesc: ""
 sidebar.row.renameFailed: فشلت إعادة التسمية
@@ -6051,8 +6208,14 @@ sidebar.row.sessionActions: إجراءات الجلسة
 sidebar.row.sessionRunning: الجلسة تعمل
 sidebar.row.srAllTasksDoneAdvanced: اكتمل جميع الوكلاء الفرعيين
 sidebar.row.srAllTasksDoneSimple: اكتملت جميع المهام
+sidebar.row.srDelegatingAdvanced#*: الرد جاهز، ولا يزال {0} وكلاء فرعيين قيد التشغيل
+sidebar.row.srDelegatingAdvanced#0:one: الرد جاهز، ولا يزال 1 وكيل فرعي قيد التشغيل
+sidebar.row.srDelegatingSimple#*: الرد جاهز، ولا تزال {0} مهام قيد التشغيل
+sidebar.row.srDelegatingSimple#0:one: الرد جاهز، ولا تزال 1 مهمة قيد التشغيل
 sidebar.row.statusBackgroundAdvanced: مهمة خلفية
 sidebar.row.statusBackgroundSimple: قيد التشغيل
+sidebar.row.statusDelegatingAdvanced#*: '{0} وكلاء فرعيين'
+sidebar.row.statusDelegatingAdvanced#0:one: 1 وكيل فرعي
 sidebar.row.statusDelegatingSimple: '{0} قيد التشغيل'
 sidebar.row.statusNeedsInput: يتطلب إدخالاً
 sidebar.row.statusNeedsYou: بانتظارك
@@ -6077,6 +6240,8 @@ sidebar.statusDivider.done: تم
 sidebar.statusDivider.working: يعمل
 sidebar.terminal: الطرفية
 simplifiedAgents.agents: الوكلاء
+simplifiedAgents.chatCount#*: '{0} محادثات'
+simplifiedAgents.chatCount#0:one: محادثة واحدة
 simplifiedAgents.chatCountAtLeast: أكثر من {0} محادثة
 simplifiedAgents.chats: المحادثات
 simplifiedAgents.clearSearchToCollapse: امسح البحث لطيّ المحادثات
@@ -6182,6 +6347,8 @@ skills.plugins.previewScriptRevoke: إلغاء الوصول إلى {0}
 skills.plugins.previewScriptRevokeUnsaved: تعذّر حفظ هذا التغيير، لذا يسري فقط حتى إعادة تشغيل Hermes. {0} محظور على {1} في الوقت الحالي.
 skills.plugins.previewScriptRevoked: لم يعد بإمكان {0} تشغيل نصوص برمجية على {1}.
 skills.plugins.restartRequired: يتطلب إعادة التشغيل
+skills.plugins.restartRequiredBanner#*: 'تحتاج {0} إضافات إلى إعادة تشغيل Hermes حتى يبدأ مفعولها: {1}.'
+skills.plugins.restartRequiredBanner#0:one: تحتاج الإضافة {1} إلى إعادة تشغيل Hermes حتى يبدأ مفعولها.
 skills.plugins.restartRequiredTip: أعد تشغيل Hermes حتى يبدأ مفعول هذه الإضافة.
 skills.plugins.restartRequiredToast: تم تفعيل {0}. أعد تشغيل Hermes حتى يبدأ مفعولها.
 skills.plugins.serverStates.connected: متصل
@@ -6190,10 +6357,15 @@ skills.plugins.settingsForm.required: مطلوب
 skills.plugins.uninstall: إلغاء التثبيت
 skills.plugins.uninstallFailed: تعذّر إلغاء تثبيت {0}
 skills.plugins.updateAll: تحديث الكل
+skills.plugins.updateAllDone#*: تم تحديث {0}، {1} تحتاج إلى مراجعة، فشل {2}
+skills.plugins.updateAllDone#1:zero: تم تحديث {0}، فشل {2}
+skills.plugins.updateAllDone#1:zero&2:zero: تم تحديث {0}
+skills.plugins.updateAllDone#2:zero: تم تحديث {0}، {1} تحتاج إلى مراجعة
 skills.plugins.updateAllFailed: تعذّر تحديث الإضافات
 skills.plugins.updateAllNone: كل الإضافات محدّثة
 skills.plugins.updateAllTip: فحص كل الإضافات المثبتة وتطبيق التحديثات التي لا تحتاج إلى مراجعة
 skills.plugins.updatesAvailable: '{0} تحديثًا للإضافات متاح'
+skills.plugins.updatesAvailable#*: '{0} تحديثًا للإضافات متاح'
 skills.plugins.updatesSection: التحديثات
 skills.plugins.updatingAll: جارٍ التحديث…
 skills.plugins.useDesktopHalfInApp: استخدم {0} في التطبيق
@@ -6211,6 +6383,8 @@ skills.sortMostUsed: الأكثر استخدامًا
 skills.tabPlugins: الإضافات
 skills.tabSkills: المهارات
 skills.tabToolsets: مجموعات الأدوات
+skills.toggleToolset#*: تشغيل {0}
+skills.toggleToolset#1:none: إيقاف {0}
 skills.toolSecretsHint: مفاتيح API ونقاط الاتصال والمزودون الذين يستخدمهم هذا الوكيل. قد تُشارك بيانات تسجيل الدخول إلى المزودين بين الوكلاء؛ وتُشارك حسابات الموصلات المستضافة بين الوكلاء الذين يستخدمون حساب Nous نفسه.
 skills.toolsetDisabled: تم تعطيل مجموعة الأدوات
 skills.toolsetEnabled: تم تفعيل مجموعة الأدوات
@@ -6263,6 +6437,7 @@ statusStack.coding.scopeBranch: فرع
 statusStack.coding.scopeLastTurn: آخر دور
 statusStack.coding.scopeUncommitted: غير مُودَع
 statusStack.coding.sessionBranches: 'الفروع: {0}'
+statusStack.coding.sessionBranches#*: 'الفروع: {0}'
 statusStack.coding.sessionBranchesTitle: الفروع التي تعمل عليها هذه المحادثة
 statusStack.coding.stage: إدراج
 statusStack.coding.stageAll: إدراج الكل
@@ -6311,11 +6486,14 @@ statusStack.control.dismissLoop: تجاهل التكرار
 statusStack.control.gateAttempts: '{0}/{1} محاولات'
 statusStack.control.gateCommand: الأمر
 statusStack.control.gateLastExit: 'رمز الخروج: {0}'
+statusStack.control.gateLastExit#*: 'رمز الخروج: {0}'
+statusStack.control.gateLastExit#0:none: قيد الانتظار
 statusStack.control.gateTimeout: مهلة {0} ثانية
 statusStack.control.goalActions: إجراءات الهدف
 statusStack.control.goalActiveTurns: الجولة {0}/{1}
 statusStack.control.goalDetailsTitle: تفاصيل الهدف
 statusStack.control.goalDoneTurns: '{0} جولات'
+statusStack.control.goalDoneTurns#*: '{0} جولات'
 statusStack.control.goalIdleDays: خامل منذ {0} ي
 statusStack.control.goalIdleHours: خامل منذ {0} س
 statusStack.control.goalTurn: الجولة {0}
@@ -6325,6 +6503,7 @@ statusStack.control.heartbeatEveryHours: كل {0} س
 statusStack.control.heartbeatEveryMinutes: كل {0} د
 statusStack.control.heartbeatEverySeconds: كل {0} ث
 statusStack.control.heartbeatFiredCount: انطلق {0} مرة
+statusStack.control.heartbeatFiredCount#*: انطلق {0} مرة
 statusStack.control.heartbeatNext: التالي {0}
 statusStack.control.heartbeatPaused: النبض متوقف مؤقتاً
 statusStack.control.loopActions: إجراءات التكرار
@@ -6342,6 +6521,7 @@ statusStack.control.loopPaused: التكرار متوقف مؤقتاً
 statusStack.control.loopPromptLabel: الموجه
 statusStack.control.loopRunCount: تشغيل {0}/{1}
 statusStack.control.loopRuns: '{0} مرات تشغيل'
+statusStack.control.loopRuns#*: '{0} مرات تشغيل'
 statusStack.control.loopSelfPaced: ذاتي الإيقاع
 statusStack.control.loopUntilLabel: شرط الانتهاء
 statusStack.control.noCriteria: لا توجد معايير
@@ -6380,6 +6560,9 @@ statusStack.showStack: إظهار لوحة الحالة
 statusStack.stop: إيقاف
 statusStack.subagent: وكيل فرعي
 statusStack.subagents: '{0} وكيل فرعي'
+statusStack.subagents#*: '{0} وكيل فرعي'
+statusStack.tasksRunning#*: '{0} مهام قيد التشغيل'
+statusStack.tasksRunning#0:one: مهمة واحدة قيد التشغيل
 statusStack.todos: المهام {0}/{1}
 tips.close: لا تعرض هذه النصيحة مرة أخرى
 tips.items.artifacts.text: الصور والملفات والروابط من كل الجلسات، مفهرسة في مكان واحد.
@@ -6419,6 +6602,8 @@ titlebar.showRightSidebar: إظهار الشريط الأيمن
 titlebar.showSidebar: إظهار الشريط الجانبي
 titlebar.swapSidebarSides: تبديل جانبي الأشرطة
 titlebar.unmuteHaptics: تفعيل الاهتزازات
+titlebar.unreadSessions#*: '{0} جلسات غير مقروءة'
+titlebar.unreadSessions#0:one: جلسة واحدة غير مقروءة
 ui.logs.bottom: أسفل السجل
 ui.logs.search: البحث في السجلات…
 ui.logs.top: أعلى السجل
@@ -6430,6 +6615,8 @@ ui.pagination.previousAria: الصفحة السابقة
 ui.search.clear: مسح البحث
 ui.sidebar.description: تنقل التطبيق
 ui.sidebar.title: الشريط الجانبي
+ui.sidebar.toggle#*: إظهار الشريط الجانبي
+ui.sidebar.toggle#0:none: إخفاء الشريط الجانبي
 updates.allSetTitle: كل شيء جاهز
 updates.appName: Hermes Desktop
 updates.applyStatus.failed: فشل تحديث الواجهة الخلفية.
@@ -6513,6 +6700,8 @@ updates.manualUnavailableTitle: لا يمكن التحديث من هنا
 updates.maybeLater: ربما لاحقا
 updates.minAgo: قبل {0} دقيقة
 updates.mixedBlockerBody: يمكن لـ Hermes إغلاق المعاينات المحلية المدرجة أدناه. يجب إغلاق العمليات الأخرى يدويًا قبل متابعة التحديث.
+updates.moreChanges#*: + {0} تغييرات إضافي مُضمَّن.
+updates.moreChanges#0:one: + 1 تغيير إضافي مُضمَّن.
 updates.never: أبدا
 updates.notAvailableTitle: التحديث غير متاح
 updates.notNow: ليس الآن
@@ -6542,6 +6731,7 @@ updates.unsupportedMessage: لا يمكن لهذا الإصدار من Hermes ت
 updates.updateNow: التحديث الآن
 updates.updatePreparingBackground: جارٍ تحضير التحديث في الخلفية…
 updates.updateReady: '{0} تحديث متاح'
+updates.updateReady#*: '{0} تحديث متاح'
 updates.updateReadyUnknown: تحديث جديد جاهز.
 updates.updateStagedReady: التحديث جاهز — أعد التشغيل للتطبيق
 updates.version: الإصدار {0}
@@ -6572,6 +6762,8 @@ updates.wait.cancelling: جارٍ الإلغاء…
 updates.wait.continueInBackground: المتابعة في الخلفية
 updates.wait.forceAction: إيقاف العمل النشط والتحديث الآن
 updates.wait.forceConfirmAction: إيقاف وتحديث الآن
+updates.wait.forceConfirmBody#*: سيؤدي هذا إلى مقاطعة {0} مهام نشطة حتى يتمكن الخادم الخلفي من إعادة التشغيل فورًا.
+updates.wait.forceConfirmBody#0:one: سيؤدي هذا إلى مقاطعة مهمة نشطة واحدة حتى يتمكن الخادم الخلفي من إعادة التشغيل فورًا.
 updates.wait.forceConfirmTitle: إيقاف العمل النشط والتحديث الآن؟
 updates.wait.forcing: جارٍ إيقاف العمل النشط…
 updates.wait.keepWaiting: مواصلة الانتظار
@@ -6581,8 +6773,14 @@ updates.wait.kindRoutine: روتين قيد التشغيل
 updates.wait.kindSubagent: وكيل فرعي
 updates.wait.kindWork: مهمة نشطة
 updates.wait.openChat: فتح المحادثة
+updates.wait.pillHint#*: بانتظار · {0}
+updates.wait.pillHint#0:zero: بانتظار
+updates.wait.pillTooltip#*: تحديث الخادم الخلفي بانتظار {0} مهام نشطة — انقر للعرض
+updates.wait.pillTooltip#0:one: تحديث الخادم الخلفي بانتظار مهمة نشطة واحدة — انقر للعرض
 updates.wait.preflightBody: لا يتم مقاطعة العمل الجاري أبدًا. بدء التحديث الآن ينتظر انتهاء هذه المهام قبل إعادة التشغيل.
 updates.wait.preflightErrorHeading: تعذر التحقق من المهام النشطة
+updates.wait.preflightHeading#*: تعمل {0} مهام نشطة حاليًا
+updates.wait.preflightHeading#0:one: تعمل مهمة نشطة واحدة حاليًا
 updates.wait.retryCheck: إعادة المحاولة
 updates.wait.updateWhenIdle: التحديث عند الخمول
 updates.wait.waitingBody: لا يتم مقاطعة العمل الجاري أبدًا. سيكمل التحديث تلقائيًا فور انتهاء هذه المهام.
@@ -6643,6 +6841,7 @@ zones.showStripTab: إظهار {0}
 zones.showTabStrip: إظهار علامات التبويب
 zones.tabActions: إجراءات {0}
 zones.tabCount: '{0} تبويبات'
+zones.tabCount#*: '{0} تبويبات'
 zones.templateColumns: أعمدة
 zones.templateGrid: شبكة
 zones.templatePriority: أولوية
