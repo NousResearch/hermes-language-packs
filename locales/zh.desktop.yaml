@@ -103,8 +103,13 @@ assistant.approval.command: 命令
 assistant.approval.deny: 拒绝
 assistant.approval.denyReason: 拒绝原因
 assistant.approval.denyReasonPlaceholder: 告诉 Hermes 原因（可选）
+assistant.approval.device.allow: 允许
+assistant.approval.device.askBody: 它可以在这里运行命令、编辑文件和使用应用，仍需经过你平常的命令审批。选择“不允许”会为该智能体关闭此功能；之后可在它的页面重新开启。
+assistant.approval.device.askFailed: 无法保存你的选择
+assistant.approval.device.askTitle: 允许 {1} 上的 {0} 使用这台电脑吗？
 assistant.approval.device.badge: 你的电脑
 assistant.approval.device.badgeHint: 此操作在你的电脑上运行，而不是在智能体的机器上。
+assistant.approval.device.deny: 不允许
 assistant.approval.gatewayDisconnected: Hermes 网关未连接
 assistant.approval.jumpToApproval: 需要审批
 assistant.approval.moreOptions: 更多审批选项
@@ -199,6 +204,7 @@ assistant.themePicker.noPick: 未选择
 assistant.themePicker.themeAccent: 主题默认
 assistant.thread.attachingFile: 正在附加…
 assistant.thread.branchNewChat: 在新对话中分支
+assistant.thread.cancelReply: 取消回复
 assistant.thread.contentRefusedNotice: 该消息被模型的安全过滤器拒绝 — 请换一个问题重试。
 assistant.thread.continuingWithModel: 正在使用 {0} 继续
 assistant.thread.copy: 复制
@@ -349,6 +355,9 @@ assistant.thread.readAloud: 朗读
 assistant.thread.readAloudFailed: 朗读失败
 assistant.thread.readAloudFullResponseHint: 按住 Shift 点击：朗读完整回复
 assistant.thread.refresh: 刷新
+assistant.thread.reply: 回复
+assistant.thread.replyTargetUser: 你
+assistant.thread.replyingTo: 正在回复 {0}
 assistant.thread.restoreBody: 此提示之后的所有消息将从对话中移除，并从此处重新运行该提示。
 assistant.thread.restoreCheckpoint: 恢复检查点
 assistant.thread.restoreConfirm: 恢复并重新运行
@@ -1491,13 +1500,15 @@ desktop.sessionExported: 会话已导出
 desktop.sessionOpenFailed: 无法打开此会话
 desktop.sessionOwnerConflictBody: 已打开另一个具有相同 ID 的聊天。请先关闭它，或在新窗口中打开此聊天。
 desktop.sessionOwnerConflictTitle: 无法打开此聊天
+desktop.sessionReconnectFailed: 无法重新连接此会话
 desktop.sessionUnavailable: 会话不可用
 desktop.setProfileFailed: 设置配置档案失败
 desktop.skillCommandsAvailable: '{0} 个技能命令可用。'
-desktop.slashCommandIgnoredBody: Slash 命令不能与附件同时使用。请移除附件或单独发送命令。
-desktop.slashCommandIgnoredTitle: 命令未发送
+desktop.slashCommandIgnoredBody: 此命令未发送附件。附件仍在输入框中。
+desktop.slashCommandIgnoredTitle: 附件未发送
 desktop.steerAttachmentsIgnoredBody: 引导消息无法携带附件；请使用 /queue，或在本轮结束后发送。
 desktop.stopFailed: 停止失败
+desktop.stopHoldNotStored: 已停止，但无法保存队列的暂停状态：重启 Hermes 将运行排队的消息。
 desktop.stopRetry: 重试
 desktop.sttCheckFailed: 无法确认此智能体是否已启用语音转文字。请重试。
 desktop.sttDisabled: 设置中已禁用语音转文字。
@@ -1836,7 +1847,7 @@ keybinds.actions.view.terminalCopy: 复制终端选区
 keybinds.actions.view.terminalPaste: 粘贴到终端
 keybinds.actions.view.toggleProfileRail: 切换配置档案栏
 keybinds.actions.view.toggleReview: 切换审查面板
-keybinds.actions.view.toggleRightSidebar: 切换文件浏览器
+keybinds.actions.view.toggleRightSidebar: 切换右侧栏
 keybinds.actions.view.toggleSidebar: 切换会话侧边栏
 keybinds.actions.view.toggleSimpleMode: 切换简洁模式
 keybinds.actions.view.toggleStatusbar: 切换状态栏
@@ -3268,6 +3279,7 @@ redesign.catalog.desktop.sessionBusy: 对话忙碌中
 redesign.catalog.desktop.sessionExportFailed: 无法导出对话
 redesign.catalog.desktop.sessionExported: 对话已导出
 redesign.catalog.desktop.sessionOpenFailed: 无法打开此对话
+redesign.catalog.desktop.sessionReconnectFailed: 无法重新连接此对话
 redesign.catalog.desktop.sessionUnavailable: 对话不可用
 redesign.catalog.desktop.setProfileFailed: 设置智能体失败
 redesign.catalog.desktop.unknownProfile: 未知智能体
@@ -4781,6 +4793,8 @@ settings.appearance.chatTextScaleDesc: 相对于界面缩放调整对话文字�
 settings.appearance.chatTextScaleTitle: 聊天文字大小
 settings.appearance.colorMode: 颜色模式
 settings.appearance.colorModeDesc: 选择固定模式，或让 Hermes 跟随系统设置。
+settings.appearance.composerAutopredictDesc: 输入时以内联幽灵文字显示来自历史提示的补全和下一条消息建议。
+settings.appearance.composerAutopredictTitle: 输入框自动预测
 settings.appearance.composerPopoutDesc: 允许将输入框拖出底部停靠区。关闭时，输入框停靠在底部。
 settings.appearance.composerPopoutTitle: 悬浮输入框
 settings.appearance.edgeHoverRevealDesc: 将指针移到窗口边缘时会滑出隐藏的侧边栏或文件面板。关闭后，只有使用切换按钮或快捷键才会打开。
@@ -4911,12 +4925,30 @@ settings.appearance.userBubbleDesc: 你自己的消息有多透明。0 为不透
 settings.appearance.userBubbleTitle: 消息气泡
 settings.appearance.vibeHeartsDesc: 当你说谢谢、爱你、good bot 或发送爱心时飘出的爱心。与上方的消息回应是两回事。
 settings.appearance.vibeHeartsTitle: 心情爱心
+settings.backup.agentsTitle: 要复制的智能体
+settings.backup.allowAccess: 允许访问你的 Hermes Cloud 机器
+settings.backup.allowAccessHelp: 你已登录 Nous Portal。允许此 Hermes 打开你的 Hermes Cloud 机器一次，它们就会显示在这里。
+settings.backup.allowAccessTitle: 允许访问你的 Hermes Cloud 机器
 settings.backup.backupSaved: 已保存。
 settings.backup.cancel: 取消
+settings.backup.collision: '{0} 上已有名为 {1} 的智能体。请为这个智能体选一个新名字。'
+settings.backup.copyAgents: 将 {0} 个智能体复制到 {1}
+settings.backup.doneAgents: '{0} 个智能体现已在 {1} 上，与原有的智能体并列。'
 settings.backup.down: 离线
+settings.backup.duplicateName: 这里的另一个智能体已经使用了这个名字。
+settings.backup.invalidName: 请使用小写字母、数字、- 和 _（不能是“default”）。
+settings.backup.machinesNotListed: 暂时无法列出你的云端机器。
+settings.backup.newAgentTitle: 新的云端机器
+settings.backup.notAdded: 未添加：{0}。{1}
 settings.backup.openAgent: 打开智能体
 settings.backup.openPortal: 打开门户
 settings.backup.openProviders: 打开提供方
+settings.backup.pitchPoints.0: 始终在线：即使这台电脑休眠或关机，你的智能体也会继续工作、回复并运行例行任务。
+settings.backup.pitchPoints.1: 移动应用中无缝使用：在手机上与同样的智能体聊天，历史记录一并保留。
+settings.backup.pitchPoints.2: 处处是同一批智能体：桌面端、网页和移动端都连接到同一个地方。
+settings.backup.pitchPoints.3: 你的电脑保持原样：这只是复制你的智能体，不会把它们移走。
+settings.backup.pitchTitle: 为什么迁移到 Hermes Cloud？
+settings.backup.renameLabel: '{0} 的新名字'
 settings.backup.replaces.0: 记忆
 settings.backup.replaces.2: 技能
 settings.backup.replaces.4: 定时任务
@@ -4924,6 +4956,7 @@ settings.backup.replaces.5: 设置
 settings.backup.restoreUnknown: 无法确认恢复是否完成。此智能体仍被占用。“重新检查”只会查询状态，不会重新启动恢复。
 settings.backup.retry: 重试
 settings.backup.signIn: 登录
+settings.backup.signInsAgain: 请在 {1} 上重新登录 {0}：登录信息绝不会离开这台电脑。
 settings.backup.sourceChanged: 源地址已更改或无法验证。请重新开始，在迁移前确认来源。
 settings.backup.unavailableHere: 此智能体不可用：它的设置保存在远程配置中，而不是其机器上的设置文件，而备份和迁移需要复制该文件。
 settings.backup.undo: 撤销
@@ -5565,6 +5598,7 @@ settings.gateway.userDevice.computerUseOn: 电脑操控可用。
 settings.gateway.userDevice.description: 允许这个运行在另一台机器上的智能体在这台电脑上运行命令、读取和编辑文件以及使用应用。每个智能体有各自的设置。Hermes 的命令审批仍然适用。
 settings.gateway.userDevice.failed: 无法更改此设置
 settings.gateway.userDevice.noGitBash: 需要 Git for Windows 才能在此运行命令。请从 git-scm.com 安装，然后重启 Hermes。
+settings.gateway.userDevice.notAsked: 尚未询问：该智能体第一次想使用这台电脑时，Hermes 会先问你。
 settings.gateway.userDevice.overviewDescription: 在这台电脑上运行命令、编辑文件和使用应用
 settings.gateway.userDevice.section: 你的电脑
 settings.gateway.userDevice.status: '{0} · {1}'
@@ -6868,10 +6902,15 @@ sidebar.projects.copyPath: 复制路径
 sidebar.projects.create: 创建
 sidebar.projects.createDesc: 为工作区命名并添加一个或多个文件夹。
 sidebar.projects.createFailed: 无法创建项目
+sidebar.projects.createShareAgents: 与智能体共享
+sidebar.projects.createShareHint: 可选 — 勾选的智能体也会看到此项目。
 sidebar.projects.createTitle: 新建项目
 sidebar.projects.createdInPreviousContext: 项目已在之前的连接或配置文件中创建。请切换回去；IDEA.md 尚未写入。
 sidebar.projects.defaultIcon: 默认图标
 sidebar.projects.deleteConfirm: 这会从 Hermes 中移除已保存的项目。文件、git 仓库和工作树保持不变。
+sidebar.projects.deleteForAllAgents: 为所有智能体删除
+sidebar.projects.deleteSharedBody: 此项目与多个智能体共享。仅从此智能体移除，或为所有智能体删除。
+sidebar.projects.deleteSharedTitle: 删除“{0}”？
 sidebar.projects.enter: 打开 {0}
 sidebar.projects.foldersLabel: 文件夹
 sidebar.projects.forceRemove: 强制移除
@@ -6911,6 +6950,7 @@ sidebar.projects.noColor: 无颜色
 sidebar.projects.noFolders: 尚未添加文件夹。
 sidebar.projects.primaryBadge: 主
 sidebar.projects.removeFolder: 移除
+sidebar.projects.removeFromAgent: 从 {0} 移除
 sidebar.projects.removeFromSidebar: 从侧边栏移除
 sidebar.projects.removeWorktree: 移除工作树
 sidebar.projects.removeWorktreeConfirm: 从 git 中移除（删除工作树目录，但保留分支），或仅从侧边栏隐藏该泳道并将工作树保留在磁盘上。
@@ -6920,6 +6960,12 @@ sidebar.projects.renameTitle: 重命名项目
 sidebar.projects.reorder: 重新排序 {0}
 sidebar.projects.reveal: 在文件夹中显示
 sidebar.projects.sectionLabel: 项目
+sidebar.projects.shareAgents: 与智能体共享…
+sidebar.projects.shareAgentsHint: 选择此机器上可以看到此项目的智能体。
+sidebar.projects.shareAgentsRequired: 至少保留一个智能体。
+sidebar.projects.shareAgentsSave: 保存
+sidebar.projects.shareAgentsTitle: 共享“{0}”
+sidebar.projects.sharedWith: 已与 {0} 共享
 sidebar.projects.showAllCount: 显示全部 {0} 个会话
 sidebar.projects.showAllSessions: 显示所有会话
 sidebar.projects.staleBackend: 请更新 Hermes 后端以创建项目——当前后端比桌面应用旧（设置 → 更新 → 后端）。

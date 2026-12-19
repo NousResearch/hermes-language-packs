@@ -2031,6 +2031,9 @@ explainer:
     locked: o turno foi encerrado porque o armazenamento de sessões estava ocupado (outro processo do Hermes estava gravando no banco de dados de estado). Sua mensagem já deve estar salva — envie-a novamente em instantes.
     replaced: o arquivo do banco de dados de sessões foi substituído enquanto o Hermes estava em execução, então esta mensagem não foi salva (uma cópia fica guardada em {home}/sessions/). Pare o Hermes (`hermes {profile_arg}gateway stop`), execute `hermes {profile_arg}doctor` — não `hermes {profile_arg}doctor --fix`, que repararia o arquivo errado no lugar — depois inicie-o de novo e envie sua mensagem mais uma vez. Os passos avançados de recuperação estão no log.
     session_row_missing: esta sessão foi excluída do armazenamento enquanto o chat ainda estava aberto, e o Hermes não conseguiu recriá-la, então esta mensagem não foi salva. Envie sua mensagem novamente; se continuar falhando, execute `hermes {profile_arg}doctor`.
+    tool_round: O Hermes não conseguiu salvar esta rodada de chamadas de ferramentas. Algumas ferramentas podem já ter sido executadas. Confira o que aconteceu antes de repetir qualquer ação.
+    tool_round_busy: o armazenamento da sessão estava ocupado. Algumas ferramentas podem já ter sido executadas. Confira o que aconteceu antes de repetir qualquer ação.
+    tool_round_check: Algumas ferramentas podem já ter sido executadas. Confira o que aconteceu antes de repetir qualquer ação.
     turn_lease: o turno foi encerrado porque outro processo do Hermes assumiu esta sessão. Sua resposta não foi salva — aguarde o outro processo terminar e então envie sua mensagem novamente.
   shared:
     and_more: "  • … e {count} mais"
@@ -3046,6 +3049,8 @@ gateway:
     matrix_scope_thread: "  thread_id: {thread_id}"
     model: '**Modelo:** `{model}`'
     model_provider: '**Modelo:** `{model}` ({provider})'
+    network_wait: '**Espera de rede registrada:** {since}; prazo original: {deadline}.'
+    network_wait_interrupted: '**Turno não resolvido:** espera de rede registrada em {since}.'
     platforms: '**Plataformas ligadas:** {platforms}'
     queued: '**Seguimentos em fila:** {count}'
     session_id: '**ID da sessão:** `{session_id}`'

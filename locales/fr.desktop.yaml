@@ -98,8 +98,13 @@ assistant.approval.command: Commande
 assistant.approval.deny: Refuser
 assistant.approval.denyReason: Motif du refus
 assistant.approval.denyReasonPlaceholder: Dites à Hermes pourquoi (facultatif)
+assistant.approval.device.allow: Autoriser
+assistant.approval.device.askBody: Il pourra exécuter des commandes, modifier des fichiers et utiliser des apps ici, avec vos approbations de commandes habituelles. « Ne pas autoriser » le désactive pour cet agent ; vous pourrez le réactiver depuis sa page.
+assistant.approval.device.askFailed: Impossible d’enregistrer votre réponse
+assistant.approval.device.askTitle: Laisser {0} sur {1} utiliser cet ordinateur ?
 assistant.approval.device.badge: Votre ordinateur
 assistant.approval.device.badgeHint: Exécuté sur votre ordinateur, pas sur la machine de l’agent.
+assistant.approval.device.deny: Ne pas autoriser
 assistant.approval.gatewayDisconnected: La Gateway Hermes n'est pas connectée
 assistant.approval.jumpToApproval: Approbation requise
 assistant.approval.moreOptions: Plus d'options d'approbation
@@ -191,6 +196,7 @@ assistant.themePicker.noPick: Aucun choix
 assistant.themePicker.themeAccent: Par défaut du thème
 assistant.thread.attachingFile: Ajout en cours…
 assistant.thread.branchNewChat: Créer une branche dans une nouvelle conversation
+assistant.thread.cancelReply: Annuler la réponse
 assistant.thread.contentRefusedNotice: Ce message a été refusé par le filtre de sécurité du modèle — essayez une autre requête.
 assistant.thread.continuingWithModel: Reprise avec {0}
 assistant.thread.copy: Copier
@@ -352,6 +358,9 @@ assistant.thread.readAloud: Lire à voix haute
 assistant.thread.readAloudFailed: Échec de la lecture à voix haute
 assistant.thread.readAloudFullResponseHint: 'Maj+clic : lire la réponse complète'
 assistant.thread.refresh: Actualiser
+assistant.thread.reply: Répondre
+assistant.thread.replyTargetUser: Vous
+assistant.thread.replyingTo: En réponse à {0}
 assistant.thread.responseContinuing: Reprise en cours…
 assistant.thread.responseStopped: Réponse interrompue
 assistant.thread.restoreBody: Tout ce qui suit cette invite est retiré de la conversation, puis l'invite est relancée à partir d'ici.
@@ -1591,11 +1600,15 @@ desktop.sessionExported: Session exportée
 desktop.sessionOpenFailed: Impossible d’ouvrir cette session
 desktop.sessionOwnerConflictBody: Une autre discussion avec le même identifiant est déjà ouverte. Fermez-la d'abord ou ouvrez cette discussion dans une nouvelle fenêtre.
 desktop.sessionOwnerConflictTitle: Impossible d'ouvrir cette discussion
+desktop.sessionReconnectFailed: Impossible de reconnecter cette session
 desktop.sessionUnavailable: Session indisponible
 desktop.setProfileFailed: Échec de la définition du profil
 desktop.skillCommandsAvailable: '{0} commandes de skill disponibles.'
+desktop.slashCommandIgnoredBody: Cette commande n’a pas envoyé vos pièces jointes. Elles restent dans le brouillon.
+desktop.slashCommandIgnoredTitle: Pièces jointes non envoyées
 desktop.steerAttachmentsIgnoredBody: Le pilotage ne peut pas transporter de pièces jointes ; utilisez /queue ou envoyez-le après le tour.
 desktop.stopFailed: Échec de l'arrêt
+desktop.stopHoldNotStored: 'Arrêté, mais la pause de la file n''a pas pu être enregistrée : un redémarrage de Hermes exécuterait les messages en attente.'
 desktop.stopRetry: Réessayer
 desktop.sttCheckFailed: Impossible de vérifier si la reconnaissance vocale est activée pour cet agent. Réessayez.
 desktop.sttDisabled: La reconnaissance vocale est désactivée dans les paramètres.
@@ -1953,7 +1966,7 @@ keybinds.actions.view.terminalPaste: Coller dans le terminal
 keybinds.actions.view.toggleHud: Basculer le mode HUD
 keybinds.actions.view.toggleProfileRail: Afficher ou masquer la barre des profils
 keybinds.actions.view.toggleReview: Basculer le panneau de révision
-keybinds.actions.view.toggleRightSidebar: Basculer l'explorateur de fichiers
+keybinds.actions.view.toggleRightSidebar: Basculer la barre latérale droite
 keybinds.actions.view.toggleSidebar: Basculer la barre latérale des sessions
 keybinds.actions.view.toggleSimpleMode: Activer ou désactiver le mode simple
 keybinds.actions.view.toggleStatusbar: Basculer la barre de statut
@@ -3350,6 +3363,7 @@ redesign.catalog.desktop.sessionBusy: Discussion occupée
 redesign.catalog.desktop.sessionExportFailed: Impossible d’exporter la discussion
 redesign.catalog.desktop.sessionExported: Discussion exportée
 redesign.catalog.desktop.sessionOpenFailed: Impossible d’ouvrir cette discussion
+redesign.catalog.desktop.sessionReconnectFailed: Impossible de reconnecter cette discussion
 redesign.catalog.desktop.sessionUnavailable: Discussion indisponible
 redesign.catalog.desktop.setProfileFailed: Échec de la sélection de l’agent
 redesign.catalog.desktop.unknownProfile: Agent inconnu
@@ -4789,6 +4803,8 @@ settings.appearance.chatTextScaleDesc: Ajuste le texte des conversations et de l
 settings.appearance.chatTextScaleTitle: Taille du texte du chat
 settings.appearance.colorMode: Mode couleur
 settings.appearance.colorModeDesc: Choisissez un mode fixe ou laissez Hermes suivre le paramètre système.
+settings.appearance.composerAutopredictDesc: Affiche pendant la saisie des complétions en texte fantôme issues de prompts précédents et des suggestions de prochain message.
+settings.appearance.composerAutopredictTitle: Suggestions du champ de saisie
 settings.appearance.composerPopoutDesc: Permet de faire glisser la zone de saisie hors de son emplacement. Désactivé, elle reste ancrée en bas.
 settings.appearance.composerPopoutTitle: Détacher la zone de saisie
 settings.appearance.edgeHoverRevealDesc: Survoler le bord de la fenêtre fait glisser la barre latérale ou le panneau de fichiers masqué. Désactivé, ils restent fermés jusqu'au bouton ou au raccourci.
@@ -4916,12 +4932,28 @@ settings.appearance.userBubbleDesc: 'Transparence de vos messages : fond opaque 
 settings.appearance.userBubbleTitle: Bulle des messages
 settings.appearance.vibeHeartsDesc: Des cœurs flottants apparaissent lorsque vous dites merci, « je t'aime », « good bot » ou envoyez un cœur. Cette option est indépendante des réactions aux messages ci-dessus.
 settings.appearance.vibeHeartsTitle: Cœurs d'ambiance
+settings.backup.agentsTitle: Agents à copier
+settings.backup.allowAccess: Autoriser l’accès à vos machines Hermes Cloud
+settings.backup.allowAccessHelp: Vous êtes connecté à Nous Portal. Autorisez une fois ce Hermes à ouvrir vos machines Hermes Cloud, et elles apparaîtront ici.
+settings.backup.allowAccessTitle: Autoriser l’accès à vos machines Hermes Cloud
 settings.backup.backupSaved: Enregistré.
 settings.backup.cancel: Annuler
+settings.backup.collision: '{0} a déjà un agent nommé {1}. Choisissez un nouveau nom pour celui-ci.'
 settings.backup.down: Hors ligne
+settings.backup.duplicateName: Un autre agent d’ici reçoit déjà ce nom.
+settings.backup.invalidName: Utilisez des minuscules, des chiffres, - et _ (pas « default »).
+settings.backup.machinesNotListed: Impossible de lister vos machines cloud pour le moment.
+settings.backup.newAgentTitle: Nouvelle machine cloud
+settings.backup.notAdded: 'Non ajouté : {0}. {1}'
 settings.backup.openAgent: Ouvrir l’agent
 settings.backup.openPortal: Ouvrir le portail
 settings.backup.openProviders: Ouvrir les fournisseurs
+settings.backup.pitchPoints.0: 'Toujours actif : vos agents continuent de travailler, de répondre et d’exécuter leurs routines quand cet ordinateur est en veille ou éteint.'
+settings.backup.pitchPoints.1: 'Fluide dans l’app mobile : discutez avec les mêmes agents, historique compris, depuis votre téléphone.'
+settings.backup.pitchPoints.2: 'Les mêmes agents partout : bureau, web et mobile parlent tous au même endroit.'
+settings.backup.pitchPoints.3: 'Votre ordinateur reste tel quel : cela copie vos agents, sans les lui retirer.'
+settings.backup.pitchTitle: Pourquoi passer à Hermes Cloud ?
+settings.backup.renameLabel: Nouveau nom pour {0}
 settings.backup.replaces.0: Mémoire
 settings.backup.replaces.2: Skills
 settings.backup.replaces.4: Tâches planifiées
@@ -4929,6 +4961,7 @@ settings.backup.replaces.5: Paramètres
 settings.backup.restoreUnknown: Impossible de savoir si la restauration est terminée. L’agent reste réservé. « Vérifier à nouveau » consulte l’état sans relancer la restauration.
 settings.backup.retry: Réessayer
 settings.backup.signIn: Se connecter
+settings.backup.signInsAgain: 'Reconnectez-vous sur {1} à {0} : les connexions ne quittent jamais cet ordinateur.'
 settings.backup.sourceChanged: L’adresse source a changé ou n’a pas pu être vérifiée. Recommencez pour confirmer la source avant le transfert.
 settings.backup.unavailableHere: 'Indisponible pour cet agent : ses réglages sont stockés dans une configuration distante plutôt que dans un fichier de réglages sur sa machine, et la sauvegarde comme le transfert copient ce fichier.'
 settings.backup.undo: Annuler
@@ -5572,6 +5605,7 @@ settings.gateway.userDevice.computerUseOn: Le contrôle de l’ordinateur est di
 settings.gateway.userDevice.description: Autorisez cet agent, qui tourne sur une autre machine, à exécuter des commandes, lire et modifier des fichiers et utiliser des apps sur cet ordinateur. Chaque agent a son propre réglage. Les approbations de commandes de Hermes s’appliquent toujours.
 settings.gateway.userDevice.failed: Impossible de modifier ce réglage
 settings.gateway.userDevice.noGitBash: Git for Windows est nécessaire pour exécuter des commandes ici. Installez-le depuis git-scm.com, puis redémarrez Hermes.
+settings.gateway.userDevice.notAsked: 'Pas encore demandé : Hermes vous demande la première fois que cet agent veut utiliser cet ordinateur.'
 settings.gateway.userDevice.overviewDescription: Exécuter des commandes, modifier des fichiers et utiliser des apps sur cet ordinateur
 settings.gateway.userDevice.section: Votre ordinateur
 settings.gateway.userDevice.status: '{0} · {1}'
@@ -6850,10 +6884,15 @@ sidebar.projects.copyPath: Copier le chemin
 sidebar.projects.create: Créer
 sidebar.projects.createDesc: Nommez un espace de travail et ajoutez un ou plusieurs dossiers.
 sidebar.projects.createFailed: Impossible de créer le projet
+sidebar.projects.createShareAgents: Partager avec des agents
+sidebar.projects.createShareHint: Facultatif — les agents cochés voient aussi ce projet.
 sidebar.projects.createTitle: Nouveau projet
 sidebar.projects.createdInPreviousContext: Le projet a été créé sur la connexion ou le profil précédent. Revenez-y ; IDEA.md n'a pas été écrit.
 sidebar.projects.defaultIcon: Icône par défaut
 sidebar.projects.deleteConfirm: Cela supprime le projet enregistré de Hermes. Les fichiers, dépôts git et worktrees restent inchangés.
+sidebar.projects.deleteForAllAgents: Supprimer pour tous les agents
+sidebar.projects.deleteSharedBody: Ce projet est partagé avec plusieurs agents. Retirez-le uniquement de cet agent, ou supprimez-le pour tous les agents.
+sidebar.projects.deleteSharedTitle: Supprimer « {0} » ?
 sidebar.projects.enter: Ouvrir {0}
 sidebar.projects.foldersLabel: Dossiers
 sidebar.projects.forceRemove: Supprimer par force
@@ -6893,6 +6932,7 @@ sidebar.projects.noColor: Aucune couleur
 sidebar.projects.noFolders: Aucun dossier ajouté pour le moment.
 sidebar.projects.primaryBadge: principal
 sidebar.projects.removeFolder: Supprimer
+sidebar.projects.removeFromAgent: Retirer de {0}
 sidebar.projects.removeFromSidebar: Masquer de la barre latérale
 sidebar.projects.removeWorktree: Supprimer le worktree
 sidebar.projects.removeWorktreeConfirm: Supprimez-le de git (supprime le répertoire du worktree ; la branche reste), ou masquez simplement la voie de la barre latérale et laissez le worktree sur le disque.
@@ -6902,6 +6942,12 @@ sidebar.projects.renameTitle: Renommer le projet
 sidebar.projects.reorder: Réorganiser {0}
 sidebar.projects.reveal: Afficher dans le dossier
 sidebar.projects.sectionLabel: Projets
+sidebar.projects.shareAgents: Partager avec des agents…
+sidebar.projects.shareAgentsHint: Choisissez les agents de cette machine qui peuvent voir ce projet.
+sidebar.projects.shareAgentsRequired: Gardez au moins un agent rattaché.
+sidebar.projects.shareAgentsSave: Enregistrer
+sidebar.projects.shareAgentsTitle: Partager « {0} »
+sidebar.projects.sharedWith: Partagé avec {0}
 sidebar.projects.showAllCount: Afficher les {0} sessions
 sidebar.projects.showAllSessions: Afficher toutes les sessions
 sidebar.projects.staleBackend: Mettez à jour le backend Hermes pour créer des projets — votre backend est plus ancien que cette application de bureau (Paramètres → Mises à jour → Backend).

@@ -2031,6 +2031,9 @@ explainer:
     locked: le tour a été arrêté car le stockage de session était occupé (un autre processus Hermes écrivait dans la base d'état). Votre message devrait déjà être enregistré — renvoyez-le dans un instant.
     replaced: le fichier de base de données des sessions a été remplacé pendant que Hermes tournait, ce message n'a donc pas été enregistré (une copie est conservée dans {home}/sessions/). Arrêtez Hermes (`hermes {profile_arg}gateway stop`), lancez `hermes {profile_arg}doctor` — et non `hermes {profile_arg}doctor --fix`, qui réparerait le mauvais fichier sur place — puis redémarrez-le et renvoyez votre message. Les étapes de récupération avancées figurent dans le journal.
     session_row_missing: cette session a été supprimée du stockage alors que la discussion était encore ouverte, et Hermes n'a pas pu la recréer ; ce message n'a donc pas été enregistré. Renvoyez votre message ; si l'échec persiste, lancez `hermes {profile_arg}doctor`.
+    tool_round: Hermes n’a pas pu enregistrer cette série d’appels d’outils. Certains outils ont peut-être déjà été exécutés. Vérifiez ce qui s’est passé avant de répéter une action.
+    tool_round_busy: le stockage de la session était occupé. Certains outils ont peut-être déjà été exécutés. Vérifiez ce qui s’est passé avant de répéter une action.
+    tool_round_check: Certains outils ont peut-être déjà été exécutés. Vérifiez ce qui s’est passé avant de répéter une action.
     turn_lease: le tour a été arrêté car un autre processus Hermes a pris le contrôle de cette session. Votre réponse n'a pas été enregistrée — attendez que l'autre processus termine, puis renvoyez votre message.
   shared:
     and_more: "  • … et {count} de plus"
@@ -3046,6 +3049,8 @@ gateway:
     matrix_scope_thread: "  thread_id: {thread_id}"
     model: '**Modèle :** `{model}`'
     model_provider: '**Modèle :** `{model}` ({provider})'
+    network_wait: '**Attente réseau enregistrée :** {since} ; échéance initiale : {deadline}.'
+    network_wait_interrupted: '**Tour non résolu :** attente réseau enregistrée à {since}.'
     platforms: '**Plateformes connectées :** {platforms}'
     queued: '**Suivis en file :** {count}'
     session_id: '**ID de session :** `{session_id}`'

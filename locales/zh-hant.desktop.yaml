@@ -103,8 +103,13 @@ assistant.approval.command: 指令
 assistant.approval.deny: 拒絕
 assistant.approval.denyReason: 拒絕原因
 assistant.approval.denyReasonPlaceholder: 告訴 Hermes 原因（選填）
+assistant.approval.device.allow: 允許
+assistant.approval.device.askBody: 它可以在這裡執行命令、編輯檔案和使用應用程式，仍需經過你平常的命令核准。選擇「不允許」會為該代理關閉此功能；之後可在它的頁面重新開啟。
+assistant.approval.device.askFailed: 無法儲存你的選擇
+assistant.approval.device.askTitle: 允許 {1} 上的 {0} 使用這台電腦嗎？
 assistant.approval.device.badge: 你的電腦
 assistant.approval.device.badgeHint: 此操作在你的電腦上執行，而不是在代理的機器上。
+assistant.approval.device.deny: 不允許
 assistant.approval.gatewayDisconnected: Hermes 閘道未連線
 assistant.approval.jumpToApproval: 需要核准
 assistant.approval.moreOptions: 更多核准選項
@@ -188,6 +193,7 @@ assistant.themePicker.noPick: 未選擇
 assistant.themePicker.themeAccent: 主題預設
 assistant.thread.attachingFile: 正在附加…
 assistant.thread.branchNewChat: 在新聊天中分支
+assistant.thread.cancelReply: 取消回覆
 assistant.thread.contentRefusedNotice: 此訊息被模型的安全篩選器拒絕 — 請改用其他問題重試。
 assistant.thread.continuingWithModel: 正在使用 {0} 繼續
 assistant.thread.copy: 複製
@@ -335,6 +341,9 @@ assistant.thread.readAloud: 朗讀
 assistant.thread.readAloudFailed: 朗讀失敗
 assistant.thread.readAloudFullResponseHint: 按住 Shift 點擊：朗讀完整回覆
 assistant.thread.refresh: 重新整理
+assistant.thread.reply: 回覆
+assistant.thread.replyTargetUser: 你
+assistant.thread.replyingTo: 正在回覆 {0}
 assistant.thread.restoreBody: 此提示之後的所有訊息將從對話中移除，並從此處重新執行該提示。
 assistant.thread.restoreCheckpoint: 還原檢查點
 assistant.thread.restoreConfirm: 還原並重新執行
@@ -1424,13 +1433,15 @@ desktop.sessionExported: 工作階段已匯出
 desktop.sessionOpenFailed: 無法開啟此工作階段
 desktop.sessionOwnerConflictBody: 已開啟另一個具有相同 ID 的聊天。請先關閉它，或在新視窗中開啟此聊天。
 desktop.sessionOwnerConflictTitle: 無法開啟此聊天
+desktop.sessionReconnectFailed: 無法重新連線至此工作階段
 desktop.sessionUnavailable: 工作階段不可用
 desktop.setProfileFailed: 設定設定檔失敗
 desktop.skillCommandsAvailable: '{0} 個技能指令可用。'
-desktop.slashCommandIgnoredBody: 斜線指令不能與附件同時使用。請移除附件或單獨傳送指令。
-desktop.slashCommandIgnoredTitle: 指令未傳送
+desktop.slashCommandIgnoredBody: 此指令未傳送附件。附件仍在輸入框中。
+desktop.slashCommandIgnoredTitle: 附件未傳送
 desktop.steerAttachmentsIgnoredBody: 引導訊息無法攜帶附件；請使用 /queue，或在本輪結束後傳送。
 desktop.stopFailed: 停止失敗
+desktop.stopHoldNotStored: 已停止，但無法儲存佇列的暫停狀態：重新啟動 Hermes 將執行佇列中的訊息。
 desktop.stopRetry: 重試
 desktop.sttCheckFailed: 無法確認此代理是否已啟用語音轉文字。請再試一次。
 desktop.sttDisabled: 設定中已停用語音轉文字。
@@ -3039,6 +3050,7 @@ redesign.catalog.desktop.sessionBusy: 對話忙碌中
 redesign.catalog.desktop.sessionExportFailed: 無法匯出對話
 redesign.catalog.desktop.sessionExported: 對話已匯出
 redesign.catalog.desktop.sessionOpenFailed: 無法開啟此對話
+redesign.catalog.desktop.sessionReconnectFailed: 無法重新連線至此對話
 redesign.catalog.desktop.sessionUnavailable: 對話不可用
 redesign.catalog.desktop.setProfileFailed: 無法切換智慧體
 redesign.catalog.desktop.unknownProfile: 未知智慧體
@@ -4527,6 +4539,8 @@ settings.appearance.chatTextScaleDesc: 相對於介面縮放調整對話文字�
 settings.appearance.chatTextScaleTitle: 聊天文字大小
 settings.appearance.colorMode: 色彩模式
 settings.appearance.colorModeDesc: 選擇固定模式，或讓 Hermes 跟隨系統設定。
+settings.appearance.composerAutopredictDesc: 輸入時以內聯幽靈文字顯示來自歷史提示的補全與下一則訊息建議。
+settings.appearance.composerAutopredictTitle: 輸入框自動預測
 settings.appearance.composerPopoutDesc: 允許將輸入框拖出底部停靠區。關閉時，輸入框停靠在底部。
 settings.appearance.composerPopoutTitle: 懸浮輸入框
 settings.appearance.edgeHoverRevealDesc: 將指標移到視窗邊緣時會滑出隱藏的側邊欄或檔案面板。關閉後，只有使用切換按鈕或快速鍵才會開啟。
@@ -4657,12 +4671,30 @@ settings.appearance.userBubbleDesc: 你自己的訊息有多透明。0 為不透
 settings.appearance.userBubbleTitle: 訊息氣泡
 settings.appearance.vibeHeartsDesc: 當你說謝謝、愛你、good bot 或送出愛心時飄出的愛心。與上方的訊息回應是兩回事。
 settings.appearance.vibeHeartsTitle: 心情愛心
+settings.backup.agentsTitle: 要複製的代理
+settings.backup.allowAccess: 允許存取你的 Hermes Cloud 機器
+settings.backup.allowAccessHelp: 你已登入 Nous Portal。允許此 Hermes 開啟你的 Hermes Cloud 機器一次，它們就會顯示在這裡。
+settings.backup.allowAccessTitle: 允許存取你的 Hermes Cloud 機器
 settings.backup.backupSaved: 已儲存。
 settings.backup.cancel: 取消
+settings.backup.collision: '{0} 上已有名為 {1} 的代理。請為這個代理選一個新名稱。'
+settings.backup.copyAgents: 將 {0} 個代理複製到 {1}
+settings.backup.doneAgents: '{0} 個代理現已在 {1} 上，與原有的代理並列。'
 settings.backup.down: 離線
+settings.backup.duplicateName: 這裡的另一個代理已經使用這個名稱。
+settings.backup.invalidName: 請使用小寫字母、數字、- 和 _（不能是「default」）。
+settings.backup.machinesNotListed: 暫時無法列出你的雲端機器。
+settings.backup.newAgentTitle: 新的雲端機器
+settings.backup.notAdded: 未新增：{0}。{1}
 settings.backup.openAgent: 開啟智慧體
 settings.backup.openPortal: 開啟入口網站
 settings.backup.openProviders: 開啟提供方
+settings.backup.pitchPoints.0: 永遠在線：即使這台電腦休眠或關機，你的代理也會繼續工作、回覆並執行例行工作。
+settings.backup.pitchPoints.1: 行動 App 中無縫使用：在手機上與同樣的代理聊天，歷史紀錄一併保留。
+settings.backup.pitchPoints.2: 到處都是同一批代理：桌面版、網頁和行動裝置都連到同一個地方。
+settings.backup.pitchPoints.3: 你的電腦維持原樣：這只是複製你的代理，不會把它們移走。
+settings.backup.pitchTitle: 為什麼移到 Hermes Cloud？
+settings.backup.renameLabel: '{0} 的新名稱'
 settings.backup.replaces.0: 記憶
 settings.backup.replaces.2: 技能
 settings.backup.replaces.4: 排程工作
@@ -4670,6 +4702,7 @@ settings.backup.replaces.5: 設定
 settings.backup.restoreUnknown: 無法確認還原是否完成。此代理仍被占用。「重新檢查」只會查詢狀態，不會重新啟動還原。
 settings.backup.retry: 重試
 settings.backup.signIn: 登入
+settings.backup.signInsAgain: 請在 {1} 上重新登入 {0}：登入資訊絕不會離開這台電腦。
 settings.backup.sourceChanged: 來源位址已變更或無法驗證。請重新開始，在移轉前確認來源。
 settings.backup.unavailableHere: 此代理無法使用：它的設定儲存在遠端設定中，而不是其機器上的設定檔，而備份與轉移需要複製該檔案。
 settings.backup.undo: 復原
@@ -5256,6 +5289,7 @@ settings.gateway.userDevice.computerUseOn: 電腦操控可用。
 settings.gateway.userDevice.description: 允許這個在另一台機器上執行的代理在這台電腦上執行命令、讀取和編輯檔案以及使用應用程式。每個代理都有各自的設定。Hermes 的命令核准仍然適用。
 settings.gateway.userDevice.failed: 無法變更此設定
 settings.gateway.userDevice.noGitBash: 需要 Git for Windows 才能在此執行命令。請從 git-scm.com 安裝，然後重新啟動 Hermes。
+settings.gateway.userDevice.notAsked: 尚未詢問：該代理第一次想使用這台電腦時，Hermes 會先問你。
 settings.gateway.userDevice.overviewDescription: 在這台電腦上執行命令、編輯檔案和使用應用程式
 settings.gateway.userDevice.section: 你的電腦
 settings.gateway.userDevice.status: '{0} · {1}'
@@ -6479,10 +6513,15 @@ sidebar.projects.copyPath: 複製路徑
 sidebar.projects.create: 建立
 sidebar.projects.createDesc: 為工作區命名並新增一個或多個資料夾。
 sidebar.projects.createFailed: 無法建立專案
+sidebar.projects.createShareAgents: 與代理分享
+sidebar.projects.createShareHint: 選填 — 勾選的代理也會看到此專案。
 sidebar.projects.createTitle: 新增專案
 sidebar.projects.createdInPreviousContext: 專案已在先前的連線或設定檔中建立。請切換回去；IDEA.md 尚未寫入。
 sidebar.projects.defaultIcon: 預設圖示
 sidebar.projects.deleteConfirm: 這會從 Hermes 中移除已儲存的專案。檔案、git 儲存庫和工作樹維持不變。
+sidebar.projects.deleteForAllAgents: 為所有代理刪除
+sidebar.projects.deleteSharedBody: 此專案與多個代理分享。僅從此代理移除，或為所有代理刪除。
+sidebar.projects.deleteSharedTitle: 刪除「{0}」？
 sidebar.projects.enter: 開啟 {0}
 sidebar.projects.foldersLabel: 資料夾
 sidebar.projects.forceRemove: 強制移除
@@ -6516,6 +6555,7 @@ sidebar.projects.noColor: 無顏色
 sidebar.projects.noFolders: 尚未新增資料夾。
 sidebar.projects.primaryBadge: 主要
 sidebar.projects.removeFolder: 移除
+sidebar.projects.removeFromAgent: 從 {0} 移除
 sidebar.projects.removeFromSidebar: 從側邊欄移除
 sidebar.projects.removeWorktree: 移除工作樹
 sidebar.projects.removeWorktreeConfirm: 從 git 中移除（刪除工作樹目錄，但保留分支），或僅從側邊欄隱藏該軌道並將工作樹保留在磁碟上。
@@ -6524,6 +6564,12 @@ sidebar.projects.removeWorktreeFailed: 無法移除工作樹（有未提交的�
 sidebar.projects.renameTitle: 重新命名專案
 sidebar.projects.reveal: 在資料夾中顯示
 sidebar.projects.sectionLabel: 專案
+sidebar.projects.shareAgents: 與代理分享…
+sidebar.projects.shareAgentsHint: 選擇這台電腦上可以看到此專案的代理。
+sidebar.projects.shareAgentsRequired: 至少保留一個代理連結。
+sidebar.projects.shareAgentsSave: 儲存
+sidebar.projects.shareAgentsTitle: 分享「{0}」
+sidebar.projects.sharedWith: 已與 {0} 分享
 sidebar.projects.showAllCount: 顯示全部 {0} 個工作階段
 sidebar.projects.showAllSessions: 顯示所有工作階段
 sidebar.projects.staleBackend: 請更新 Hermes 後端以建立專案——目前後端比桌面應用舊（設定 → 更新 → 後端）。

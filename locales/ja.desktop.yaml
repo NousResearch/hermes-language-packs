@@ -104,8 +104,13 @@ assistant.approval.command: コマンド
 assistant.approval.deny: 拒否
 assistant.approval.denyReason: 拒否の理由
 assistant.approval.denyReasonPlaceholder: Hermes に理由を伝える（任意）
+assistant.approval.device.allow: 許可
+assistant.approval.device.askBody: このエージェントは、通常のコマンド承認を経て、ここでコマンドの実行、ファイルの編集、アプリの操作ができます。「許可しない」を選ぶとこのエージェントではオフになります。エージェントのページから再びオンにできます。
+assistant.approval.device.askFailed: 回答を保存できませんでした
+assistant.approval.device.askTitle: '{1} の {0} にこのコンピューターの使用を許可しますか？'
 assistant.approval.device.badge: あなたのコンピューター
 assistant.approval.device.badgeHint: エージェントのマシンではなく、あなたのコンピューターで実行されました。
+assistant.approval.device.deny: 許可しない
 assistant.approval.gatewayDisconnected: Hermes ゲートウェイが接続されていません
 assistant.approval.jumpToApproval: 承認が必要
 assistant.approval.moreOptions: その他の承認オプション
@@ -189,6 +194,7 @@ assistant.themePicker.noPick: 選択なし
 assistant.themePicker.themeAccent: テーマの既定
 assistant.thread.attachingFile: 添付中…
 assistant.thread.branchNewChat: 新しいチャットでブランチ
+assistant.thread.cancelReply: 返信をキャンセル
 assistant.thread.contentRefusedNotice: このメッセージはモデルの安全フィルターによって拒否されました。別の内容でお試しください。
 assistant.thread.continuingWithModel: '{0} で継続中'
 assistant.thread.copy: コピー
@@ -336,6 +342,9 @@ assistant.thread.readAloud: 読み上げ
 assistant.thread.readAloudFailed: 読み上げに失敗しました
 assistant.thread.readAloudFullResponseHint: 'Shiftを押しながらクリック: 回答全体を読み上げ'
 assistant.thread.refresh: 更新
+assistant.thread.reply: 返信
+assistant.thread.replyTargetUser: あなた
+assistant.thread.replyingTo: '{0}への返信'
 assistant.thread.restoreBody: このプロンプト以降のメッセージは会話から削除され、ここからプロンプトが再実行されます。
 assistant.thread.restoreCheckpoint: チェックポイントを復元
 assistant.thread.restoreConfirm: 復元して再実行
@@ -1423,13 +1432,15 @@ desktop.sessionExported: セッションをエクスポートしました
 desktop.sessionOpenFailed: このセッションを開けませんでした
 desktop.sessionOwnerConflictBody: 同じ ID の別のチャットがすでに開いています。先にそれを閉じるか、このチャットを新しいウィンドウで開いてください。
 desktop.sessionOwnerConflictTitle: このチャットを開けませんでした
+desktop.sessionReconnectFailed: このセッションに再接続できませんでした
 desktop.sessionUnavailable: セッションが利用できません
 desktop.setProfileFailed: プロファイルの設定に失敗しました
 desktop.skillCommandsAvailable: '{0} 件のスキルコマンドが利用可能です。'
-desktop.slashCommandIgnoredBody: スラッシュコマンドと添付ファイルを同時に使用することはできません。添付ファイルを削除するか、コマンドを別途送信してください。
-desktop.slashCommandIgnoredTitle: コマンドが送信されませんでした
+desktop.slashCommandIgnoredBody: このコマンドでは添付ファイルは送信されませんでした。入力欄に残っています。
+desktop.slashCommandIgnoredTitle: 添付ファイルは未送信です
 desktop.steerAttachmentsIgnoredBody: ステアには添付ファイルを含められません。/queue を使うか、ターン終了後に送信してください。
 desktop.stopFailed: 停止に失敗しました
+desktop.stopHoldNotStored: 停止しましたが、キューの一時停止を保存できませんでした。Hermes を再起動すると、キュー内のメッセージが実行されます。
 desktop.stopRetry: 再試行
 desktop.sttCheckFailed: このエージェントで音声認識が有効か確認できませんでした。もう一度お試しください。
 desktop.sttDisabled: 音声認識は設定で無効になっています。
@@ -3005,6 +3016,7 @@ redesign.catalog.desktop.sessionBusy: チャットが使用中
 redesign.catalog.desktop.sessionExportFailed: チャットをエクスポートできませんでした
 redesign.catalog.desktop.sessionExported: チャットをエクスポートしました
 redesign.catalog.desktop.sessionOpenFailed: このチャットを開けませんでした
+redesign.catalog.desktop.sessionReconnectFailed: このチャットに再接続できませんでした
 redesign.catalog.desktop.sessionUnavailable: チャットが利用できません
 redesign.catalog.desktop.setProfileFailed: エージェントの設定に失敗しました
 redesign.catalog.desktop.unknownProfile: 不明なエージェント
@@ -4384,6 +4396,8 @@ settings.appearance.chatTextScaleDesc: UI スケールを基準に、会話と�
 settings.appearance.chatTextScaleTitle: チャットの文字サイズ
 settings.appearance.colorMode: カラーモード
 settings.appearance.colorModeDesc: 固定モードを選ぶか、Hermes をシステム設定に合わせます。
+settings.appearance.composerAutopredictDesc: 入力中に、過去のプロンプトからの続きと次のメッセージの候補をゴーストテキストで表示します。
+settings.appearance.composerAutopredictTitle: 入力欄の自動予測
 settings.appearance.composerPopoutDesc: 入力欄をドックからドラッグして外せるようにします。オフの間は画面下部にドッキングされたままです。
 settings.appearance.composerPopoutTitle: フローティング入力欄
 settings.appearance.edgeHoverRevealDesc: ウィンドウの端にポインターを合わせると、非表示のサイドバーやファイルペインがスライド表示されます。オフにすると、切り替えボタンやショートカットを使うまで開きません。
@@ -4513,11 +4527,29 @@ settings.appearance.userBubbleDesc: 自分のメッセージの透け具合。0 
 settings.appearance.userBubbleTitle: メッセージの吹き出し
 settings.appearance.vibeHeartsDesc: ありがとう・愛してる・good bot・ハート絵文字のときに浮かぶハート。上のメッセージリアクションとは別です。
 settings.appearance.vibeHeartsTitle: バイブハート
+settings.backup.agentsTitle: コピーするエージェント
+settings.backup.allowAccess: Hermes Cloud マシンへのアクセスを許可
+settings.backup.allowAccessHelp: Nous Portal にはサインイン済みです。この Hermes が Hermes Cloud マシンを開くことを一度許可すると、ここに表示されます。
+settings.backup.allowAccessTitle: Hermes Cloud マシンへのアクセスを許可
 settings.backup.backupSaved: 保存しました。
 settings.backup.cancel: キャンセル
+settings.backup.collision: '{0} にはすでに {1} という名前のエージェントがあります。このエージェントの新しい名前を選んでください。'
+settings.backup.copyAgents: '{0} 件のエージェントを {1} にコピー'
+settings.backup.doneAgents: '{0} 件のエージェントが、既存のエージェントと並んで {1} に追加されました。'
 settings.backup.down: オフライン
+settings.backup.duplicateName: ここにある別のエージェントがすでにこの名前になっています。
+settings.backup.invalidName: 小文字、数字、- と _ を使ってください（「default」は不可）。
+settings.backup.machinesNotListed: クラウドマシンの一覧をまだ取得できません。
+settings.backup.newAgentTitle: 新しいクラウドマシン
+settings.backup.notAdded: 追加されませんでした：{0}。{1}
 settings.backup.openAgent: エージェントを開く
 settings.backup.openProviders: プロバイダーを開く
+settings.backup.pitchPoints.0: 常に稼働：このコンピューターがスリープ中や電源オフでも、エージェントは作業し、返信し、ルーチンを実行し続けます。
+settings.backup.pitchPoints.1: モバイルアプリでもシームレス：スマホから、履歴も含めて同じエージェントとチャットできます。
+settings.backup.pitchPoints.2: どこでも同じエージェント：デスクトップ、Web、モバイルがすべて同じ場所につながります。
+settings.backup.pitchPoints.3: このコンピューターはそのまま：エージェントをコピーするだけで、ここから移動はしません。
+settings.backup.pitchTitle: Hermes Cloud に移す理由
+settings.backup.renameLabel: '{0} の新しい名前'
 settings.backup.replaces.0: メモリ
 settings.backup.replaces.2: スキル
 settings.backup.replaces.4: スケジュール済みジョブ
@@ -4525,6 +4557,7 @@ settings.backup.replaces.5: 設定
 settings.backup.restoreUnknown: 復元が完了したか確認できませんでした。エージェントは引き続き予約されています。「再確認」では復元を再開せず、状態のみを確認します。
 settings.backup.retry: 再試行
 settings.backup.signIn: サインイン
+settings.backup.signInsAgain: '{1} で {0} に再度サインインしてください。サインイン情報はこのコンピューターから出ません。'
 settings.backup.sourceChanged: 転送元のアドレスが変更されたか、確認できませんでした。最初からやり直して、転送前に転送元を確認してください。
 settings.backup.unavailableHere: このエージェントでは使用できません。設定はマシン上の設定ファイルではなくリモート構成に保存されており、バックアップと転送はそのファイルをコピーするためです。
 settings.backup.undo: 元に戻す
@@ -4945,6 +4978,7 @@ settings.gateway.userDevice.computerUseOn: コンピューター操作を利用�
 settings.gateway.userDevice.description: 別のマシンで動くこのエージェントが、このコンピューターでコマンドの実行、ファイルの読み取りと編集、アプリの操作を行えるようにします。設定はエージェントごとです。Hermes のコマンド承認は引き続き適用されます。
 settings.gateway.userDevice.failed: この設定を変更できませんでした
 settings.gateway.userDevice.noGitBash: ここでコマンドを実行するには Git for Windows が必要です。git-scm.com からインストールし、Hermes を再起動してください。
+settings.gateway.userDevice.notAsked: '未確認: このエージェントが初めてこのコンピューターを使おうとしたときに確認します。'
 settings.gateway.userDevice.overviewDescription: このコンピューターでコマンドの実行、ファイルの編集、アプリの操作
 settings.gateway.userDevice.section: あなたのコンピューター
 settings.gateway.userDevice.status: '{0} · {1}'
@@ -6168,10 +6202,15 @@ sidebar.projects.copyPath: パスをコピー
 sidebar.projects.create: 作成
 sidebar.projects.createDesc: ワークスペースに名前を付け、1つ以上のフォルダを追加します。
 sidebar.projects.createFailed: プロジェクトを作成できませんでした
+sidebar.projects.createShareAgents: エージェントと共有
+sidebar.projects.createShareHint: 任意 — チェックしたエージェントもこのプロジェクトを表示します。
 sidebar.projects.createTitle: 新規プロジェクト
 sidebar.projects.createdInPreviousContext: プロジェクトは以前の接続またはプロファイルで作成されました。そこに戻ってください。IDEA.md は書き込まれていません。
 sidebar.projects.defaultIcon: デフォルトのアイコン
 sidebar.projects.deleteConfirm: Hermes から保存済みプロジェクトを削除します。ファイル・git リポジトリ・ワークツリーはそのまま残ります。
+sidebar.projects.deleteForAllAgents: すべてのエージェントから削除
+sidebar.projects.deleteSharedBody: このプロジェクトは複数のエージェントと共有されています。このエージェントからのみ外すか、すべてのエージェントから削除してください。
+sidebar.projects.deleteSharedTitle: 「{0}」を削除しますか？
 sidebar.projects.enter: '{0} を開く'
 sidebar.projects.foldersLabel: フォルダ
 sidebar.projects.forceRemove: 強制削除
@@ -6205,6 +6244,7 @@ sidebar.projects.noColor: 色なし
 sidebar.projects.noFolders: まだフォルダがありません。
 sidebar.projects.primaryBadge: メイン
 sidebar.projects.removeFolder: 削除
+sidebar.projects.removeFromAgent: '{0} から外す'
 sidebar.projects.removeFromSidebar: サイドバーから削除
 sidebar.projects.removeWorktree: ワークツリーを削除
 sidebar.projects.removeWorktreeConfirm: git から削除（ワークツリーのディレクトリを削除しますが、ブランチは残ります）するか、サイドバーからレーンを隠してワークツリーをディスク上に残します。
@@ -6213,6 +6253,12 @@ sidebar.projects.removeWorktreeFailed: ワークツリーを削除できませ�
 sidebar.projects.renameTitle: プロジェクト名を変更
 sidebar.projects.reveal: フォルダで表示
 sidebar.projects.sectionLabel: プロジェクト
+sidebar.projects.shareAgents: エージェントと共有…
+sidebar.projects.shareAgentsHint: このマシンのどのエージェントがこのプロジェクトを表示できるか選択してください。
+sidebar.projects.shareAgentsRequired: 少なくとも1つのエージェントを接続したままにしてください。
+sidebar.projects.shareAgentsSave: 保存
+sidebar.projects.shareAgentsTitle: 「{0}」を共有
+sidebar.projects.sharedWith: '{0} と共有中'
 sidebar.projects.showAllCount: '{0} 件のセッションをすべて表示'
 sidebar.projects.showAllSessions: すべてのセッションを表示
 sidebar.projects.staleBackend: プロジェクトを作成するには Hermes バックエンドを更新してください。バックエンドがこのデスクトップアプリより古いです（設定 → 更新 → バックエンド）。
