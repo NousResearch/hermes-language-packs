@@ -28,7 +28,8 @@ import yaml
 from checks import check
 from extract_english import english, resolve
 from llm import chat_json
-from packs import REDESIGN_CATALOG, SURFACES, english_hash, load_pack, load_state, overlay_source, save_pack, save_state
+from packs import (CASE_SOURCES, REDESIGN_CATALOG, SURFACES, case_parts, case_source, english_hash, load_pack, load_state,
+                   overlay_source, save_pack, save_state)
 
 ROOT = Path(__file__).resolve().parent.parent  # tools/language-packs
 PACK = ROOT.parent.parent  # the plugin: locales/ + state/
@@ -121,6 +122,12 @@ def sync_language(lang: str, config: dict, head: dict[str, dict[str, str]], base
     def obsolete(surface: str, key: str) -> bool:
         if key in head[surface]:
             return False
+        if surface == "desktop" and case_parts(key):
+            # A case line follows its function's English; it is never translated, only kept or dropped.
+            now, then = case_source(head[surface], head[CASE_SOURCES], key), case_source(base[surface], base[CASE_SOURCES], key)
+            if now is None:
+                return True
+            return then is not None and then != now and english_hash(now) != humans.get(f"{surface}:{key}")
         if surface == "desktop" and key.startswith(REDESIGN_CATALOG) and key not in base[surface]:
             # Locale-only redesign wording follows the English of the catalog key under it.
             now, then = overlay_source(head[surface], key), overlay_source(base[surface], key)
@@ -128,6 +135,12 @@ def sync_language(lang: str, config: dict, head: dict[str, dict[str, str]], base
                 return then is not None
             return then is not None and then != now and english_hash(now) != humans.get(f"{surface}:{key}")
         return surface not in ("desktop", "web") or key in base[surface]
+
+    # Case lines follow their function's English fingerprint. Without fingerprints (a broken or
+    # older extraction) every one would look obsolete: refuse rather than drop them all.
+    held = [k for k in packs["desktop"] if case_parts(k)]
+    if held and not (head.get(CASE_SOURCES) and base.get(CASE_SOURCES)):
+        raise RuntimeError(f"{lang}: no Desktop function fingerprints; refusing to judge {len(held)} case lines")
 
     # Deleted English keys leave the pack.
     for surface in SURFACES:
@@ -259,6 +272,12 @@ def _summary(base: str, head: str, results: dict, total: dict, cost: float) -> s
              "| language | translated | reused | deleted | left in English | judge refusals |", "|---|---|---|---|---|---|"]
     for lang, r in results.items():
         lines.append(f"| {lang} | {len(r.translated)} | {len(r.reused)} | {len(r.deleted)} | {len(r.skipped)} | {r.judge_failures} |")
+    dropped = sorted({(lang, case_parts(sid.split(":", 1)[1])[0]) for lang, r in results.items() for sid in r.deleted
+                      if sid.startswith("desktop:") and case_parts(sid.split(":", 1)[1])})
+    if dropped:
+        lines += ["", f"Desktop plural/conditional cases removed because their English changed ({len(dropped)} functions; "
+                  "they show English until re-exported or fixed by hand):",
+                  *[f"- `{lang}` `{key}`" for lang, key in dropped[:40]]]
     left = [f"- `{lang}` `{sid}`: {why[:100]}" for lang, r in results.items() for sid, why in r.skipped.items()]
     if left:
         lines += ["", "Left in English (will be retried on the next run):", *left[:40]]

@@ -1,6 +1,6 @@
 import pytest
 
-from checks import check
+from checks import check, check_case
 
 
 @pytest.mark.parametrize("english,translation", [
@@ -33,3 +33,32 @@ def test_accepts(english, translation):
 def test_refuses(english, translation, fragment):
     problems = check(english, translation)
     assert problems and any(fragment in p for p in problems), problems
+
+
+FUNCTION = '{"arity": 2, "rows": []}'
+
+
+@pytest.mark.parametrize("key,text", [
+    ("k#*", "{0} Dateien in {1}"),
+    ("k#0:one", "1 Datei"),
+    ("k#0=0&1:none", "Keine Dateien"),
+    ("k#1:few&0:other", "{1}"),
+])
+def test_case_lines_accepted(key, text):
+    assert check_case(FUNCTION, key, text) == []
+
+
+@pytest.mark.parametrize("source,key,text,fragment", [
+    (FUNCTION, "k#٣=1", "x", "unknown case"),
+    (FUNCTION, "k#*", "{٣}", "positional"),
+    (FUNCTION, "k#*", "{name}", "positional"),
+    (FUNCTION, "k#0>1", "x", "unknown case"),
+    (FUNCTION, "k#0:plural", "x", "unknown case"),
+    (FUNCTION, "k#2:one", "x", "out of range"),
+    (FUNCTION, "k#*", "{2} x", "out of range"),
+    ("{0} files", "k#0:one&1:none", "x", "out of range"),   # a template's arguments are the ones it names
+    (FUNCTION, "k#*", "  ", "empty"),
+    (FUNCTION, "k", "x", "not a case line"),
+])
+def test_case_lines_refused(source, key, text, fragment):
+    assert any(fragment in problem for problem in check_case(source, key, text))

@@ -8,6 +8,9 @@ desktop: every key a ``<lang>.desktop.yaml`` pack can carry, in the three layers
          English wording, ``i18n/redesign/en.ts``) and ``redesign.<namespace>.<key>`` (the English of
          every redesign copy module in ``i18n/redesign-copy-keys.ts``). Only pure-template functions
          are kept, as ``{0}``/``{1}`` text (the rule ``scripts/export_desktop.mts`` writes by).
+desktop_cases: every other Desktop function, by the same key, as a fingerprint of what it renders
+         (``{"arity": n, "rows": [...]}``). A pack's ``<key>#<case>`` lines follow it: nothing is
+         translated from it; it only tells the sync when the English under those lines changed.
 web:     ``web/src/i18n/en.ts``, arrays left out.
 
 The copy modules import the whole Desktop app, so the archive carries ``apps/desktop/src`` and
@@ -70,12 +73,40 @@ function template(fn: (...a: unknown[]) => unknown): null | string {
   }
 }
 
+// What a function that is no template renders, one argument at a time: the fingerprint a pack's
+// `<key>#<case>` lines follow. It changes exactly when the English wording or its conditions do.
+const SIGNATURE_PROBES = [0, 1, 2, 3, 5, 11, 21, 22, 101, 1001, '', 'Ab Cd', null, undefined, true, false]
+function signature(fn: (...a: unknown[]) => unknown): string {
+  const arity = Math.max(fn.length, 1)
+  const rows: unknown[] = []
+  function record(args: unknown[]) {
+    let out: unknown
+    try { out = fn(...args) } catch { out = 'throws' }
+    rows.push(typeof out === 'string' ? out : typeof out)
+  }
+  for (let i = 0; i < arity; i++) {
+    for (const probe of SIGNATURE_PROBES) {
+      const args = Array.from({ length: arity }, (_, j) => (j === i ? probe : `{${j}}`))
+      record(args)
+      // Some count messages change wording only when another argument is absent.
+      if (typeof probe !== 'number') continue
+      for (let j = 0; j < arity; j++) {
+        if (j === i) continue
+        for (const missing of [null, undefined]) record(args.map((a, k) => k === j ? missing : a))
+      }
+    }
+  }
+  return JSON.stringify({ arity, rows })
+}
+
+const cases: Record<string, string> = {}
 function flat(tree: unknown, prefix = '', out: Record<string, string> = {}): Record<string, string> {
   if (Array.isArray(tree)) tree.forEach((v, i) => flat(v, `${prefix}${i}.`, out))
   else if (isTree(tree)) for (const [k, v] of Object.entries(tree)) flat(v, `${prefix}${k}.`, out)
   else {
     const text = typeof tree === 'string' ? tree : typeof tree === 'function' ? template(tree as never) : null
     if (text !== null) out[prefix.slice(0, -1)] = text
+    else if (typeof tree === 'function') cases[prefix.slice(0, -1)] = signature(tree as never)
   }
   return out
 }
@@ -83,7 +114,8 @@ function flat(tree: unknown, prefix = '', out: Record<string, string> = {}): Rec
 const eligible = flat(desktop)
 flat(enRedesign, 'redesign.catalog.', eligible)
 for (const mod of REDESIGN_COPY_MODULES) flat(mod.english, `redesign.${mod.namespace}.`, eligible)
-writeFileSync('english.json', JSON.stringify({desktop: eligible, web: flat(JSON.parse(JSON.stringify(web, (_, v) => Array.isArray(v) ? undefined : v))), tui: out}))
+const desktopCases = { ...cases }
+writeFileSync('english.json', JSON.stringify({desktop: eligible, desktop_cases: desktopCases, web: flat(JSON.parse(JSON.stringify(web, (_, v) => Array.isArray(v) ? undefined : v))), tui: out}))
 """
 
 # `import x, { a, b as c } from 'pkg'`, `export { a } from 'pkg'`, `import 'pkg'`, `import('pkg')`.
@@ -166,6 +198,7 @@ def english(core: Path, sha: str) -> dict[str, dict[str, str]]:
         if result.returncode:
             raise RuntimeError(f"TS English extraction failed at {sha[:10]}: {result.stderr[-800:]}")
         catalogs = json.loads((root / "english.json").read_text(encoding="utf-8"))
-    if not all(catalogs[key] for key in ("tui", "desktop", "web")) or not core_en:
+    # An empty `desktop_cases` would read as "every Desktop function is gone" and drop every case line.
+    if not all(catalogs[key] for key in ("tui", "desktop", "desktop_cases", "web")) or not core_en:
         raise ValueError("Empty English catalog; refusing sync")
     return {"core": core_en, **catalogs}

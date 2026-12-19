@@ -4,6 +4,8 @@ agents.ageHours: hace {0}h
 agents.ageMinutes: hace {0}m
 agents.ageNow: ahora
 agents.ageSeconds: hace {0}s
+agents.agentsCount#*: '{0} agentes'
+agents.agentsCount#0:one: 1 agente
 agents.close: Cerrar agentes
 agents.delegation: Delegación {0}
 agents.done: Listo
@@ -28,10 +30,14 @@ agents.streaming: Transmitiendo
 agents.subtitle: Actividad de subagentes en vivo para el turno actual.
 agents.title: Árbol de generación
 agents.tokens: '{0} tok'
+agents.toolsCount#*: '{0} herramientas'
+agents.toolsCount#0:one: 1 herramienta
 agents.transcriptTruncated: Mostrando los últimos 16 KiB
 agents.transcriptUnavailable: Transcripción en vivo no disponible
 agents.updatedAgo: actualizado {0}
 agents.waitingActivity: Esperando actividad
+agents.workers#*: '{0} trabajadores'
+agents.workers#0:one: 1 trabajador
 agents.workersActive: '{0} activos'
 appTour.capabilities.title: Capacidades
 appTour.messaging.title: Mensajería
@@ -185,6 +191,8 @@ assistant.mcpSetup.removeAction: Eliminar
 assistant.mcpSetup.removeTitle: Eliminar servidores MCP
 assistant.mcpSetup.removed: '{0} eliminado'
 assistant.mcpSetup.sendFailed: No se pudo enviar la respuesta de configuración MCP
+assistant.mcpSetup.toolCount#*: '{0} herramientas'
+assistant.mcpSetup.toolCount#0:one: 1 herramienta
 assistant.mcpSetup.updateAction: Actualizar
 assistant.mcpSetup.updateTitle: Actualizar servidores MCP
 assistant.mcpSetup.updated: '{0} actualizado'
@@ -226,9 +234,13 @@ assistant.thread.errorCodes.billing.body: Añade créditos para seguir usando mo
 assistant.thread.errorCodes.billing.title: Sin créditos en {0}
 assistant.thread.errorCodes.content_policy_blocked.body: El filtro de seguridad de {0} lo rechazó. Edita el mensaje y vuelve a enviarlo.
 assistant.thread.errorCodes.content_policy_blocked.title: '{0} rechazó este mensaje'
+assistant.thread.errorCodes.context_overflow.body#*: La conversación ya no cabe en la ventana de contexto de {1}. Comprímela para continuar.
+assistant.thread.errorCodes.context_overflow.body#1:none: La conversación ya no cabe en la ventana de contexto de el modelo. Comprímela para continuar.
 assistant.thread.errorCodes.context_overflow.title: Este chat es demasiado largo
 assistant.thread.errorCodes.cron_session_read_only.body: Solo ejecuta esa tarea, así que tu mensaje no se ejecutó. Empieza un chat nuevo para enviarlo.
 assistant.thread.errorCodes.cron_session_read_only.title: Este chat pertenece a una tarea programada
+assistant.thread.errorCodes.data_policy_denied.body#*: Este chat contiene un resultado de una app conectada. {1} en {0} puede entrenarse con tus datos, así que Hermes no lo envió. Elige un modelo que no lo haga o empieza un chat nuevo.
+assistant.thread.errorCodes.data_policy_denied.body#1:none: Este chat contiene un resultado de una app conectada. Este modelo en {0} puede entrenarse con tus datos, así que Hermes no lo envió. Elige un modelo que no lo haga o empieza un chat nuevo.
 assistant.thread.errorCodes.data_policy_denied.title: Este chat necesita un modelo que no se entrene con tus datos
 assistant.thread.errorCodes.disk_full.body: Hermes no pudo guardar esta conversación. Libera espacio y reinténtalo.
 assistant.thread.errorCodes.disk_full.title: Tu disco está lleno
@@ -259,6 +271,10 @@ assistant.thread.errorCodes.local_runtime_unavailable.bodyNoRetry: El servidor d
 assistant.thread.errorCodes.local_runtime_unavailable.title: No se puede acceder al servidor de modelos local
 assistant.thread.errorCodes.loop_error.body: Algo salió mal al procesar la respuesta. Reinténtalo; si vuelve a ocurrir, envía un diagnóstico desde los detalles.
 assistant.thread.errorCodes.loop_error.title: Hermes no pudo terminar este paso
+assistant.thread.errorCodes.model_not_found.body#*: '{0} no ofrece {1} en tu cuenta. Elige otro modelo.'
+assistant.thread.errorCodes.model_not_found.body#1:none: '{0} no ofrece este modelo en tu cuenta. Elige otro modelo.'
+assistant.thread.errorCodes.model_not_found.title#*: '{1} no está disponible'
+assistant.thread.errorCodes.model_not_found.title#1:none: Este modelo no está disponible
 assistant.thread.errorCodes.no_reply.body: Hermes terminó este turno, pero no llegó ninguna respuesta a esta ventana. Reinténtalo para enviarla de nuevo.
 assistant.thread.errorCodes.no_reply.title: La respuesta no llegó
 assistant.thread.errorCodes.overloaded.body: '{0} está sobrecargado y no pudo atender esta solicitud. Reinténtalo en un momento.'
@@ -266,6 +282,8 @@ assistant.thread.errorCodes.overloaded.title: '{0} está ocupado ahora mismo'
 assistant.thread.errorCodes.payload_too_large.body: La solicitud, con los adjuntos incluidos, supera el límite de tamaño de {0}. Comprime la conversación o quita adjuntos.
 assistant.thread.errorCodes.payload_too_large.title: Este mensaje es demasiado grande
 assistant.thread.errorCodes.provider_policy_blocked.body: Tu configuración de privacidad de {0} excluye todos los endpoints de este modelo. Cámbiala en {0} o elige otro modelo.
+assistant.thread.errorCodes.provider_policy_blocked.title#*: Tu configuración de {0} bloquea {1}
+assistant.thread.errorCodes.provider_policy_blocked.title#1:none: Tu configuración de {0} bloquea este modelo
 assistant.thread.errorCodes.rate_limit.body: Alcanzaste el límite de solicitudes de {0}. Espera un momento y reinténtalo.
 assistant.thread.errorCodes.rate_limit.title: '{0} está ocupado ahora mismo'
 assistant.thread.errorCodes.server_error.body: '{0} devolvió un error del servidor. Reinténtalo en un momento.'
@@ -278,9 +296,15 @@ assistant.thread.errorCodes.stream_drop.body: La conexión se cortó antes de qu
 assistant.thread.errorCodes.stream_drop.title: La respuesta se cortó
 assistant.thread.errorCodes.timeout.body: Hermes no pudo conectar con {0}. Revisa tu conexión y vuelve a intentarlo.
 assistant.thread.errorCodes.timeout.title: Sin conexión con {0}
+assistant.thread.errorCodes.truncated.body#*: '{1} se detuvo antes de terminar su respuesta. Continúa para retomarlo donde se detuvo.'
+assistant.thread.errorCodes.truncated.body#1:none: El modelo se detuvo antes de terminar su respuesta. Continúa para retomarlo donde se detuvo.
 assistant.thread.errorCodes.truncated.title: La respuesta quedó incompleta
 assistant.thread.errorCodes.upstream_blocked.body: Un firewall delante de {0} la rechazó antes de que llegara al modelo. Cambia de proveedor o define un User-Agent personalizado para él.
 assistant.thread.errorCodes.upstream_blocked.title: '{0} bloqueó esta solicitud'
+assistant.thread.errorCodes.upstream_rate_limit.body#*: '{1} tiene un límite de solicitudes en el origen de {0}, no en tu cuenta. Reinténtalo en un momento.'
+assistant.thread.errorCodes.upstream_rate_limit.body#1:none: Este modelo tiene un límite de solicitudes en el origen de {0}, no en tu cuenta. Reinténtalo en un momento.
+assistant.thread.errorCodes.upstream_rate_limit.title#*: '{1} está ocupado ahora mismo'
+assistant.thread.errorCodes.upstream_rate_limit.title#1:none: Este modelo está ocupado ahora mismo
 assistant.thread.errorCodes.usage_window.body: El uso incluido de tu plan está agotado hasta el reinicio. Añade créditos en /billing topup para seguir.
 assistant.thread.errorCodes.usage_window.title: Uso incluido agotado
 assistant.thread.errorCodes.workspace_unavailable.body: La carpeta en la que trabaja este chat se movió o se eliminó, así que tu mensaje no se ejecutó. Vuelve a crear la carpeta o usa «Mover a proyecto» para darle otra al chat, y vuelve a intentarlo.
@@ -340,6 +364,8 @@ assistant.thread.errorStartNewChatLink: Empezar un chat nuevo
 assistant.thread.errorStartNewSession: Iniciar sesión nueva
 assistant.thread.errorSwitchModelFailed: No se pudo cambiar de modelo
 assistant.thread.errorSwitchProvider: Cambiar proveedor
+assistant.thread.errorSwitchToModel#*: Cambiar a {0} ({1})
+assistant.thread.errorSwitchToModel#1:none: Cambiar a {0}
 assistant.thread.errorToastTitle: Hermes no pudo terminar la respuesta
 assistant.thread.errorUpdateApiKey: Actualizar clave API
 assistant.thread.errorUpgradePlan: Mejorar plan
@@ -349,6 +375,8 @@ assistant.thread.expandMessage: Expandir mensaje
 assistant.thread.failedTurnRetry.action: Envíala de nuevo
 assistant.thread.failedTurnRetry.after: " si aún quieres que la lleve a cabo."
 assistant.thread.failedTurnRetry.before: "Tu solicitud no se procesó. "
+assistant.thread.filesChanged#*: '{0} archivos cambiados'
+assistant.thread.filesChanged#0:one: 1 archivo cambiado
 assistant.thread.goForward: Avanzar
 assistant.thread.loadingLocalModel: Cargando {0} en memoria
 assistant.thread.loadingResponse: Hermes está cargando una respuesta
@@ -363,6 +391,7 @@ assistant.thread.readAloudFailed: Falló la lectura en voz alta
 assistant.thread.readAloudFullResponseHint: 'Mayús+clic: leer la respuesta completa'
 assistant.thread.refresh: Actualizar
 assistant.thread.reply: Responder
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: Tú
 assistant.thread.replyingTo: Respondiendo a {0}
 assistant.thread.responseContinuing: Continuando…
@@ -374,6 +403,8 @@ assistant.thread.restoreFromHere: Restaurar punto de control y ejecutar de nuevo
 assistant.thread.restoreNext: Restaurar checkpoint siguiente
 assistant.thread.restorePrevious: Restaurar checkpoint anterior
 assistant.thread.restoreTitle: ¿Restaurar a este punto de control?
+assistant.thread.resumeWhenBackgroundDone#*: Se reanudará cuando terminen las {0} tareas en segundo plano.
+assistant.thread.resumeWhenBackgroundDone#0:one: Se reanudará cuando termine la tarea en segundo plano.
 assistant.thread.reviewChanges: Revisar
 assistant.thread.reviewGroup: '{0} revisiones de automejora'
 assistant.thread.reviewingToolOutput: Revisando resultado de la herramienta
@@ -422,11 +453,15 @@ assistant.tool.copyPath: Copiar ruta
 assistant.tool.copyQuery: Copiar consulta
 assistant.tool.copyResults: Copiar resultados
 assistant.tool.copyUrl: Copiar URL
+assistant.tool.failedCalls#*: '{0} llamadas a herramientas fallaron'
+assistant.tool.failedCalls#0:one: 1 llamada a herramienta falló
 assistant.tool.failedMany: '{0} pasos fallaron'
 assistant.tool.failedOne: 1 paso falló
 assistant.tool.loadFullOutputFailed: No se pudo cargar la salida completa
 assistant.tool.loadingFullOutput: Cargando…
 assistant.tool.memoryWriteNoted: Escritura de memoria anotada
+assistant.tool.notRecordedCalls#*: '{0} llamadas a herramientas más no registradas'
+assistant.tool.notRecordedCalls#0:one: 1 llamada a herramienta más no registrada
 assistant.tool.outputAlt: Salida de herramienta
 assistant.tool.prefixes.browser: Navegador
 assistant.tool.previewSummary: Mostrando vista previa ({0} en total)
@@ -804,6 +839,8 @@ commandCenter.pets.noneAvailable: No hay mascotas disponibles. Elige una de abaj
 commandCenter.pets.placeholder: Buscar mascotas…
 commandCenter.pets.staleBackend: Reinicia Hermes para usar mascotas; el backend es anterior a esta función.
 commandCenter.pets.title: Mascotas
+commandCenter.pets.toggleFailed#*: No se pudo encender la mascota.
+commandCenter.pets.toggleFailed#0:none: No se pudo apagar la mascota.
 commandCenter.pets.turnOff: Desactivar
 commandCenter.pets.turnOn: Activar
 commandCenter.pinSession: Fijar sesión
@@ -833,6 +870,8 @@ commandCenter.settingsFields: Campos de configuración
 commandCenter.sharedGatewayRestartConfirm: Reiniciar todo
 commandCenter.sharedGatewayRestartDescription: 'Todos los bots de este dispositivo se reconectan: {0}'
 commandCenter.sharedGatewayRestartTitle: ¿Reiniciar el gateway compartido?
+commandCenter.sharedGatewayRestarted#*: Gateway compartido reiniciado ({0} bots)
+commandCenter.sharedGatewayRestarted#0:one: Gateway compartido reiniciado (1 bot)
 commandCenter.startInBranch: Nueva conversación en {0}
 commandCenter.statApiCalls: Llamadas API
 commandCenter.statCost: Coste est.
@@ -895,6 +934,8 @@ composer.attachTipSimple: Arrastra archivos o pega ({0})
 composer.attachUrlDesc: Hermes obtendrá la página y la incluirá como contexto para este turno.
 composer.attachUrlTitle: Adjuntar una URL
 composer.attachmentOnly: Turno solo con adjunto
+composer.attachments#*: '{0} adjuntos'
+composer.attachments#0:one: 1 adjunto
 composer.browseAllSessions: Ver todas las sesiones…
 composer.cancelDictation: Cancelar dictado
 composer.changeModel: Cambiar modelo
@@ -1115,6 +1156,8 @@ composer.voiceAccessNextPinned: 'Próxima llamada: no disponible con esta opció
 composer.voiceAccessNextSubscription: 'Próxima llamada: tu plan de {0}'
 composer.voiceAccessNoSubscription: '{0} no tiene opción de inicio de sesión: funciona con tu clave API de {1}.'
 composer.voiceAccessNotSignedIn: 'Sesión de {0}: no conectada'
+composer.voiceAccessNous#*: 'Créditos de Nous: disponibles (cuenta de Nous de pago)'
+composer.voiceAccessNous#0:none: 'Créditos de Nous: no disponibles (requiere una cuenta de Nous de pago)'
 composer.voiceAccessNousOnly: Solo créditos de Nous
 composer.voiceAccessNousRefresh: 'Créditos de Nous: tu sesión de Nous se renovará al empezar una llamada'
 composer.voiceAccessSignedIn: 'Sesión de {0}: conectada'
@@ -1200,6 +1243,8 @@ connectorsPage.accounts.aliasHint: Minúsculas, números y guiones, hasta 32. Po
 connectorsPage.accounts.aliasInvalid: Usa minúsculas, números y guiones, empezando por una letra o un número.
 connectorsPage.accounts.aliasLabel: Nombre de la cuenta
 connectorsPage.accounts.aliasTaken: Ese nombre ya está en uso.
+connectorsPage.accounts.count#*: '{0} cuentas'
+connectorsPage.accounts.count#0:one: 1 cuenta
 connectorsPage.accounts.heading: Cuentas
 connectorsPage.accounts.remove: Quitar
 connectorsPage.accounts.removeBody: Hermes deja de actuar con esta cuenta. Tus otras cuentas siguen conectadas.
@@ -1207,6 +1252,8 @@ connectorsPage.accounts.removeTitle: ¿Quitar la cuenta {1} de {0}?
 connectorsPage.accounts.rename: Cambiar nombre
 connectorsPage.accounts.renameGone: Esa cuenta ya no existe. Se quitó o una reconexión la sustituyó.
 connectorsPage.accounts.renameLabel: Nuevo nombre para {0}
+connectorsPage.accounts.retiredCount#*: '{0} retiradas'
+connectorsPage.accounts.retiredCount#0:one: 1 retirada
 connectorsPage.accounts.status.expired: Acceso caducado
 connectorsPage.accounts.status.failed: No se pudo conectar
 connectorsPage.accounts.status.inactive: Inactiva
@@ -1241,6 +1288,14 @@ connectorsPage.add.title: Conectar con un MCP personalizado
 connectorsPage.add.type: Tipo
 connectorsPage.add.typeHttp: HTTP transmitible
 connectorsPage.add.valuePlaceholder: valor
+connectorsPage.card.fact.tools#*: '{0} herramientas'
+connectorsPage.card.fact.tools#0:one: 1 herramienta
+connectorsPage.card.fact.toolsOff#*: '{0} herramientas desactivadas'
+connectorsPage.card.fact.toolsOff#0:one: 1 herramienta desactivada
+connectorsPage.card.fact.toolsOn#*: '{0} herramientas activadas'
+connectorsPage.card.fact.toolsOn#0:one: 1 herramienta activada
+connectorsPage.card.fact.toolsSomeOn#*: '{0} herramientas, {1} activadas'
+connectorsPage.card.fact.toolsSomeOn#1:one: '{0} herramientas, 1 activada'
 connectorsPage.card.inCatalog: En el catálogo de Hermes
 connectorsPage.card.kindCustom: MCP · Personalizado
 connectorsPage.card.kindManaged: Administrado
@@ -1286,6 +1341,8 @@ connectorsPage.dialog.moreActions: Más acciones
 connectorsPage.dialog.nousLine: Las apps de Nous siguen a tu cuenta, no al perfil.
 connectorsPage.dialog.openPlugins: Abrir la pestaña Plugins
 connectorsPage.dialog.orgLink: Abrir la administración de conectores
+connectorsPage.dialog.orgNote#*: Tu organización desactivó {0} herramientas.
+connectorsPage.dialog.orgNote#0:one: Tu organización desactivó 1 herramienta.
 connectorsPage.dialog.providedByPlugin: Proporcionado por el plugin {0}
 connectorsPage.dialog.removeServerBody: La entrada se quita de mcp.json en este equipo. No se elimina nada más.
 connectorsPage.dialog.removeServerTitle: ¿Quitar {0}?
@@ -1309,6 +1366,8 @@ connectorsPage.page.hostedFailedBody: Los servidores de este equipo no se ven af
 connectorsPage.page.hostedFailedTitle: No se pudo acceder a las apps alojadas.
 connectorsPage.page.loading: Leyendo el catálogo y los servidores de este equipo
 connectorsPage.page.managedUnavailable: Las apps administradas aún no están disponibles para esta cuenta.
+connectorsPage.page.matchesElsewhere#*: '{0} coincidencias más en otros grupos.'
+connectorsPage.page.matchesElsewhere#0:one: 1 coincidencia más en otros grupos.
 connectorsPage.page.noMatchBody: No hay coincidencias. Indica a Hermes tu propio servidor MCP para añadirlo.
 connectorsPage.page.noMatchTitle: No hay apps que coincidan
 connectorsPage.page.refreshFailed: No se actualizó la lista de herramientas.
@@ -1326,13 +1385,32 @@ connectorsPage.segment.connected: Conectados
 connectorsPage.segment.off: Desactivados
 connectorsPage.title: Conectores
 connectorsPage.tools.allToolsSwitch: Activar o desactivar todas las herramientas
+connectorsPage.tools.categorySelect#*: '{0} categorías'
+connectorsPage.tools.categorySelect#0:one: 1 categoría
+connectorsPage.tools.conflictBody#*: Esa persona desactivó {0} herramientas que tienes activadas y dejó activadas {1} herramientas que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0:one: Esa persona desactivó 1 herramienta que tienes activada y dejó activadas {1} herramientas que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0:one&1:one: Esa persona desactivó 1 herramienta que tienes activada y dejó activada 1 herramienta que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0:one&1=0: Esa persona desactivó 1 herramienta que tienes activada. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0=0: Esa persona dejó activadas {1} herramientas que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0=0&1:one: Esa persona dejó activada 1 herramienta que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#0=0&1=0: Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#1:one: Esa persona desactivó {0} herramientas que tienes activadas y dejó activada 1 herramienta que desactivaste. Tus cambios siguen en pantalla; no se escribió nada.
+connectorsPage.tools.conflictBody#1=0: Esa persona desactivó {0} herramientas que tienes activadas. Tus cambios siguen en pantalla; no se escribió nada.
 connectorsPage.tools.conflictReload: Recargar su versión
 connectorsPage.tools.conflictSave: Guardar sobre su versión
 connectorsPage.tools.conflictTitle: Alguien cambió esta regla mientras la editabas.
 connectorsPage.tools.discard: Descartar
 connectorsPage.tools.facetSwitch: Activar o desactivar las herramientas de {0}
+connectorsPage.tools.footerDirty#*: '{0} herramientas desactivadas, {1} reactivadas'
+connectorsPage.tools.footerDirty#0:one: 1 herramienta desactivada, {1} reactivadas
+connectorsPage.tools.footerDirty#0:one&1:one: 1 herramienta desactivada, 1 reactivada
+connectorsPage.tools.footerDirty#0:one&1=0: 1 herramienta desactivada, ninguna reactivadas
+connectorsPage.tools.footerDirty#1:one: '{0} herramientas desactivadas, 1 reactivada'
+connectorsPage.tools.footerDirty#1=0: '{0} herramientas desactivadas, ninguna reactivadas'
 connectorsPage.tools.goneBody: Hermes ya no puede llamarlo. La fila se queda hasta que la quites, así que nada desaparece.
 connectorsPage.tools.goneTitle: '{0} salió del catálogo.'
+connectorsPage.tools.hideDeprecated#*: Ocultar {0} obsoletas
+connectorsPage.tools.hideDeprecated#0:one: Ocultar 1 obsoleta
 connectorsPage.tools.hideDetails: Ocultar qué hace {0}
 connectorsPage.tools.loading: Leyendo la lista de herramientas
 connectorsPage.tools.lockedHint: desactivada por tu organización
@@ -1350,6 +1428,11 @@ connectorsPage.tools.save: Guardar cambios
 connectorsPage.tools.saveFailed: No se guardaron esas reglas de herramientas.
 connectorsPage.tools.saving: Guardando...
 connectorsPage.tools.searchCountPlaceholder: Buscar entre {0} herramientas
+connectorsPage.tools.searchCountPlaceholder#*: Buscar entre {0} herramientas
+connectorsPage.tools.showAllTools#*: Mostrar las {0} herramientas
+connectorsPage.tools.showAllTools#0:one: Mostrar 1 herramienta
+connectorsPage.tools.showDeprecated#*: Mostrar {0} obsoletas
+connectorsPage.tools.showDeprecated#0:one: Mostrar 1 obsoleta
 connectorsPage.tools.showDetails: Mostrar qué hace {0}
 connectorsPage.tools.showSummary: Mostrar resumen
 connectorsPage.tools.signedOutBody: Tus servidores en este equipo no se ven afectados.
@@ -1357,6 +1440,8 @@ connectorsPage.tools.signedOutTitle: Inicia sesión en Nous para leer la lista d
 connectorsPage.tools.staleSignIn: Inicia sesión para leer la lista de herramientas más reciente.
 connectorsPage.tools.summaryAllOn: todas activadas
 connectorsPage.tools.summaryAllTools: Todas las herramientas
+connectorsPage.tools.summaryCount#*: '{0} herramientas'
+connectorsPage.tools.summaryCount#0:one: 1 herramienta
 connectorsPage.tools.summaryOff: desactivadas
 connectorsPage.tools.summaryOther: Otras
 connectorsPage.tools.summaryPreviewTitle: Lo que Hermes podría hacer con {0} cuando lo conectes
@@ -1424,10 +1509,14 @@ cron.control.catchUpHint: Qué hacer con las ejecuciones perdidas mientras Herme
 cron.control.catchUpLabel: Ejecuciones perdidas
 cron.control.failedStop: No se pudo detener la ejecución
 cron.control.finishedFirst: La ejecución terminó antes de detenerse
+cron.control.lastCancelled#*: 'Última ejecución cancelada: {0}'
+cron.control.lastCancelled#0:none: Última ejecución cancelada
 cron.control.nothingToStop: No hay ninguna ejecución en curso
 cron.control.stop: Detener
 cron.control.stopped: Ejecución cancelada
 cron.control.stopping: Deteniendo…
+cron.count#*: '{0} tareas'
+cron.count#0:one: 1 tarea
 cron.createAction: Crear cron
 cron.createDesc: Programa un prompt para ejecutarlo automáticamente. Usa sintaxis cron o una frase como "cada 15 minutos".
 cron.createTitle: Nueva tarea cron
@@ -1572,6 +1661,8 @@ desktop.imageDownloadFailed: Falló la descarga de imagen
 desktop.imagePreviewFailed: Falló la vista previa de imagen
 desktop.imageSaved: Imagen guardada
 desktop.imageWriteFailed: No se pudo escribir la imagen en disco.
+desktop.machineUnreachable#*: No se puede conectar con {0}
+desktop.machineUnreachable#0:none: No se puede conectar con la máquina
 desktop.modelSwitchConfirmBody: Este cambio de modelo requiere confirmación.
 desktop.modelSwitchConfirmLabel: Cambiar de todos modos
 desktop.modelSwitchConfirmTitle: ¿Cambiar a {0}?
@@ -1628,6 +1719,8 @@ desktop.unknownProfile: Perfil desconocido
 desktop.warningLine: 'advertencia: {0}'
 desktop.yoloArmed: YOLO activado para este chat
 desktop.yoloOff: YOLO desactivado
+desktop.yoloSystem#*: YOLO activado para esta sesión
+desktop.yoloSystem#0:none: YOLO desactivado para esta sesión
 desktop.yoloToggleFailed: No se pudo alternar YOLO
 desktop.zoomIn: Acercar
 desktop.zoomOut: Alejar
@@ -1715,9 +1808,13 @@ firstRun.tours.full: Muéstramelo todo
 firstRun.tours.quick: Recorrido rápido
 firstRun.tours.skip: Omitir, construyamos algo
 firstRun.useName: Usar «{0}»
+freePlanLimit.body#*: 'Próxima renovación de tu cuota gratuita: {0}. Los planes cuestan desde 20 USD al mes e incluyen una cuota que puedes usar con cualquier modelo. Hermes sigue trabajando en la nube aunque apagues el ordenador.'
+freePlanLimit.body#0:none: Los planes cuestan desde 20 USD al mes e incluyen una cuota que puedes usar con cualquier modelo. Hermes sigue trabajando en la nube aunque apagues el ordenador.
 freePlanLimit.sendPrompt: Enviar el mensaje anterior
 freePlanLimit.sendWhenResets: Enviar cuando se renueve la cuota
 freePlanLimit.sendsAt: 'Envío programado: {0}'
+freePlanLimit.status#*: 'Cuota gratuita agotada · Próxima renovación: {0}'
+freePlanLimit.status#0:none: Cuota gratuita agotada
 freePlanLimit.title: Has agotado tu cuota gratuita
 freePlanLimit.viewPlans: Ver planes
 freePlanLimit.welcomeBack: ¡Hola de nuevo! ¿Quieres que envíe tu mensaje anterior?
@@ -1829,6 +1926,8 @@ install.installCommand: Comando de instalación
 install.installLocalDesc: Descarga Hermes, crea su entorno de Python y ejecuta el backend en este equipo.
 install.installLocalTitle: Instalar Hermes localmente
 install.installTo: Se instalará en
+install.lines#*: '{0} líneas'
+install.lines#0:one: 1 línea
 install.localStartUnavailable: No se pudo iniciar la instalación local. Reinicia Hermes Desktop e inténtalo de nuevo.
 install.noOutput: Aún no hay salida.
 install.oneTimeTitle: Hermes necesita una instalación única
@@ -1857,6 +1956,8 @@ install.stageStates.running: Instalando
 install.stageStates.skipped: Omitido
 install.stageStates.succeeded: Listo
 install.testConnection: Probar conexión
+install.testSucceeded#*: Conectado a {0} ({1}).
+install.testSucceeded#1:none: Conectado a {0}.
 install.tokenDesc: Pega el token de sesión del archivo .env del gateway remoto.
 install.tokenTitle: Token de sesión
 install.transcriptSaved: Transcripción completa guardada en
@@ -2130,6 +2231,8 @@ messaging.openDocs: Abrir docs
 messaging.openLogs: Abrir registros
 messaging.openSetupGuide: Abrir guía de configuración
 messaging.pairingLockedOut: Demasiados fallos de aprobación — esta plataforma está bloqueada. Inténtalo de nuevo más tarde.
+messaging.pendingAria#*: '{0} solicitudes de emparejamiento pendientes'
+messaging.pendingAria#0:one: 1 solicitud de emparejamiento pendiente
 messaging.pendingRequests: Solicitudes pendientes ({0})
 messaging.platformDisabled: '{0} desactivado'
 messaging.platformEnabled: '{0} activado'
@@ -2230,6 +2333,8 @@ messaging.turnOn: Activar {0}
 messaging.unknown: Desconocido
 messaging.unsavedChanges: Cambios sin guardar
 messaging.waitingChip: '{0} en espera'
+messaging.waitingSince#*: hace {0}m
+messaging.waitingSince#0=0: justo ahora
 modelAssignment.confirmAction: Confirmar
 modelAssignment.confirmDetail: Confirma solo si aceptas esta contrapartida.
 modelAssignment.confirmTitle: Aviso sobre la selección de modelo
@@ -2251,6 +2356,7 @@ modelPicker.limitNames.month: mensual
 modelPicker.limitNames.top_tier: mensual de modelos grandes
 modelPicker.limitNames.week: semanal
 modelPicker.limitReached: Límite {0} alcanzado
+modelPicker.limitReached#*: Límite {0} alcanzado
 modelPicker.limitThenCredits: los modelos de pago ahora usan tus créditos (pago por uso)
 modelPicker.limitThenCreditsLarge: los modelos grandes ahora usan tus créditos (pago por uso)
 modelPicker.limitThenWait: solo modelos gratuitos hasta entonces
@@ -2297,6 +2403,8 @@ notifications.actions.undoArchive: Deshacer
 notifications.backendOutOfDateMessage: Tu backend de Hermes es más antiguo que esta compilación de escritorio y puede no funcionar correctamente. Actualízalo para alinearlos.
 notifications.backendOutOfDateTitle: Backend desactualizado
 notifications.clearAll: Borrar todo
+notifications.configIssues.message#*: Hermes encontró {0} problemas en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.
+notifications.configIssues.message#0:one: Hermes encontró 1 problema en config.yaml. Esos ajustes pueden ignorarse hasta que se corrijan.
 notifications.configIssues.title: Problemas en config.yaml
 notifications.copyDetail: Copiar detalle
 notifications.copyDetailFailed: No se pudo copiar el detalle de la notificación
@@ -2309,6 +2417,8 @@ notifications.errors.diskFull: Disco lleno — libera espacio y vuelve a intenta
 notifications.errors.elevenLabsNeedsKey: La entrada de voz necesita una clave de ElevenLabs. Añade una en Configuración → Claves.
 notifications.errors.elevenLabsRejectedKey: ElevenLabs no aceptó tu clave API. Actualízala en Configuración → Claves e inténtalo de nuevo.
 notifications.errors.errorPage: El servidor devolvió un error ({0}). Inténtalo de nuevo.
+notifications.errors.errorPage#*: El servidor devolvió un error ({0}). Inténtalo de nuevo.
+notifications.errors.errorPage#0:none: El servidor devolvió un error. Inténtalo de nuevo.
 notifications.errors.gatewayAuthFailed: Este Hermes ya no acepta tu inicio de sesión guardado. Abre Gateways y vuelve a iniciar sesión (o pega un nuevo token de acceso) e inténtalo otra vez.
 notifications.errors.gatewayConnectionChanged: Hermes se reconectó mientras esto estaba en curso. Inténtalo de nuevo.
 notifications.errors.gatewayDisconnected: Se perdió la conexión con Hermes. Se reconecta sola; inténtalo de nuevo en un momento.
@@ -2335,6 +2445,8 @@ notifications.mcp.needsAuthMessage: '{0} MCP necesita re-autenticación.'
 notifications.mcp.needsAuthTitle: El servidor MCP necesita re-autenticación
 notifications.mcp.signIn: Iniciar sesión
 notifications.mcp.view: Ver
+notifications.more#*: '{0} notificaciones más'
+notifications.more#0:one: 1 notificación más
 notifications.native.accessReadBody: 'Solo lectura: {0}'
 notifications.native.accessReadWriteBody: 'Lectura y escritura: {0}'
 notifications.native.accessTitle: Se necesita acceso a una carpeta
@@ -2361,6 +2473,8 @@ notifications.seeWhatsNew: Ver novedades
 notifications.show: Mostrar
 notifications.updateDesktopApp: Actualizar aplicación
 notifications.updateHermes: Actualizar Hermes
+notifications.updateReadyMessage#*: '{0} cambios nuevos disponibles.'
+notifications.updateReadyMessage#0:one: 1 cambio nuevo disponible.
 notifications.updateReadyMessageUnknown: Hay una nueva actualización disponible.
 notifications.updateReadyTitle: Actualización lista
 notifications.voice.ackCode: Estoy en ello.
@@ -2369,6 +2483,8 @@ notifications.voice.ackSteer: Entendido, lo añado.
 notifications.voice.ackWeb: Lo compruebo ahora.
 notifications.voice.authFallbackQuota: Se agotó tu cupo de voz de {1}, así que esta llamada de {0} usa tu clave API de {2} (se cobra por minuto).
 notifications.voice.authFallbackRefused: Tu plan de {1} rechazó {0}, así que esta llamada usa tu clave API de {2} (se cobra por minuto).
+notifications.voice.authFallbackToNous#*: Tu clave API de {2} no pudo atender esta llamada de {0}, así que usa tus créditos de Nous (se cobra por segundo).
+notifications.voice.authFallbackToNous#3:none: Tu plan de {1} no pudo atender esta llamada de {0}, así que usa tus créditos de Nous (se cobra por segundo).
 notifications.voice.autoFallback: '{0} no se inició con tu cuenta de {1}, así que Auto usa {2} en esta llamada.'
 notifications.voice.configureSpeechToText: Configura voz a texto para usar el modo de voz.
 notifications.voice.couldNotStartSession: No se pudo iniciar la sesión de voz
@@ -2408,6 +2524,8 @@ notifications.voice.speechFailed: 'No se pueden leer las respuestas: {0} falló.
 notifications.voice.speechKeyRejected: 'No se pueden leer las respuestas: {0} rechazó la clave. Corrígelo en Ajustes > Voz.'
 notifications.voice.speechProviderUnknown: el proveedor de voz
 notifications.voice.speechUnavailable: 'No se pueden leer las respuestas: este agente no tiene una voz configurada. Las respuestas siguen en el chat.'
+notifications.voice.subscriptionRefused#*: '{0} no pudo iniciarse con tu plan de {1}: se agotó el cupo de voz o el plan no incluye voz. Cambia {0} a tu clave API de {2} para seguir hablando.'
+notifications.voice.subscriptionRefused#3:none: '{0} no pudo iniciarse con tu plan de {1}: se agotó el cupo de voz o el plan no incluye voz. Añade una clave API de {2} para seguir hablando.'
 notifications.voice.transcriptionFailed: Falló la transcripción de voz
 notifications.voice.transcriptionUnavailable: La transcripción de voz aún no está disponible.
 notifications.voice.tryRecordingAgain: Prueba a grabar de nuevo.
@@ -2529,12 +2647,16 @@ preview.console.copyFailed: No se pudo copiar la salida de consola
 preview.console.copySelected: Copiar selección al portapapeles
 preview.console.deselect: Deseleccionar entrada
 preview.console.empty: Aún no hay mensajes de consola.
+preview.console.messages#*: '{0} mensajes de consola'
+preview.console.messages#0:one: 1 mensaje de consola
 preview.console.promptHeader: 'Consola de vista previa:'
 preview.console.resize: Redimensionar consola de vista previa
 preview.console.select: Seleccionar entrada
 preview.console.selected: '{0} seleccionados'
 preview.console.sendEntry: Enviar esta entrada al chat
 preview.console.sendToChat: Enviar al chat
+preview.console.sentMessage#*: '{0} entradas de registro añadidas al compositor'
+preview.console.sentMessage#0:one: 1 entrada de registro añadida al compositor
 preview.console.sentTitle: Enviado al chat
 preview.console.title: Consola de vista previa
 preview.diff: Diferencias
@@ -2548,6 +2670,8 @@ preview.largeBody: '{0} pesa {1}. Los archivos grandes pueden tardar un momento 
 preview.largeTitle: Este archivo es grande
 preview.linkHint: ⌘/Ctrl-clic para acceder al panel de vista previa
 preview.loading: Cargando vista previa
+preview.noInlineBody#*: '{0} aún puede adjuntarse como contexto.'
+preview.noInlineBody#0:none: Este tipo de archivo aún puede adjuntarse como contexto.
 preview.noInlineTitle: Sin vista previa inline
 preview.openInBrowser: Abrir en el navegador
 preview.openInExternal: Abrir externamente
@@ -2563,6 +2687,8 @@ preview.reportExport.button: Exportar
 preview.reportExport.checking: Comprobando qué puede exportar este equipo…
 preview.reportExport.doneMessage: '{0} en {1}'
 preview.reportExport.doneTitle: Informe exportado
+preview.reportExport.exportAction#*: Exportar {0} formatos
+preview.reportExport.exportAction#0:one: Exportar 1 formato
 preview.reportExport.exporting: Exportando…
 preview.reportExport.failedTitle: La exportación falló
 preview.reportExport.openCopy: Abrir copia
@@ -2591,6 +2717,8 @@ preview.unavailable: Vista previa no disponible
 preview.unknownSize: tamaño desconocido
 preview.unpin: Desfijar del espacio de trabajo
 preview.unsavedChanges: Cambios no guardados
+preview.web.addComments#*: Añadir {0} comentarios
+preview.web.addComments#0:one: Añadir 1 comentario
 preview.web.address: Dirección
 preview.web.addressPlaceholder: Introduce una dirección
 preview.web.annotate: Anotar
@@ -2610,10 +2738,15 @@ preview.web.failedToLoad: No se pudo cargar la vista previa
 preview.web.fallbackTitle: Vista previa
 preview.web.fileChanged: 'Archivo cambiado, recargando vista previa: {0}'
 preview.web.filesChanged: '{0} cambios de archivo, recargando vista previa: {1}'
+preview.web.finishedRestarting#*: 'Hermes terminó de reiniciar el servidor de vista previa: {0}'
+preview.web.finishedRestarting#0:none: Hermes terminó de reiniciar el servidor de vista previa
 preview.web.goBack: Atrás
 preview.web.goForward: Adelante
 preview.web.hideConsole: Ocultar consola de vista previa
 preview.web.hideDevTools: Ocultar DevTools de vista previa
+preview.web.loadFailedConsole#*: 'Carga fallida ({0}): {1}'
+preview.web.loadFailedConsole#0:none: 'Carga fallida: {1}'
+preview.web.loadFailedConsole#0=0: 'Carga fallida: {1}'
 preview.web.lookingRestart: Hermes está buscando un servidor de vista previa para reiniciar ({0})
 preview.web.moduleMimeDescription: Los scripts de módulo se están sirviendo con el tipo MIME incorrecto. Normalmente significa que un servidor de archivos estáticos sirve una app Vite/React en lugar del dev server del proyecto.
 preview.web.openDevTools: Abrir DevTools de vista previa
@@ -2661,6 +2794,8 @@ profiles.color: Color...
 profiles.connectGateway: Gestionar gateways…
 profiles.copySetup: Copiar configuración
 profiles.copying: Copiando...
+profiles.count#*: '{0} perfiles'
+profiles.count#0:one: 1 perfil
 profiles.createAction: Crear perfil
 profiles.createDesc: 'Los perfiles son entornos independientes de Hermes: configuración, skills y SOUL.md separados.'
 profiles.created: Perfil creado
@@ -2774,6 +2909,12 @@ profiles.soulPlaceholder: 'El prompt de sistema / persona para este perfil.
 profiles.soulPlaceholderCloned: clonado
 profiles.soulPlaceholderEmpty: vacío
 profiles.soulSaved: SOUL.md guardado
+profiles.status.needsInput#*: '{0} sesiones esperan tu respuesta'
+profiles.status.needsInput#0:one: 1 sesión espera tu respuesta
+profiles.status.unread#*: '{0} sesiones sin leer'
+profiles.status.unread#0:one: 1 sesión sin leer
+profiles.status.working#*: '{0} sesiones en ejecución'
+profiles.status.working#0:one: 1 sesión en ejecución
 profiles.switchConnectionFailed: No se pudo conectar a {0}
 profiles.switchToConnection: Cambiar a {0}
 profiles.switchToProfile: Cambiar a {0}
@@ -2800,6 +2941,8 @@ promptNotices.desktopCommands.importRemote: /import instala un perfil en el host
 promptNotices.desktopCommands.noDiff: No hay cambios desde ese punto de control.
 promptNotices.desktopCommands.processesHeader: 'Procesos en segundo plano ({0}):'
 promptNotices.desktopCommands.reopenForRewind: Vuelve a abrir este chat para ver la conversación rebobinada.
+promptNotices.desktopCommands.restored#*: Punto de control {0} restaurado.
+promptNotices.desktopCommands.restored#0:none: Punto de control restaurado.
 promptNotices.desktopCommands.rewound: Se retiraron {0} mensaje(s) de esta conversación.
 promptNotices.desktopCommands.rollbackFailed: 'Falló la restauración: {0}'
 promptNotices.desktopCommands.rollbackUsage: 'uso: /rollback [list] | diff <n|hash> | <n|hash> [file] [--all]'
@@ -2840,6 +2983,8 @@ promptNotices.sessionCommands.steerQueued: 'indicación en cola — llega tras l
 promptNotices.sessionCommands.steerRejected: indicación rechazada — no hay turno activo, en cola para el siguiente turno
 promptNotices.sessionCommands.steerUsage: 'uso: /steer <prompt>'
 promptNotices.sessionCommands.titleCleared: Título de la sesión borrado.
+promptNotices.sessionCommands.titleSet#*: 'Título de la sesión establecido: {0} (en cola mientras se inicia la sesión)'
+promptNotices.sessionCommands.titleSet#1:none: 'Título de la sesión establecido: {0}'
 promptNotices.sessionCommands.undidOne: se deshizo {0} mensaje — el mensaje eliminado está en el compositor
 promptNotices.sessionCommands.undidOther: se deshicieron {0} mensajes — el mensaje eliminado está en el compositor
 promptNotices.sessionCommands.undoNothing: nada que deshacer
@@ -3268,6 +3413,8 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: Estado de la máqui
 redesign.catalog.commandCenter.sections.sessions: Chats
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 'Todos los agentes de este dispositivo se reconectan: {0}'
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: ¿Reiniciar Hermes para todos los agentes?
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: Hermes reiniciado ({0} agentes)
+redesign.catalog.commandCenter.sharedGatewayRestarted#0:one: Hermes reiniciado (1 agente)
 redesign.catalog.commandCenter.statSessions: Chats
 redesign.catalog.commandCenter.unpinSession: Desfijar chat
 redesign.catalog.common.bots: Agentes
@@ -3323,6 +3470,8 @@ redesign.catalog.cron.blueprints.emptyDesc: Este backend no ofrece plantillas de
 redesign.catalog.cron.blueprints.scheduled: Rutina creada desde la plantilla
 redesign.catalog.cron.blueprints.subtitle: Rutinas listas para usar
 redesign.catalog.cron.close: Cerrar rutinas
+redesign.catalog.cron.count#*: '{0} rutinas'
+redesign.catalog.cron.count#0:one: 1 rutina
 redesign.catalog.cron.createAction: Crear rutina
 redesign.catalog.cron.createDesc: Ejecuta instrucciones automáticamente cuando elijas. Usa sintaxis cron o una frase como "cada 15 minutos".
 redesign.catalog.cron.createTitle: Nueva rutina
@@ -3368,6 +3517,8 @@ redesign.catalog.desktop.sessionReconnectFailed: No se pudo reconectar este chat
 redesign.catalog.desktop.sessionUnavailable: Chat no disponible
 redesign.catalog.desktop.setProfileFailed: No se pudo definir el agente
 redesign.catalog.desktop.unknownProfile: Agente desconocido
+redesign.catalog.desktop.yoloSystem#*: YOLO activado para este chat
+redesign.catalog.desktop.yoloSystem#0:none: YOLO desactivado para este chat
 redesign.catalog.firstRun.guide.upgradeRequired: Hermes en esta máquina necesita una actualización para configurar sin chat. Ejecuta hermes update en esa máquina, reinicia Hermes y vuelve a intentarlo. Tus chats no han cambiado.
 redesign.catalog.firstRun.intro.greeting: Hola, soy tu agente.
 redesign.catalog.freeTier.busyBody: Hermes no pudo terminar de iniciar tu sesión porque el servicio de Nous está ocupado. Vuelve a intentarlo en {0}. Mientras tanto, tu chat sigue aquí.
@@ -3465,6 +3616,8 @@ redesign.catalog.onboarding.headerTitle: Vamos a configurar tu agente
 redesign.catalog.preview.saveScopeChanged: Vuelve a la conexión y al agente originales para guardar este borrador.
 redesign.catalog.preview.web.askRestart: Pedir al agente que reinicie el servidor
 redesign.catalog.preview.web.blankPageBody: Escribe una dirección arriba para navegar o pide al agente que abra una página.
+redesign.catalog.preview.web.finishedRestarting#*: 'El agente terminó de reiniciar el servidor de vista previa: {0}'
+redesign.catalog.preview.web.finishedRestarting#0:none: El agente terminó de reiniciar el servidor de vista previa
 redesign.catalog.preview.web.lookingRestart: El agente está buscando un servidor de vista previa para reiniciar ({0})
 redesign.catalog.preview.web.remoteLoopback: Esta dirección apunta a la máquina que ejecuta tu agente, no a esta. El panel del navegador carga las páginas localmente, así que un servidor de desarrollo remoto necesita un reenvío de puertos o un nombre de host accesible.
 redesign.catalog.preview.web.restartFailedMessage: El agente no pudo reiniciar el servidor.
@@ -3476,6 +3629,8 @@ redesign.catalog.profiles.cloneFromDefaultDesc: Copia configuración, skills y S
 redesign.catalog.profiles.cloneFromDesc: Copia la configuración, las skills y SOUL.md del agente de origen seleccionado.
 redesign.catalog.profiles.close: Cerrar agentes
 redesign.catalog.profiles.connectGateway: Gestionar máquinas…
+redesign.catalog.profiles.count#*: '{0} agentes'
+redesign.catalog.profiles.count#0:one: 1 agente
 redesign.catalog.profiles.createAction: Crear agente
 redesign.catalog.profiles.createDesc: Cada agente tiene sus propias instrucciones, ajustes y chats.
 redesign.catalog.profiles.created: Agente creado
@@ -3524,6 +3679,12 @@ redesign.catalog.profiles.soulDesc: Las instrucciones y la personalidad de este 
 redesign.catalog.profiles.soulPlaceholder: 'Las instrucciones y la personalidad de este agente.
 
   Déjalo en blanco para conservar el {0} predeterminado.'
+redesign.catalog.profiles.status.needsInput#*: '{0} chats esperan tu respuesta'
+redesign.catalog.profiles.status.needsInput#0:one: 1 chat espera tu respuesta
+redesign.catalog.profiles.status.unread#*: '{0} chats sin leer'
+redesign.catalog.profiles.status.unread#0:one: 1 chat sin leer
+redesign.catalog.profiles.status.working#*: '{0} chats en ejecución'
+redesign.catalog.profiles.status.working#0:one: 1 chat en ejecución
 redesign.catalog.profiles.title: Agentes
 redesign.catalog.promptNotices.desktopCommands.backupUsage: 'uso: /backup export [agent] | /backup import — /backup snapshot se ejecuta en la terminal'
 redesign.catalog.promptNotices.desktopCommands.checkpointsDisabled: Los puntos de control no están activados para este chat (configura checkpoints.enabled en config.yaml).
@@ -3536,6 +3697,8 @@ redesign.catalog.promptNotices.desktopCommands.savedOnHost: 'Guardado en la máq
 redesign.catalog.promptNotices.sessionCommands.busy: chat ocupado — el agente sigue respondiendo. Detén primero la respuesta actual (botón Detener o Ctrl+C en una terminal) y luego ejecuta /{0}.
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: chat ocupado — se está ejecutando un /compress; ejecuta /{0} cuando termine.
 redesign.catalog.promptNotices.sessionCommands.titleCleared: Título del chat borrado.
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 'Título del chat establecido: {0} (en cola mientras se inicia el chat)'
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 'Título del chat establecido: {0}'
 redesign.catalog.prompts.secretDesc: El agente necesita una credencial para continuar.
 redesign.catalog.prompts.sudoDesc: Revisa el comando antes de introducir tu contraseña de sudo. La contraseña se envía al agente que lo ejecuta y se guarda en caché durante este chat.
 redesign.catalog.prompts.sudoInstallDesc: El agente necesita tu contraseña de sudo para instalar los paquetes de la pantalla del agente (TigerVNC + Xfce) en su máquina. Solo se envía a esa máquina.
@@ -3565,6 +3728,9 @@ redesign.catalog.settings.appearance.themeProfileNote: Guardado para el agente {
 redesign.catalog.settings.appearance.tipsDesc: Sugerencias ocasionales de la app y de tu agente. Cada consejo aparece una vez. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.
 redesign.catalog.settings.appearance.toursDesc: Deja que el agente resalte cada paso mientras te guía por la app. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.
 redesign.catalog.settings.appearance.vibeHeartsDesc: Corazones flotantes cuando dices gracias, te quiero, buen agente o envías un corazón. Independiente de las reacciones a mensajes de arriba.
+redesign.catalog.settings.backup.pitchPoints.1: 'Sin fricciones en la app móvil: chatea con los mismos agentes, con su historial, desde tu teléfono.'
+redesign.catalog.settings.backup.pitchPoints.2: 'Los mismos agentes en todas partes: escritorio, web y móvil hablan con un solo lugar.'
+redesign.catalog.settings.backup.pitchPoints.3: 'Tu equipo se queda como está: esto copia tus agentes, no se los lleva.'
 redesign.catalog.settings.backup.replaces.0: Memoria
 redesign.catalog.settings.backup.replaces.2: Skills
 redesign.catalog.settings.backup.replaces.4: Rutinas
@@ -3723,6 +3889,8 @@ redesign.catalog.sidebar.projects.createdInPreviousContext: El proyecto se creó
 redesign.catalog.sidebar.projects.moveFailed: No se pudo mover el chat
 redesign.catalog.sidebar.projects.showAllCount: Mostrar los {0} chats
 redesign.catalog.sidebar.projects.showAllSessions: Mostrar todos los chats
+redesign.catalog.sidebar.projects.toggle#*: Mostrar chats de {0}
+redesign.catalog.sidebar.projects.toggle#1:none: Ocultar chats de {0}
 redesign.catalog.sidebar.row.copyIdFailed: No se pudo copiar el ID del chat
 redesign.catalog.sidebar.row.deleteTitle: ¿Eliminar el chat?
 redesign.catalog.sidebar.row.deleted: Chat eliminado
@@ -3740,6 +3908,8 @@ redesign.catalog.sidebar.storageCorrupt.action: 'Sal de Hermes para este agente 
 redesign.catalog.sidebar.storageCorrupt.body: Hermes no puede leer todo el historial de chats de {0}. Los chats que faltan en esta lista no se eliminaron; el archivo donde se guardan está dañado.
 redesign.catalog.sidebar.storageCorrupt.title: La base de datos de chats está dañada
 redesign.catalog.skills.appliesToNewSessions: '{0} se aplica a los chats nuevos.'
+redesign.catalog.skills.bulkUpdated#*: Se actualizaron {0} elementos para los chats nuevos.
+redesign.catalog.skills.bulkUpdated#0:one: Se actualizó 1 elemento para los chats nuevos.
 redesign.catalog.skills.changesApplyNewSessions: Los cambios se aplican a los chats nuevos.
 redesign.catalog.skills.openAgentSettings: Ajustes del agente
 redesign.catalog.skills.openToolLibrary: Explorar el catálogo de herramientas
@@ -3772,6 +3942,8 @@ redesign.catalog.tips.items.profiles.text: Cada agente tiene sus propias instruc
 redesign.catalog.tips.items.profiles.title: Los agentes son independientes
 redesign.catalog.tips.items.skills.text: Las skills son carpetas de instrucciones que el agente carga cuando el trabajo las necesita.
 redesign.catalog.titlebar.searchTitle: Buscar chats, vistas y acciones
+redesign.catalog.titlebar.unreadSessions#*: '{0} chats sin leer'
+redesign.catalog.titlebar.unreadSessions#0:one: 1 chat sin leer
 redesign.catalog.updates.applyStatus.noReturn: El backend no volvió a estar disponible. Puede que la actualización no se haya completado; revisa la máquina que ejecuta Hermes.
 redesign.catalog.updates.bundleOutOfSyncDesc: 'El entorno de ejecución de Hermes se actualizó, pero la app de escritorio sigue siendo una compilación anterior: faltarán funciones nuevas de la interfaz (como el modo Agente) hasta que se actualice. Ejecuta la actualización de abajo para recompilar la app. Si eso no elimina este aviso, reinstala desde el instalador de escritorio más reciente.'
 redesign.catalog.webhooks.disabledBody: Los webhooks funcionan con independencia de los canales de chat. Actívalos aquí para aceptar eventos HTTP entrantes; los canales de chat solo son necesarios cuando una suscripción entrega contenido a Telegram, Discord, Slack u otro canal.
@@ -4811,6 +4983,8 @@ settings.appearance.embedsAlways: Siempre
 settings.appearance.embedsAsk: Preguntar
 settings.appearance.embedsDesc: Las vistas previas enriquecidas se cargan desde sitios de terceros (YouTube, X, …). Preguntar muestra un marcador de posición hasta que permitas cada una; Siempre las carga automáticamente; Desactivado conserva los enlaces simples.
 settings.appearance.embedsOff: Desactivado
+settings.appearance.embedsReset#*: Restablecer {0} servicios permitidos
+settings.appearance.embedsReset#0:one: Restablecer 1 servicio permitido
 settings.appearance.embedsTitle: Contenido incrustado
 settings.appearance.fileBrowserDesc: Muestra el explorador de archivos junto al chat cuando hay un espacio de trabajo abierto. El botón de la barra de título también cambia este ajuste.
 settings.appearance.fileBrowserTitle: Explorador de archivos
@@ -4833,6 +5007,8 @@ settings.appearance.modelPricingTitle: Precios de modelos
 settings.appearance.pet.adoptFailed: No se pudo adoptar {0}
 settings.appearance.pet.chooseDesc: Al elegir una, se instala si es necesario y queda activa.
 settings.appearance.pet.chooseTitle: Elige una mascota
+settings.appearance.pet.count#*: '{0} mascotas.'
+settings.appearance.pet.count#0:one: 1 mascota.
 settings.appearance.pet.countCapped: Se muestran {0} de {1}; escribe para acotar la lista.
 settings.appearance.pet.delete: Eliminar {0}
 settings.appearance.pet.deleteBody: Esto elimina la mascota permanentemente; no se podrá reinstalar.
@@ -4902,6 +5078,8 @@ settings.appearance.themeProfileNote: Guardado para el perfil {0}; cada perfil c
 settings.appearance.themeSearchPlaceholder: Busca en tus temas o en el VS Code Marketplace…
 settings.appearance.themeTitle: Tema
 settings.appearance.tipsDesc: Sugerencias ocasionales de la app y de Hermes. Cada consejo aparece una vez. Se desactiva automáticamente tras tus primeros 30 días; puedes volver a activarlo.
+settings.appearance.tipsReset#*: Volver a mostrar {0} consejos
+settings.appearance.tipsReset#0:one: Volver a mostrar 1 consejo
 settings.appearance.tipsTitle: Consejos en la app
 settings.appearance.title: Apariencia
 settings.appearance.toolViewDesc: Producto oculta las cargas útiles sin procesar; Técnico muestra entrada/salida completas.
@@ -4936,6 +5114,11 @@ settings.backup.allowAccessTitle: Permitir el acceso a tus máquinas de Hermes C
 settings.backup.backupSaved: Guardado.
 settings.backup.cancel: Cancelar
 settings.backup.collision: '{0} ya tiene un agente llamado {1}. Elige un nombre nuevo para este.'
+settings.backup.copyAgents#*: Copiar {0} agentes a {1}
+settings.backup.copyAgents#0:one: Copiar 1 agente a {1}
+settings.backup.doneAgents#*: '{0} agentes están ahora en {1}, junto a los que ya había.'
+settings.backup.doneAgents#0:one: 1 agente está ahora en {1}, junto a los que ya había.
+settings.backup.doneTitle: Copiado
 settings.backup.down: Sin conexión
 settings.backup.duplicateName: Otro agente de aquí ya recibe este nombre.
 settings.backup.invalidName: Usa minúsculas, dígitos, - y _ (no «default»).
@@ -4989,6 +5172,8 @@ settings.billing.buyCredits.openPortal: Abrir el portal
 settings.billing.buyCredits.processing: Procesando… comprobando la liquidación
 settings.billing.buyCredits.retry: Reintentar
 settings.billing.buyCredits.title: Comprar créditos ahora
+settings.billing.charge.added#*: Se añadieron {0} $.
+settings.billing.charge.added#0:none: Créditos añadidos.
 settings.billing.charge.authenticationRequired: Tu banco requiere verificación (3DS). Complétala en el portal para terminar esta compra.
 settings.billing.charge.checkBody: No se pudo comprobar el cargo.
 settings.billing.charge.checkTitle: No se pudo comprobar el cargo
@@ -5022,6 +5207,8 @@ settings.billing.errors.noPaymentMethod.message: 💳 Todavía no hay una tarjet
 settings.billing.errors.noPaymentMethod.title: No hay tarjeta guardada
 settings.billing.errors.orgAccessDenied.message: Este token no está vinculado a una organización que puedas gestionar
 settings.billing.errors.orgAccessDenied.title: Acceso a la organización denegado
+settings.billing.errors.rateLimited.message#*: 🟡 Demasiados cargos ahora mismo (reinténtalo en ~{0} min). No es un fallo de pago.
+settings.billing.errors.rateLimited.message#0=0: 🟡 Demasiados cargos ahora mismo. No es un fallo de pago.
 settings.billing.errors.rateLimited.title: Demasiados cargos ahora mismo
 settings.billing.errors.remoteSpendingReconnect: '{0} Vuelve a conectarte desde Configuración -> Gateway para autorizar de nuevo este dispositivo.'
 settings.billing.errors.remoteSpendingRevoked.messageByAdmin: Un administrador detuvo el gasto remoto para este terminal.
@@ -5031,6 +5218,8 @@ settings.billing.errors.roleRequired.message: Para añadir fondos hace falta un 
 settings.billing.errors.roleRequired.title: Se requiere rol de administrador
 settings.billing.errors.sessionRevoked.message: Se cerró tu sesión. Vuelve a iniciar sesión desde Configuración → Gateway.
 settings.billing.errors.sessionRevoked.title: Sesión cerrada
+settings.billing.errors.stripeUnavailable.message#*: 'Stripe tiene problemas: reinténtalo en ~{0} min'
+settings.billing.errors.stripeUnavailable.message#0=0: 'Stripe tiene problemas: reinténtalo en breve'
 settings.billing.errors.stripeUnavailable.title: Stripe tiene problemas
 settings.billing.errors.timeout.message: Se agotó el tiempo de la solicitud de facturación.
 settings.billing.errors.timeout.title: Se agotó el tiempo de la solicitud de facturación
@@ -5065,6 +5254,8 @@ settings.billing.plan.checkingChange: Comprobando este cambio…
 settings.billing.plan.confirmDowngrade: Confirmar el cambio a un plan inferior
 settings.billing.plan.current: Plan actual
 settings.billing.plan.downgrade: Bajar de plan
+settings.billing.plan.effectScheduled#*: 'Cambio a {0}: entra en vigor {1}. No se cobra nada ahora; conservas tu plan actual hasta entonces. Cambio de créditos mensuales: {2}.'
+settings.billing.plan.effectScheduled#2:none: 'Cambio a {0}: entra en vigor {1}. No se cobra nada ahora; conservas tu plan actual hasta entonces.'
 settings.billing.plan.empty: Ahora mismo no hay planes disponibles a los que cambiar.
 settings.billing.plan.notScheduleable: Este cambio no se puede programar aquí.
 settings.billing.plan.scheduled: Programado
@@ -5501,6 +5692,8 @@ settings.gateway.cloudDesc: Inicia sesión una vez en Hermes Cloud y elige uno d
 settings.gateway.cloudSignInFailed: Falló el inicio de sesión en Hermes Cloud
 settings.gateway.cloudSignInLinkCopied: Enlace de inicio de sesión copiado
 settings.gateway.cloudSignInLinkCopiedMessage: Pégalo en tu navegador para continuar con el inicio de sesión.
+settings.gateway.connectedTo#*: Conectado a {0} · Hermes {1}
+settings.gateway.connectedTo#1:none: Conectado a {0}
 settings.gateway.diagnostics: Diagnóstico
 settings.gateway.diagnosticsDesc: Muestra desktop.log en tu gestor de archivos; útil cuando el gateway no arranca.
 settings.gateway.enterUrlFirst: Introduce primero una URL remota.
@@ -5787,7 +5980,12 @@ settings.managedUpdates.updating: Actualizando…
 settings.mcp.allServers: Todos los servidores
 settings.mcp.authenticate: Autenticar
 settings.mcp.authenticatedMessage: '{0}: {1} herramientas'
+settings.mcp.authenticatedMessage#*: '{0}: {1} herramientas'
 settings.mcp.authenticatedTitle: Autenticado
+settings.mcp.capabilitySummary#*: 'Habilitado: {0} herramientas, {1} prompts, {2} recursos'
+settings.mcp.capabilitySummary#1=0: 'Habilitado: {0} herramientas, {2} recursos'
+settings.mcp.capabilitySummary#1=0&2=0: 'Habilitado: {0} herramientas'
+settings.mcp.capabilitySummary#2=0: 'Habilitado: {0} herramientas, {1} prompts'
 settings.mcp.costTokens: ~{0} tok/llamada
 settings.mcp.deepLinkConfirm: Añadir servidor
 settings.mcp.deepLinkDescription: 'Un enlace pidió añadir este servidor MCP a Hermes. Revisa la configuración exacta de abajo: viene del enlace, no de Hermes.'
@@ -5880,6 +6078,8 @@ settings.model.moaOpenProviders: Abrir proveedores
 settings.model.moaPreset: Preajuste
 settings.model.moaReferenceHint: asesora una vez por turno por defecto
 settings.model.moaReferenceTitle: Referencia {0}
+settings.model.moaReferenceToggle#*: Desactivar la referencia {1}
+settings.model.moaReferenceToggle#0:none: Activar la referencia {1}
 settings.model.moaSetDefault: Establecer como predeterminado
 settings.model.model: Modelo
 settings.model.notInCatalog: no está en la lista de modelos de este proveedor; las llamadas pueden recurrir a un respaldo.
@@ -5898,6 +6098,8 @@ settings.model.setupProviderFallback: proveedor
 settings.model.speed: Velocidad
 settings.model.speedStandard: Estándar
 settings.model.staleAuxAfter: ', no en tu modelo principal.'
+settings.model.staleAuxBefore#*: "{0} tareas auxiliares ({1}) todavía se ejecutan en "
+settings.model.staleAuxBefore#0:one: "1 tarea auxiliar ({1}) todavía se ejecuta en "
 settings.model.staleAuxDismiss: No volver a mostrar
 settings.model.staleAuxOtherProviders: otros proveedores
 settings.model.subagents.catalogFailed: Catálogo de modelos no disponible. Introduce un proveedor y un modelo manualmente, o reintenta.
@@ -6120,6 +6322,8 @@ settings.pluginPages.blurb: Opciones que añaden los plugins instalados. Cada pl
 settings.pluginPages.empty: Ningún plugin tiene ajustes todavía.
 settings.pluginPages.manage: Gestionar plugins
 settings.pluginPages.missing: Este plugin no tiene página de ajustes. Puede que esté desactivado o desinstalado.
+settings.pluginPages.pageCount#*: '{0} páginas'
+settings.pluginPages.pageCount#0:one: 1 página
 settings.plugins.failed: falló
 settings.plugins.installModal.advanced: Avanzado
 settings.plugins.installModal.agentFailed: Error al instalar el plugin del agente
@@ -6153,6 +6357,8 @@ settings.plugins.installModal.missingEnv: '{0} está instalado, pero necesita un
 settings.plugins.installModal.missingEnvAction: Configurarlo
 settings.plugins.installModal.nextChat: más herramientas disponibles en tu próximo chat
 settings.plugins.installModal.nothingToInstall: Este paquete no tiene nada que instalar aquí.
+settings.plugins.installModal.partialInstall#*: 'El plugin solo se instaló en parte: la parte del agente está instalada en el commit {0}, pero la parte de escritorio no pudo seguirla porque el repositorio cambió desde que lo revisaste. Activa Forzar reinstalación en Avanzado para reemplazar ambas partes por la versión mostrada, o cancela para quedarte solo con la parte del agente.'
+settings.plugins.installModal.partialInstall#0:none: 'El plugin solo se instaló en parte: la parte del agente está instalada, pero la parte de escritorio no pudo seguirla porque el repositorio cambió desde que lo revisaste. Activa Forzar reinstalación en Avanzado para reemplazar ambas partes por la versión mostrada, o cancela para quedarte solo con la parte del agente.'
 settings.plugins.installModal.pinToCommit: Fijar a un commit (opcional)
 settings.plugins.installModal.pinToCommitHint: Todos los que instalen este SHA obtienen el mismo código; después, el plugin rechaza actualizaciones hasta que se vuelva a fijar. Déjalo vacío para usar el último commit.
 settings.plugins.installModal.pinToCommitInvalid: Debe ser un SHA de commit completo de 40 caracteres (no se aceptan ramas ni etiquetas).
@@ -6164,11 +6370,19 @@ settings.plugins.installModal.repoLabel: Repositorio
 settings.plugins.installModal.repoPlaceholder: https://github.com/propietario/repo
 settings.plugins.installModal.reviewRepository: Revisar repositorio
 settings.plugins.installModal.reviewedByNous: Revisado por Nous.
+settings.plugins.installModal.reviewedPin#*: Pin revisado {0}
+settings.plugins.installModal.reviewedPin#0:none: Pin revisado
 settings.plugins.installModal.runInBackground: Ejecutar en segundo plano
 settings.plugins.installModal.securityIntro: Instala solo desde fuentes de confianza; revisa el repositorio de abajo si quieres ver qué se añadirá.
 settings.plugins.installModal.selectComponent: Selecciona al menos un componente para instalar.
+settings.plugins.installModal.serverNotConnected#*: 'El servidor MCP {0} no está conectado: {1}'
+settings.plugins.installModal.serverNotConnected#1:none: El servidor MCP {0} no está conectado.
 settings.plugins.installModal.sourceHeading: Código fuente
+settings.plugins.installModal.sourceMoved#*: El repositorio cambió desde que lo revisaste. Revisa la nueva versión (commit {0}) antes de instalarla.
+settings.plugins.installModal.sourceMoved#0:none: El repositorio cambió desde que lo revisaste. Leyendo la nueva versión…
 settings.plugins.installModal.title: Instalar plugin
+settings.plugins.installModal.toolsConnected#*: '{0} herramientas conectadas'
+settings.plugins.installModal.toolsConnected#0:one: 1 herramienta conectada
 settings.plugins.installModal.unverified: Sin verificar
 settings.plugins.installModal.verified: Verificado
 settings.plugins.installModal.versionLabel: Versión
@@ -6300,6 +6514,8 @@ settings.sessions.clear: Limpiar
 settings.sessions.clearDirFailed: No se pudo limpiar el directorio predeterminado
 settings.sessions.defaultDirDesc: Las sesiones nuevas empiezan en esta carpeta salvo que elijas otra. Déjala sin definir para usar tu directorio de inicio.
 settings.sessions.defaultDirTitle: Directorio de proyecto predeterminado
+settings.sessions.defaultDirUpdated#*: Directorio de proyecto predeterminado actualizado; inicia un chat nuevo ({0}) para que el cambio surta efecto.
+settings.sessions.defaultDirUpdated#0:none: Directorio de proyecto predeterminado actualizado; inicia un chat nuevo para que el cambio surta efecto.
 settings.sessions.defaultsTo: 'Predeterminado: {0}.'
 settings.sessions.deleteConfirm: ¿Eliminar permanentemente "{0}"? Esto no se puede deshacer.
 settings.sessions.deleteFailed: No se pudo eliminar
@@ -6308,6 +6524,8 @@ settings.sessions.emptyArchivedDesc: Archiva un chat para ocultarlo aquí.
 settings.sessions.emptyArchivedTitle: Nada archivado
 settings.sessions.failedLoad: No se pudieron cargar las sesiones archivadas
 settings.sessions.loading: Cargando sesiones archivadas…
+settings.sessions.messages#*: '{0} mensajes'
+settings.sessions.messages#0:one: 1 mensaje
 settings.sessions.notSet: Sin definir
 settings.sessions.restored: Restaurado
 settings.sessions.unarchive: Desarchivar
@@ -6380,6 +6598,8 @@ settings.toolsets.browserRealProfile.prompt.notNow: Ahora no
 settings.toolsets.browserRealProfile.prompt.title: Mantén la sesión iniciada en tus sitios
 settings.toolsets.browserRealProfile.reimportSignins: Volver a importar inicios de sesión
 settings.toolsets.browserRealProfile.signinsFailed: No se pudieron importar los inicios de sesión al navegador integrado
+settings.toolsets.browserRealProfile.signinsImported#*: Se inició sesión en el navegador integrado con {0} cookies de tu perfil del navegador.
+settings.toolsets.browserRealProfile.signinsImported#0:one: Se inició sesión en el navegador integrado con 1 cookie de tu perfil del navegador.
 settings.toolsets.browserRealProfile.signinsImportedTitle: Inicios de sesión del navegador integrado
 settings.toolsets.browserRealProfile.signinsRemote: Este backend se ejecuta en otro equipo, así que su perfil del navegador no se importa al navegador integrado.
 settings.toolsets.browserRealProfile.unavailable: 'No disponible: la máquina que ejecuta Hermes no tiene Chrome, Edge, Brave ni Chromium como navegador predeterminado, así que no hay ningún perfil que copiar. Los agentes en la nube nunca tienen uno.'
@@ -6393,6 +6613,8 @@ settings.toolsets.failedSelectCapability: No se pudo configurar {0}
 settings.toolsets.failedSelectModel: No se pudo seleccionar {0}
 settings.toolsets.loadingConfig: Cargando configuración
 settings.toolsets.loadingModels: Cargando catálogo de modelos...
+settings.toolsets.modelCount#*: '{0} modelos'
+settings.toolsets.modelCount#0:one: 1 modelo
 settings.toolsets.modelDefault: predeterminado
 settings.toolsets.modelInUse: En uso
 settings.toolsets.modelInactiveHint: Selecciona primero este backend para cambiar su modelo.
@@ -6499,6 +6721,8 @@ settings.vault.blurb: 'Di “inicia sesión en GitHub” y el agente lo hará po
 settings.vault.cardNameField: Nombre en la tarjeta
 settings.vault.cardNumberField: Número de tarjeta
 settings.vault.cityField: Ciudad
+settings.vault.count#*: '{0} guardados'
+settings.vault.count#0:one: 1 guardado
 settings.vault.countryField: País
 settings.vault.createdOn: Añadido el {0}
 settings.vault.deleteAction: Quitar elemento guardado
@@ -6641,6 +6865,8 @@ shell.modelMenu.favorites: Favoritos
 shell.modelMenu.followDefault: Usar el predeterminado de Ajustes
 shell.modelMenu.free: gratis
 shell.modelMenu.limited: Limitado
+shell.modelMenu.limitedTip#*: '{0} alcanzó su límite de uso. Se restablece a las {1}; ya puedes elegir un modelo para después.'
+shell.modelMenu.limitedTip#1:none: '{0} alcanzó su límite de uso. Ya puedes elegir un modelo para cuando se restablezca.'
 shell.modelMenu.limitedUntil: Limitado hasta las {0}
 shell.modelMenu.localSetup.action: Configurar
 shell.modelMenu.localSetup.text: '{0} cabe en este equipo · descarga de {1}'
@@ -6651,17 +6877,33 @@ shell.modelMenu.modelShares: Proporción de uso por modelo
 shell.modelMenu.noModels: No se encontraron modelos
 shell.modelMenu.pickDeferred: '{0} se aplica desde tu próximo mensaje'
 shell.modelMenu.poolAccount: Cuenta {0}
+shell.modelMenu.poolAccounts#*: '{0} cuentas'
+shell.modelMenu.poolAccounts#0:one: 1 cuenta
 shell.modelMenu.poolLimited: '{0}/{1} cuentas limitadas'
 shell.modelMenu.poolUnavailable: Vuelve a iniciar sesión
 shell.modelMenu.poolUnknown: Uso no disponible
+shell.modelMenu.priceTitle#*: Entrada {0}/Mtok · Salida {1}/Mtok · Lectura en caché {2}/Mtok
+shell.modelMenu.priceTitle#2:none: Entrada {0}/Mtok · Salida {1}/Mtok
 shell.modelMenu.refreshModels: Actualizar modelos
 shell.modelMenu.removeFavorite: Quitar de favoritos
 shell.modelMenu.search: Buscar modelos
 shell.modelMenu.sessionExpired: Sesión caducada
 shell.modelMenu.sessionExpiredDetail: Tu sesión ha caducado. Vuelve a conectarte para continuar.
+shell.modelMenu.signInExpired#*: El inicio de sesión en {0} ha caducado
+shell.modelMenu.signInExpired#0:none: El inicio de sesión ha caducado
 shell.modelMenu.usageLastKnown: '{0}% restante, lectura {1}'
+shell.modelMenu.usageLeft#*: Queda {0} %
+shell.modelMenu.usageLeft#0:one: Queda {0} % · se restablece {1}
+shell.modelMenu.usageLeft#0:one&1:none: Queda {0} %
+shell.modelMenu.usageLeft#0:other: Queda {0} % · se restablece {1}
+shell.modelMenu.usageLeft#0:other&1:none: Queda {0} %
 shell.modelMenu.usageTip: '{0} está cerca de su límite de uso.'
 shell.modelMenu.usageUnavailable: Uso no disponible temporalmente
+shell.modelMenu.usageWindow#*: '{0}: queda {1} %'
+shell.modelMenu.usageWindow#1:one: '{0}: queda {1} %, se restablece {2}'
+shell.modelMenu.usageWindow#1:one&2:none: '{0}: queda {1} %'
+shell.modelMenu.usageWindow#1:other: '{0}: queda {1} %, se restablece {2}'
+shell.modelMenu.usageWindow#1:other&2:none: '{0}: queda {1} %'
 shell.modelOptions.daybreakFailed: No se pudo actualizar Daybreak
 shell.modelOptions.effort: Esfuerzo
 shell.modelOptions.extendedContext: Contexto de {0}
@@ -6689,6 +6931,8 @@ shell.statusbar.cacheHitRateTitle: 'Tasa de aciertos de la caché de prompts en 
 shell.statusbar.clientLabel: cliente v{0}
 shell.statusbar.closeAgents: Cerrar agentes
 shell.statusbar.closeCommandCenter: Cerrar Centro de comandos
+shell.statusbar.commitsBehind#*: '{0} commits detrás de {1}'
+shell.statusbar.commitsBehind#0:one: 1 commit detrás de {1}
 shell.statusbar.compressions: 'Compresiones: {0}'
 shell.statusbar.connectionCloud: 'Nube: {0}'
 shell.statusbar.connectionRemote: 'Remoto: {0}'
@@ -6759,6 +7003,8 @@ shell.statusbar.restart: reiniciar
 shell.statusbar.running: '{0} en ejecución'
 shell.statusbar.showTerminal: Mostrar terminal
 shell.statusbar.starmap: Grafo de memoria
+shell.statusbar.subagents#*: '{0} subagentes'
+shell.statusbar.subagents#0:one: 1 subagente
 shell.statusbar.switchModel: Cambiar modelo
 shell.statusbar.systemResources.gpuMemory: Memoria de GPU
 shell.statusbar.systemResources.gpuUtilization: Uso de GPU
@@ -6844,6 +7090,8 @@ sidebar.loadOlder: Cargar anteriores
 sidebar.loading: Cargando…
 sidebar.logs: Registros
 sidebar.markAllRead: Marcar todo como leído
+sidebar.messageCount#*: '{0} mensajes'
+sidebar.messageCount#0:one: 1 mensaje
 sidebar.nav.artifacts: Artefactos
 sidebar.nav.capabilities: Capacidades
 sidebar.nav.cron: Tareas programadas
@@ -6949,6 +7197,8 @@ sidebar.projects.showAllSessions: Mostrar todas las sesiones
 sidebar.projects.staleBackend: 'Actualiza el backend de Hermes para crear proyectos: tu backend es más antiguo que esta aplicación de escritorio (Configuración → Actualizaciones → Backend).'
 sidebar.projects.startWork: Nuevo worktree
 sidebar.projects.startWorkFailed: No se pudo crear el worktree
+sidebar.projects.toggle#*: Mostrar sesiones de {0}
+sidebar.projects.toggle#1:none: Ocultar sesiones de {0}
 sidebar.projects.undoHide: Deshacer
 sidebar.projects.worktreeProjectLabel: Proyecto
 sidebar.projects.worktreeProjectNone: Ningún proyecto con carpeta
@@ -6976,6 +7226,8 @@ sidebar.row.handoffOrigin: Transferido desde {0}
 sidebar.row.hideTabBar: Ocultar barra de pestañas
 sidebar.row.markRead: Marcar como leído
 sidebar.row.markUnread: Marcar como no leído
+sidebar.row.messageCount#*: '{0} mensajes'
+sidebar.row.messageCount#0:one: 1 mensaje
 sidebar.row.needsInput: Necesita tu respuesta
 sidebar.row.newWindow: Nueva ventana
 sidebar.row.openInNewTab: Abrir en una pestaña nueva
@@ -6984,6 +7236,14 @@ sidebar.row.openInSplit: Abrir en vista dividida
 sidebar.row.openInTerminal: Abrir en el terminal
 sidebar.row.ownedByProfile: 'Perfil: {0}'
 sidebar.row.pin: Fijar
+sidebar.row.popoverDelegatingAdvanced#*: '{0} subagentes en curso'
+sidebar.row.popoverDelegatingAdvanced#0:one: 1 subagente en curso
+sidebar.row.popoverDelegatingSimple#*: Terminando · quedan {0} tareas
+sidebar.row.popoverDelegatingSimple#0:one: Terminando · quedan 1 tarea
+sidebar.row.popoverWorkingAdvanced#*: Escribiendo respuesta · {0} subagentes en curso
+sidebar.row.popoverWorkingAdvanced#0:one: Escribiendo respuesta · 1 subagente en curso
+sidebar.row.popoverWorkingSimple#*: Escribiendo respuesta · {0} tareas en curso
+sidebar.row.popoverWorkingSimple#0:one: Escribiendo respuesta · 1 tarea en curso
 sidebar.row.rename: Renombrar
 sidebar.row.renameDesc: Déjalo vacío para limpiarlo.
 sidebar.row.renameFailed: No se pudo renombrar
@@ -6996,8 +7256,14 @@ sidebar.row.sessionActions: Acciones de sesión
 sidebar.row.sessionRunning: Sesión en ejecución
 sidebar.row.srAllTasksDoneAdvanced: todos los subagentes listos
 sidebar.row.srAllTasksDoneSimple: todas las tareas listas
+sidebar.row.srDelegatingAdvanced#*: respuesta lista, {0} subagentes aún en curso
+sidebar.row.srDelegatingAdvanced#0:one: respuesta lista, 1 subagente aún en curso
+sidebar.row.srDelegatingSimple#*: respuesta lista, {0} tareas aún en curso
+sidebar.row.srDelegatingSimple#0:one: respuesta lista, 1 tarea aún en curso
 sidebar.row.statusBackgroundAdvanced: Tarea en segundo plano
 sidebar.row.statusBackgroundSimple: En curso
+sidebar.row.statusDelegatingAdvanced#*: '{0} subagentes'
+sidebar.row.statusDelegatingAdvanced#0:one: 1 subagente
 sidebar.row.statusDelegatingSimple: '{0} en curso'
 sidebar.row.statusNeedsInput: Necesita entrada
 sidebar.row.statusNeedsYou: Te necesita
@@ -7025,6 +7291,8 @@ sidebar.storageCorrupt.body: Hermes no puede leer todo el historial de sesiones 
 sidebar.storageCorrupt.guide: Guía de recuperación
 sidebar.storageCorrupt.title: La base de datos de sesiones está dañada
 sidebar.terminal: Terminal
+sidebar.toolCallCount#*: '{0} llamadas a herramientas'
+sidebar.toolCallCount#0:one: 1 llamada a herramienta
 simplifiedAgents.agents: Agentes
 simplifiedAgents.chatCountAtLeast: '{0}+ chats'
 simplifiedAgents.chats: Chats
@@ -7060,6 +7328,8 @@ skills.all: Todo
 skills.appliesToNewSessions: '{0} se aplica a sesiones nuevas.'
 skills.archive: Archivar
 skills.bulkNoChange: No hay nada que cambiar.
+skills.bulkUpdated#*: Se actualizaron {0} elementos para las sesiones nuevas.
+skills.bulkUpdated#0:one: Se actualizó 1 elemento para las sesiones nuevas.
 skills.changesApplyNewSessions: Los cambios se aplican a las sesiones nuevas.
 skills.configureToolset: Configurar {0}
 skills.configured: Configurado
@@ -7080,7 +7350,15 @@ skills.hub.connectedHubs: 'Hubs conectados:'
 skills.hub.connectingHubs: Conectando con los hubs de skills…
 skills.hub.featured: Skills destacadas
 skills.hub.files: Archivos
+skills.hub.findings#*: '{0} hallazgos'
+skills.hub.findings#0:one: 1 hallazgo
 skills.hub.install: Instalar
+skills.hub.installBlockedMessage#*: El análisis de seguridad marcó {0} elementos para revisar y la skill proviene de una fuente no verificada. Lee el análisis antes de decidir si confías en el autor.
+skills.hub.installBlockedMessage#0:one: El análisis de seguridad marcó 1 elemento para revisar y la skill proviene de una fuente no verificada. Lee el análisis antes de decidir si confías en el autor.
+skills.hub.installBlockedMessage#0:one&1:none: El análisis de seguridad marcó 1 elemento para revisar. Lee el análisis antes de decidir si confías en el autor.
+skills.hub.installBlockedMessage#0=0: El análisis de seguridad marcó patrones de riesgo para revisar y la skill proviene de una fuente no verificada. Lee el análisis antes de decidir si confías en el autor.
+skills.hub.installBlockedMessage#0=0&1:none: El análisis de seguridad marcó patrones de riesgo para revisar. Lee el análisis antes de decidir si confías en el autor.
+skills.hub.installBlockedMessage#1:none: El análisis de seguridad marcó {0} elementos para revisar. Lee el análisis antes de decidir si confías en el autor.
 skills.hub.installBlockedTitle: No se pudo instalar {0}
 skills.hub.installStarted: Instalando {0}…
 skills.hub.installed: Instalado
@@ -7096,6 +7374,11 @@ skills.hub.policyAsk: Revisar antes de instalar
 skills.hub.policyBlock: Instalación bloqueada por la política
 skills.hub.preview: Vista previa
 skills.hub.previewFailed: No se pudo cargar la vista previa de la skill
+skills.hub.resultCount#*: '{0} resultados en {1} ms'
+skills.hub.resultCount#0:one: 1 resultado
+skills.hub.resultCount#0:one&1:one: 1 resultado en {1} ms
+skills.hub.resultCount#0:one&1:other: 1 resultado en {1} ms
+skills.hub.resultCount#1:none: '{0} resultados'
 skills.hub.scan: Analizar
 skills.hub.scanFailed: Falló el análisis de seguridad
 skills.hub.scanning: Analizando…
@@ -7139,6 +7422,8 @@ skills.plugins.autoUpdate: Actualización automática
 skills.plugins.autoUpdateFailed: No se pudo cambiar la actualización automática de plugins
 skills.plugins.autoUpdateTip: Aplicar las actualizaciones de plugins automáticamente cuando el gateway compruebe (cada {0} h). El código nuevo se carga en sesiones nuevas.
 skills.plugins.capabilitiesTitle: Capacidades del host
+skills.plugins.catalogProvenance#*: Instalado desde el catálogo de Hermes en el commit fijado {0}.
+skills.plugins.catalogProvenance#0:none: Instalado desde el catálogo de Hermes.
 skills.plugins.checkFailed: No se pudieron buscar actualizaciones
 skills.plugins.checkForUpdates: Buscar actualizaciones
 skills.plugins.checkUnsupported: Este backend no puede buscar actualizaciones de plugins. Actualiza Hermes para activarlo
@@ -7199,6 +7484,8 @@ skills.plugins.previewScriptRevoke: Revocar el acceso a {0}
 skills.plugins.previewScriptRevokeUnsaved: No se pudo guardar el cambio, así que solo dura hasta que Hermes se reinicie. {0} queda bloqueado en {1} por ahora.
 skills.plugins.previewScriptRevoked: '{0} ya no puede ejecutar scripts en {1}.'
 skills.plugins.restartRequired: Reinicio necesario
+skills.plugins.restartRequiredBanner#*: '{0} plugins necesitan reiniciar Hermes para surtir efecto: {1}.'
+skills.plugins.restartRequiredBanner#0:one: '{1} necesita reiniciar Hermes para surtir efecto.'
 skills.plugins.restartRequiredTip: Reinicia Hermes para que este plugin surta efecto.
 skills.plugins.restartRequiredToast: '{0} está activado. Reinicia Hermes para que surta efecto.'
 skills.plugins.serverStates.app_not_running: la app no se está ejecutando
@@ -7232,6 +7519,10 @@ skills.plugins.uninstallTip: Desinstalar {0} de {1}
 skills.plugins.uninstalled: '{0} desinstalado. Reinicia el gateway para descargarlo.'
 skills.plugins.uninstalledDesktop: '{0} desinstalado.'
 skills.plugins.updateAll: Actualizar todo
+skills.plugins.updateAllDone#*: '{0} actualizados, {1} por revisar, {2} fallidos'
+skills.plugins.updateAllDone#1=0: '{0} actualizados, {2} fallidos'
+skills.plugins.updateAllDone#1=0&2=0: '{0} actualizados'
+skills.plugins.updateAllDone#2=0: '{0} actualizados, {1} por revisar'
 skills.plugins.updateAllFailed: No se pudieron actualizar los plugins
 skills.plugins.updateAllNone: Todos los plugins están al día
 skills.plugins.updateAllTip: Comprobar todos los plugins instalados y aplicar las actualizaciones que no requieren revisión
@@ -7240,12 +7531,16 @@ skills.plugins.updateConsentConfirm: Aplicar actualización
 skills.plugins.updateConsentTitle: '{0} pide más'
 skills.plugins.updateFailed: No se pudo actualizar {0}
 skills.plugins.updateScanBlocked: El análisis de seguridad bloqueó la actualización de {0} (veredicto «peligroso»). No se puede omitir.
+skills.plugins.updateScanBody#*: 'La actualización de {0} recibió el veredicto «precaución» ({1} hallazgos). Se analiza cada actualización. Aplícala solo si confías en la fuente:'
+skills.plugins.updateScanBody#1:one: 'La actualización de {0} recibió el veredicto «precaución» (1 hallazgo). Se analiza cada actualización. Aplícala solo si confías en la fuente:'
 skills.plugins.updateScanConfirm: Actualizar de todos modos
 skills.plugins.updateScanMore: + {0} más
 skills.plugins.updateScanTitle: El análisis de seguridad marcó {0}
 skills.plugins.updateToPin: Actualizar a {0}
 skills.plugins.updated: '{0} se actualizó al commit fijado actual del catálogo. Reinicia el gateway para aplicarlo.'
 skills.plugins.updatedGit: '{0} se actualizó al último commit.'
+skills.plugins.updatesAvailable#*: '{0} actualizaciones de plugins disponibles'
+skills.plugins.updatesAvailable#0:one: 1 actualización de plugin disponible
 skills.plugins.updatesSection: Actualiza
 skills.plugins.updatingAll: Actualizando…
 skills.plugins.useDesktopHalfInApp: Usar {0} en la app
@@ -7269,6 +7564,8 @@ skills.sortMostUsedDesc: ↓ Más usadas
 skills.tabPlugins: Plugins
 skills.tabSkills: Skills
 skills.tabToolsets: Conjuntos de herramientas
+skills.toggleToolset#*: Activar/desactivar conjunto de herramientas {0} activado
+skills.toggleToolset#1:none: Activar/desactivar conjunto de herramientas {0} desactivado
 skills.toolSecretsHint: Claves API, endpoints y proveedores que usa este agente. Los inicios de sesión de proveedores pueden compartirse entre agentes; las cuentas de conectores alojados se comparten entre los agentes que usan la misma cuenta de Nous.
 skills.toolsetDisabled: Conjunto desactivado
 skills.toolsetEnabled: Conjunto activado
@@ -7289,6 +7586,8 @@ starmap.filterUsed: Usado
 starmap.importBtn: Cargar
 starmap.importEmpty: Pega un código de mapa para cargarlo.
 starmap.importMap: Importar un mapa
+starmap.importSuccess#*: Se cargó un mapa con {0} nodos.
+starmap.importSuccess#0:one: Se cargó un mapa con 1 nodo.
 starmap.importedBadge: mapa importado
 starmap.loadFailed: No se pudo cargar el grafo de memoria
 starmap.loading: Cargando…
@@ -7312,6 +7611,8 @@ statusStack.coding.ahead: '{0} por delante'
 statusStack.coding.behind: '{0} por detrás'
 statusStack.coding.branchInFolder: '{0}, activa en {1}'
 statusStack.coding.branchOffFrom: Nueva rama desde {0}
+statusStack.coding.changed#*: '{0} cambios'
+statusStack.coding.changed#0:one: 1 cambio
 statusStack.coding.clean: Limpio
 statusStack.coding.close: Cerrar
 statusStack.coding.commit: Hacer commit
@@ -7340,6 +7641,8 @@ statusStack.coding.review: Revisar
 statusStack.coding.scopeBranch: Rama
 statusStack.coding.scopeLastTurn: Último turno
 statusStack.coding.scopeUncommitted: Sin confirmar
+statusStack.coding.sessionBranches#*: '{0} ramas'
+statusStack.coding.sessionBranches#0:one: 1 rama
 statusStack.coding.sessionBranchesTitle: Ramas en las que trabaja este chat
 statusStack.coding.stage: Preparar
 statusStack.coding.stageAll: Preparar todo
@@ -7388,10 +7691,14 @@ statusStack.control.dueWaitingForIdle: 'pendiente: esperando inactividad'
 statusStack.control.gateAttempts: '{0}/{1} intentos'
 statusStack.control.gateCommand: Comando
 statusStack.control.gateLastExit: 'Código de salida: {0}'
+statusStack.control.gateLastExit#*: 'Código de salida: {0}'
+statusStack.control.gateLastExit#0:none: Pendiente
 statusStack.control.gateTimeout: tiempo límite de {0} s
 statusStack.control.goalActions: Acciones del objetivo
 statusStack.control.goalActiveTurns: Turno {0}/{1}
 statusStack.control.goalDetailsTitle: Detalles del objetivo
+statusStack.control.goalDoneTurns#*: '{0} turnos'
+statusStack.control.goalDoneTurns#0:one: 1 turno
 statusStack.control.goalIdleDays: inactivo {0} d
 statusStack.control.goalIdleHours: inactivo {0} h
 statusStack.control.goalTurn: Turno {0}
@@ -7400,6 +7707,8 @@ statusStack.control.heartbeatActive: Heartbeat activo
 statusStack.control.heartbeatEveryHours: cada {0} h
 statusStack.control.heartbeatEveryMinutes: cada {0} min
 statusStack.control.heartbeatEverySeconds: cada {0} s
+statusStack.control.heartbeatFiredCount#*: Se activó {0} veces
+statusStack.control.heartbeatFiredCount#0:one: Se activó 1 vez
 statusStack.control.heartbeatNext: próximo {0}
 statusStack.control.heartbeatPaused: Heartbeat en pausa
 statusStack.control.loopActions: Acciones del bucle
@@ -7415,6 +7724,8 @@ statusStack.control.loopFinished: Bucle terminado
 statusStack.control.loopNext: próxima {0}
 statusStack.control.loopPaused: Bucle en pausa
 statusStack.control.loopRunCount: Ejecución {0}/{1}
+statusStack.control.loopRuns#*: '{0} ejecuciones'
+statusStack.control.loopRuns#0:one: 1 ejecución
 statusStack.control.loopSelfPaced: a su ritmo
 statusStack.control.loopUntilLabel: Condición de fin
 statusStack.control.noCriteria: Sin criterios
@@ -7452,6 +7763,10 @@ statusStack.running: En ejecución
 statusStack.showStack: Mostrar la pila de estado
 statusStack.stop: Detener
 statusStack.subagent: Subagente
+statusStack.subagents#*: '{0} subagentes'
+statusStack.subagents#0:one: 1 subagente
+statusStack.tasksRunning#*: '{0} tareas en curso'
+statusStack.tasksRunning#0:one: 1 tarea en curso
 statusStack.todos: Tareas {0}/{1}
 tips.close: No volver a mostrar este consejo
 tips.items.artifacts.text: Imágenes, archivos y enlaces de cada sesión, indexados en un solo lugar.
@@ -7491,6 +7806,8 @@ titlebar.showRightSidebar: Mostrar barra lateral derecha
 titlebar.showSidebar: Mostrar barra lateral
 titlebar.swapSidebarSides: Intercambiar lados de las barras laterales
 titlebar.unmuteHaptics: Activar háptica
+titlebar.unreadSessions#*: '{0} sesiones sin leer'
+titlebar.unreadSessions#0:one: 1 sesión sin leer
 ui.logs.bottom: Ir al final
 ui.logs.search: Buscar en los registros…
 ui.logs.top: Ir al inicio
@@ -7502,6 +7819,8 @@ ui.pagination.previousAria: Ir a la página anterior
 ui.search.clear: Limpiar búsqueda
 ui.sidebar.description: Muestra la barra lateral móvil.
 ui.sidebar.title: Barra lateral
+ui.sidebar.toggle#*: Mostrar barra lateral
+ui.sidebar.toggle#0:none: Ocultar barra lateral
 updates.allSetTitle: Todo listo
 updates.appName: Hermes
 updates.applyStatus.failed: Falló la actualización del backend.
@@ -7589,6 +7908,8 @@ updates.manualUnavailableTitle: No se puede actualizar desde aquí
 updates.maybeLater: Quizá más tarde
 updates.minAgo: hace {0} min
 updates.mixedBlockerBody: Hermes puede cerrar las vistas previas locales que se indican abajo. Los demás procesos deben cerrarse manualmente antes de continuar con la actualización.
+updates.moreChanges#*: + {0} cambios incluidos.
+updates.moreChanges#0:one: + 1 cambio incluido.
 updates.never: nunca
 updates.notAvailableTitle: Actualización no disponible
 updates.notNow: Ahora no
@@ -7617,6 +7938,8 @@ updates.tryAgain: Intentar de nuevo
 updates.unsupportedMessage: Esta versión de Hermes no puede actualizarse desde la app.
 updates.updateNow: Actualizar ahora
 updates.updatePreparingBackground: Preparando actualización en segundo plano…
+updates.updateReady#*: Hay una actualización lista ({0} cambios incluidos).
+updates.updateReady#0:one: Hay una actualización lista (1 cambio incluido).
 updates.updateReadyUnknown: Hay una nueva actualización lista.
 updates.updateStagedReady: Actualización lista — reinicia para aplicar
 updates.version: Versión {0}
@@ -7647,6 +7970,8 @@ updates.wait.cancelling: Cancelando…
 updates.wait.continueInBackground: Continuar en segundo plano
 updates.wait.forceAction: Detener trabajo activo y actualizar ahora
 updates.wait.forceConfirmAction: Detener y actualizar ahora
+updates.wait.forceConfirmBody#*: Esto interrumpe {0} tareas en ejecución para que el backend se reinicie de inmediato.
+updates.wait.forceConfirmBody#0:one: Esto interrumpe 1 tarea en ejecución para que el backend se reinicie de inmediato.
 updates.wait.forceConfirmTitle: ¿Detener el trabajo activo y actualizar ahora?
 updates.wait.forcing: Deteniendo trabajo activo…
 updates.wait.keepWaiting: Seguir esperando
@@ -7656,8 +7981,14 @@ updates.wait.kindRoutine: Rutina en ejecución
 updates.wait.kindSubagent: Subagente
 updates.wait.kindWork: Tarea activa
 updates.wait.openChat: Abrir chat
+updates.wait.pillHint#*: esperando · {0}
+updates.wait.pillHint#0=0: esperando
+updates.wait.pillTooltip#*: Actualización del backend esperando {0} tareas activas — haz clic para ver
+updates.wait.pillTooltip#0:one: Actualización del backend esperando 1 tarea activa — haz clic para ver
 updates.wait.preflightBody: El trabajo en curso nunca se interrumpe. Iniciar la actualización ahora espera a que terminen antes de reiniciar.
 updates.wait.preflightErrorHeading: No se pudo comprobar si hay tareas activas
+updates.wait.preflightHeading#*: '{0} tareas activas en curso'
+updates.wait.preflightHeading#0:one: 1 tarea activa en curso
 updates.wait.retryCheck: Reintentar comprobación
 updates.wait.updateWhenIdle: Actualizar al quedar inactivo
 updates.wait.waitingBody: El trabajo en curso nunca se interrumpe. La actualización continuará automáticamente cuando termine.
@@ -7721,6 +8052,8 @@ webhooks.search: Buscar webhooks…
 webhooks.secretOnce: Secreto (se muestra una vez)
 webhooks.signatureOptions.generic: Genérica (con marca de tiempo)
 webhooks.subscriptions: Suscripciones ({0})
+webhooks.toggleFailed#*: No se pudo activar "{0}"
+webhooks.toggleFailed#1:none: No se pudo desactivar "{0}"
 webhooks.webhookUrl: URL del webhook
 zones.closeAll: Cerrar todo
 zones.closeOthers: Cerrar las demás
@@ -7760,6 +8093,7 @@ zones.showStripTab: Mostrar {0}
 zones.showTabStrip: Mostrar pestañas
 zones.tabActions: Acciones de {0}
 zones.tabCount: '{0} pestañas'
+zones.tabCount#*: '{0} pestañas'
 zones.templateColumns: Columnas
 zones.templateGrid: Cuadrícula
 zones.templatePriority: Prioridad

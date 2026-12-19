@@ -1,8 +1,14 @@
+agents.activeCount#*: '{0} активных'
+agents.activeCount#0:few: '{0} активно'
+agents.activeCount#0:one: '{0} активен'
 agents.ageDays: '{0}д назад'
 agents.ageHours: '{0}ч назад'
 agents.ageMinutes: '{0}м назад'
 agents.ageNow: только что
 agents.ageSeconds: '{0}с назад'
+agents.agentsCount#*: '{0} агентов'
+agents.agentsCount#0:few: '{0} агента'
+agents.agentsCount#0:one: '{0} агент'
 agents.close: Закрыть агентов
 agents.delegation: Делегирование {0}
 agents.done: Готово
@@ -12,8 +18,16 @@ agents.emptyDesc: Когда ход делегирует работу, доче�
 agents.emptyTitle: Нет активных субагентов
 agents.extendedTranscript: Подробный журнал
 agents.failed: Ошибка
+agents.failedCount#*: '{0} с ошибками'
+agents.failedCount#0:one: '{0} с ошибкой'
 agents.files: Файлы
+agents.filesCount#*: '{0} файлов'
+agents.filesCount#0:few: '{0} файла'
+agents.filesCount#0:one: '{0} файл'
 agents.moreAgents: Ещё {0} агентов
+agents.moreFiles#*: +ещё {0} файлов
+agents.moreFiles#0:few: +ещё {0} файла
+agents.moreFiles#0:one: +ещё {0} файл
 agents.queued: В очереди
 agents.requestRejected: Субагент не принял запрос
 agents.running: Выполняется
@@ -25,16 +39,31 @@ agents.streaming: Стримится
 agents.subtitle: Активные субагенты текущего хода в реальном времени.
 agents.title: Дерево запусков
 agents.tokens: '{0} ток'
+agents.toolsCount#*: '{0} инструментов'
+agents.toolsCount#0:few: '{0} инструмента'
+agents.toolsCount#0:one: '{0} инструмент'
 agents.transcriptTruncated: Последние 16 КиБ
 agents.transcriptUnavailable: Текущий журнал недоступен
 agents.updatedAgo: обновлено {0}
 agents.waitingActivity: Ожидание активности
+agents.workers#*: '{0} воркеров'
+agents.workers#0:few: '{0} воркера'
+agents.workers#0:one: '{0} воркер'
+agents.workersActive#*: '{0} активных'
+agents.workersActive#0:few: '{0} активно'
+agents.workersActive#0:one: '{0} активен'
 appTour.capabilities.title: Возможности
 appTour.messaging.title: Сообщения
+artifactCard.generating#*: Генерация… {0} строк
+artifactCard.generating#0:few: Генерация… {0} строки
+artifactCard.generating#0:one: Генерация… {0} строка
 artifactCard.kind.code: Код
 artifactCard.kind.html: Интерактивная страница
 artifactCard.kind.svg: Графика
 artifactCard.open: Открыть
+artifactCard.versionBadge#*: '{0} версий'
+artifactCard.versionBadge#0:few: '{0} версии'
+artifactCard.versionBadge#0:one: '{0} версия'
 artifactPreview.copyContent: Копировать содержимое
 artifactPreview.download: Скачать
 artifactPreview.latest: Последняя
@@ -177,6 +206,9 @@ assistant.mcpSetup.removeAction: Удалить
 assistant.mcpSetup.removeTitle: Удалить MCP-серверы
 assistant.mcpSetup.removed: Сервер {0} удалён
 assistant.mcpSetup.sendFailed: Не удалось отправить ответ на настройку MCP
+assistant.mcpSetup.toolCount#*: '{0} инструментов'
+assistant.mcpSetup.toolCount#0:few: '{0} инструмента'
+assistant.mcpSetup.toolCount#0:one: '{0} инструмент'
 assistant.mcpSetup.updateAction: Обновить
 assistant.mcpSetup.updateTitle: Обновить MCP-серверы
 assistant.mcpSetup.updated: Сервер {0} обновлён
@@ -207,6 +239,8 @@ assistant.thread.errorCodes.agent_init_failed.body: Hermes не удалось �
 assistant.thread.errorCodes.agent_init_failed.title: Не удалось начать этот чат
 assistant.thread.errorCodes.cron_session_read_only.body: Он только выполняет эту задачу, поэтому ваше сообщение не было выполнено. Начните новый чат, чтобы отправить его.
 assistant.thread.errorCodes.cron_session_read_only.title: Этот чат относится к запланированной задаче
+assistant.thread.errorCodes.data_policy_denied.body#*: В этом чате есть результат из подключённого приложения. {1} у {0} может обучаться на ваших данных, поэтому Hermes его не отправил. Выберите модель, которая этого не делает, или начните новый чат.
+assistant.thread.errorCodes.data_policy_denied.body#1:none: В этом чате есть результат из подключённого приложения. Эта модель у {0} может обучаться на ваших данных, поэтому Hermes его не отправил. Выберите модель, которая этого не делает, или начните новый чат.
 assistant.thread.errorCodes.data_policy_denied.title: Этому чату нужна модель, которая не обучается на ваших данных
 assistant.thread.errorCodes.launch_credentials_unavailable.body: Этот чат был начат с ключом API, который с тех пор изменили или удалили, поэтому ваше сообщение не отправлено. Открытый чат никогда сам не переключается на другой ключ. Нажмите «Start new session», чтобы использовать текущий ключ.
 assistant.thread.errorCodes.launch_credentials_unavailable.title: Ключ API этого чата изменился
@@ -241,6 +275,8 @@ assistant.thread.errorSetupGuideLink: Руководство по настрой
 assistant.thread.errorStartNewChatLink: Начать новый чат
 assistant.thread.errorSwitchModelFailed: Не удалось переключить модель
 assistant.thread.errorSwitchProvider: Сменить провайдера
+assistant.thread.errorSwitchToModel#*: Переключиться на {0} ({1})
+assistant.thread.errorSwitchToModel#1:none: Переключиться на {0}
 assistant.thread.errorUpgradePlan: Повысить тариф
 assistant.thread.errorUseCredits: Включить «Продолжать за кредиты»
 assistant.thread.errorUseCreditsFailed: Не удалось включить «Продолжать за кредиты»
@@ -248,6 +284,9 @@ assistant.thread.expandMessage: Развернуть сообщение
 assistant.thread.failedTurnRetry.action: Отправьте его снова
 assistant.thread.failedTurnRetry.after: ', если всё ещё хотите, чтобы я его выполнил.'
 assistant.thread.failedTurnRetry.before: "Ваш запрос не был обработан. "
+assistant.thread.filesChanged#*: '{0} файлов изменено'
+assistant.thread.filesChanged#0:few: '{0} файла изменено'
+assistant.thread.filesChanged#0:one: '{0} файл изменён'
 assistant.thread.goForward: Двигаться вперёд
 assistant.thread.loadingResponse: Hermes загружает ответ
 assistant.thread.loadingSession: Загрузка сеанса
@@ -260,6 +299,7 @@ assistant.thread.readAloudFailed: Не удалось зачитать вслу�
 assistant.thread.readAloudFullResponseHint: 'Shift+клик: прочитать весь ответ'
 assistant.thread.refresh: Обновить
 assistant.thread.reply: Ответить
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: Вы
 assistant.thread.replyingTo: 'Ответ: {0}'
 assistant.thread.restoreBody: Всё, что было после этого промпта, будет удалено из разговора, и промпт запустится снова отсюда.
@@ -269,7 +309,14 @@ assistant.thread.restoreFromHere: Восстановить чекпоинт — 
 assistant.thread.restoreNext: Восстановить следующий чекпоинт
 assistant.thread.restorePrevious: Восстановить предыдущий чекпоинт
 assistant.thread.restoreTitle: Восстановить до этого чекпоинта?
+assistant.thread.resumeWhenBackgroundDone#*: Продолжится, когда {0} фоновых задач завершатся
+assistant.thread.resumeWhenBackgroundDone#0:few: Продолжится, когда {0} фоновые задачи завершатся
+assistant.thread.resumeWhenBackgroundDone#0:one: Продолжится, когда {0} фоновая задача завершатся
+assistant.thread.resumeWhenBackgroundDone#0=1: Продолжится, когда фоновая задача завершится
 assistant.thread.reviewChanges: Проверить
+assistant.thread.reviewGroup#*: '{0} проверок самоулучшения'
+assistant.thread.reviewGroup#0:few: '{0} проверки самоулучшения'
+assistant.thread.reviewGroup#0:one: '{0} проверка самоулучшения'
 assistant.thread.reviewingToolOutput: Обработка вывода инструмента
 assistant.thread.saidAloud: Сказано вслух
 assistant.thread.scrollToBottom: Прокрутить вниз
@@ -317,17 +364,24 @@ assistant.tool.copyQuery: Копировать запрос
 assistant.tool.copyResults: Копировать результаты
 assistant.tool.copyUrl: Копировать URL
 assistant.tool.failedCalls: 'Вызовов с ошибкой: {0}'
+assistant.tool.failedCalls#*: 'Вызовов с ошибкой: {0}'
+assistant.tool.failedMany#*: '{0} шагов не удалось'
+assistant.tool.failedMany#0:few: '{0} шага не удалось'
+assistant.tool.failedMany#0:one: '{0} шаг не удался'
 assistant.tool.failedOne: 1 шаг не удался
 assistant.tool.loadFullOutputFailed: Не удалось загрузить полный вывод
 assistant.tool.loadingFullOutput: Загрузка…
 assistant.tool.memoryWriteNoted: Запись в память отмечена
 assistant.tool.notRecordedCalls: 'Ещё вызовов без записи: {0}'
+assistant.tool.notRecordedCalls#*: 'Ещё вызовов без записи: {0}'
 assistant.tool.outputAlt: Вывод инструмента
 assistant.tool.prefixes.browser: Браузер
 assistant.tool.prefixes.web: Веб
 assistant.tool.previewSummary: Предпросмотр (всего {0})
 assistant.tool.previewSummaryUnknown: Показан предпросмотр
 assistant.tool.rawResponse: Сырой ответ
+assistant.tool.recoveredMany#*: Восстановлено после {0} неудачных шагов
+assistant.tool.recoveredMany#0:one: Восстановлено после {0} неудачного шага
 assistant.tool.recoveredOne: Восстановлено после 1 неудачного шага
 assistant.tool.renderingImage: Рендеринг изображения
 assistant.tool.resultInterrupted: Прервано
@@ -689,6 +743,9 @@ commandCenter.noModelUsage: Использование моделей пока �
 commandCenter.noResults: Совпадающие результаты не найдены.
 commandCenter.noSessions: Сеансов пока нет.
 commandCenter.noSkillActivity: Активности навыков пока нет.
+commandCenter.noUsage#*: Нет использования за последние {0} дней.
+commandCenter.noUsage#0:few: Нет использования за последние {0} дня.
+commandCenter.noUsage#0:one: Нет использования за последние {0} день.
 commandCenter.openBrowser: Переключить браузер
 commandCenter.openFolder: Открыть папку как проект…
 commandCenter.openFolderAt: Открыть папку как проект — {0}
@@ -704,6 +761,8 @@ commandCenter.pets.noneAvailable: Питомцев пока нет — выбе�
 commandCenter.pets.placeholder: Поиск питомцев…
 commandCenter.pets.staleBackend: Перезапустите Hermes, чтобы использовать питомцев — бэкенд старше этой функции.
 commandCenter.pets.title: Питомцы
+commandCenter.pets.toggleFailed#*: Не удалось включить питомца.
+commandCenter.pets.toggleFailed#0:none: Не удалось отключить питомца.
 commandCenter.pets.turnOff: Отключить
 commandCenter.pets.turnOn: Включить
 commandCenter.pinSession: Закрепить сеанс
@@ -733,6 +792,7 @@ commandCenter.settingsFields: Поля настроек
 commandCenter.sharedGatewayRestartConfirm: Перезапустить все
 commandCenter.sharedGatewayRestartDescription: 'Все боты на этом устройстве переподключатся: {0}'
 commandCenter.sharedGatewayRestartTitle: Перезапустить общий шлюз?
+commandCenter.sharedGatewayRestarted#*: 'Общий шлюз перезапущен (ботов: {0})'
 commandCenter.startInBranch: Новый диалог в {0}
 commandCenter.statApiCalls: Вызовы API
 commandCenter.statCost: Оценка стоимости
@@ -797,6 +857,9 @@ composer.attachTipSimple: Перетащите файлы или вставьт�
 composer.attachUrlDesc: Hermes загрузит страницу и добавит её как контекст для этого хода.
 composer.attachUrlTitle: Прикрепить URL
 composer.attachmentOnly: Ход только с вложениями
+composer.attachments#*: '{0} вложений'
+composer.attachments#0:few: '{0} вложения'
+composer.attachments#0:one: '{0} вложение'
 composer.browseAllSessions: Все сеансы…
 composer.cancelDictation: Отменить диктовку
 composer.changeModel: Сменить модель
@@ -1016,6 +1079,8 @@ composer.voiceAccessNextPinned: 'Следующий звонок: недосту
 composer.voiceAccessNextSubscription: 'Следующий звонок: план {0}'
 composer.voiceAccessNoSubscription: 'У {0} нет входа по подписке: он работает по вашему API-ключу {1}.'
 composer.voiceAccessNotSignedIn: 'Вход {0}: не подключён'
+composer.voiceAccessNous#*: 'Кредиты Nous: доступны (платный аккаунт Nous)'
+composer.voiceAccessNous#0:none: 'Кредиты Nous: недоступны (нужен платный аккаунт Nous)'
 composer.voiceAccessNousOnly: Только кредиты Nous
 composer.voiceAccessNousRefresh: 'Кредиты Nous: вход в Nous обновится при начале звонка'
 composer.voiceAccessSignedIn: 'Вход {0}: подключён'
@@ -1084,6 +1149,7 @@ connectorsPage.accounts.aliasTaken: Это имя уже занято.
 connectorsPage.accounts.heading: Аккаунты
 connectorsPage.accounts.remove: Удалить
 connectorsPage.accounts.rename: Переименование
+connectorsPage.accounts.renameLabel: Новое имя для {0}
 connectorsPage.accounts.status.inactive: Неактивно
 connectorsPage.accounts.status.pending: Ожидание входа
 connectorsPage.add.authNone: Нет
@@ -1169,10 +1235,15 @@ cron.control.catchUpHint: Что делать с запусками, пропу�
 cron.control.catchUpLabel: Пропущенные запуски
 cron.control.failedStop: Не удалось остановить запуск
 cron.control.finishedFirst: Запуск завершился до остановки
+cron.control.lastCancelled#*: 'Последний запуск отменён: {0}'
+cron.control.lastCancelled#0:none: Последний запуск отменён
 cron.control.nothingToStop: Нет активного запуска
 cron.control.stop: Остановить
 cron.control.stopped: Запуск отменён
 cron.control.stopping: Остановка…
+cron.count#*: '{0} задач'
+cron.count#0:few: '{0} задачи'
+cron.count#0:one: '{0} задача'
 cron.createAction: Создать cron
 cron.createDesc: Запланируйте промпт для автоматического выполнения. Используйте синтаксис cron или фразу вроде «каждые 15 минут».
 cron.createTitle: Новая cron-задача
@@ -1314,6 +1385,8 @@ desktop.imageDownloadFailed: Загрузка изображения не уда
 desktop.imagePreviewFailed: Предпросмотр изображения не удался
 desktop.imageSaved: Изображение сохранено
 desktop.imageWriteFailed: Не удалось записать изображение на диск.
+desktop.machineUnreachable#*: Нет связи с {0}
+desktop.machineUnreachable#0:none: Нет связи с машиной
 desktop.modelSwitchConfirmBody: Эта смена модели требует подтверждения.
 desktop.modelSwitchConfirmLabel: Всё равно переключить
 desktop.modelSwitchConfirmTitle: Переключиться на {0}?
@@ -1351,6 +1424,9 @@ desktop.sessionOwnerConflictTitle: Не удалось открыть этот �
 desktop.sessionReconnectFailed: Не удалось переподключиться к этому сеансу
 desktop.sessionUnavailable: Сеанс недоступен
 desktop.setProfileFailed: Не удалось установить профиль
+desktop.skillCommandsAvailable#*: '{0} команд навыка доступно.'
+desktop.skillCommandsAvailable#0:few: '{0} команды навыка доступно.'
+desktop.skillCommandsAvailable#0:one: '{0} команда навыка доступно.'
 desktop.slashCommandIgnoredBody: Эта команда не отправила вложения. Они остались в черновике.
 desktop.slashCommandIgnoredTitle: Вложения не отправлены
 desktop.steerAttachmentsIgnoredBody: Направление не может содержать вложения; используйте /queue или отправьте после завершения хода.
@@ -1364,6 +1440,8 @@ desktop.unknownProfile: Неизвестный профиль
 desktop.warningLine: 'предупреждение: {0}'
 desktop.yoloArmed: YOLO включён для этого чата
 desktop.yoloOff: YOLO выключен
+desktop.yoloSystem#*: YOLO включён для этого сеанса
+desktop.yoloSystem#0:none: YOLO выключен для этого сеанса
 desktop.yoloToggleFailed: Не удалось переключить YOLO
 desktop.zoomIn: Увеличить
 desktop.zoomOut: Уменьшить
@@ -1450,9 +1528,13 @@ firstRun.tours.full: Покажи всё
 firstRun.tours.quick: Быстрый тур
 firstRun.tours.skip: Пропустить, давай что-нибудь сделаем
 firstRun.useName: Использовать «{0}»
+freePlanLimit.body#*: Ваш бесплатный лимит обновится в {0}. Тарифы от 20 долларов США в месяц включают квоту для любых моделей и доступ к Hermes в облаке. Hermes продолжит работу, даже если вы выключите компьютер.
+freePlanLimit.body#0:none: Тарифы от 20 долларов США в месяц включают квоту для любых моделей и доступ к Hermes в облаке. Hermes продолжит работу, даже если вы выключите компьютер.
 freePlanLimit.sendPrompt: Отправить предыдущее сообщение
 freePlanLimit.sendWhenResets: Отправить после обновления лимита
 freePlanLimit.sendsAt: Отправка в {0}
+freePlanLimit.status#*: Бесплатный лимит исчерпан · Обновится в {0}
+freePlanLimit.status#0:none: Бесплатный лимит исчерпан
 freePlanLimit.title: Вы исчерпали бесплатный лимит
 freePlanLimit.viewPlans: Посмотреть тарифы
 freePlanLimit.welcomeBack: С возвращением! Отправить ваше предыдущее сообщение?
@@ -1528,6 +1610,9 @@ install.installCommand: Команда установки
 install.installLocalDesc: Скачайте Hermes, создайте его Python-окружение и запустите бэкенд на этом компьютере.
 install.installLocalTitle: Установить Hermes локально
 install.installTo: Будет установлено в
+install.lines#*: '{0} строк'
+install.lines#0:few: '{0} строки'
+install.lines#0:one: '{0} строка'
 install.localStartUnavailable: Не удалось начать локальную установку. Перезапустите Hermes Desktop и попробуйте снова.
 install.noOutput: Вывода пока нет.
 install.oneTimeTitle: Hermes требует одноразовой установки
@@ -1556,6 +1641,8 @@ install.stageStates.running: Установка
 install.stageStates.skipped: Пропущено
 install.stageStates.succeeded: Готово
 install.testConnection: Проверить соединение
+install.testSucceeded#*: Подключено к {0} ({1}).
+install.testSucceeded#1:none: Подключено к {0}.
 install.tokenDesc: Вставьте сессионный токен из файла .env удалённого шлюза.
 install.tokenTitle: Сессионный токен
 install.transcriptSaved: Полный транскрипт сохранён в
@@ -1822,6 +1909,9 @@ messaging.openDocs: Открыть документацию
 messaging.openLogs: Открыть журналы
 messaging.openSetupGuide: Открыть руководство по настройке
 messaging.pairingLockedOut: Слишком много неудачных одобрений — эта платформа заблокирована. Попробуйте позже.
+messaging.pendingAria#*: '{0} ожидающих запросов на сопряжение'
+messaging.pendingAria#0:few: '{0} ожидающих запроса на сопряжение'
+messaging.pendingAria#0:one: '{0} ожидающий запрос на сопряжение'
 messaging.pendingRequests: Ожидающие запросы ({0})
 messaging.platformDisabled: '{0} отключено'
 messaging.platformEnabled: '{0} включено'
@@ -1920,6 +2010,8 @@ messaging.turnOn: Включить {0}
 messaging.unknown: Неизвестно
 messaging.unsavedChanges: Несохранённые изменения
 messaging.waitingChip: '{0} ожидает'
+messaging.waitingSince#*: '{0}м назад'
+messaging.waitingSince#0=0: только что
 modelAssignment.confirmAction: Подтверждение
 modelAssignment.saveFailed: Hermes не сохранил это изменение модели.
 modelPicker.addCustomModelAction: Добавить свою модель…
@@ -1937,6 +2029,7 @@ modelPicker.limitNames.month: месячный лимит
 modelPicker.limitNames.top_tier: месячный лимит крупных моделей
 modelPicker.limitNames.week: недельный лимит
 modelPicker.limitReached: Достигнут {0}
+modelPicker.limitReached#*: Достигнут {0}
 modelPicker.limitThenCredits: платные модели теперь используют ваши кредиты (оплата по факту)
 modelPicker.limitThenCreditsLarge: крупные модели теперь используют ваши кредиты (оплата по факту)
 modelPicker.limitThenWait: до сброса только бесплатные модели
@@ -1981,6 +2074,7 @@ notifications.backendOutOfDateMessage: Ваш бэкенд Hermes старше �
 notifications.backendOutOfDateTitle: Устаревший бэкенд
 notifications.clearAll: Очистить всё
 notifications.configIssues.message: 'Hermes нашёл в config.yaml проблем: {0}. Эти настройки могут игнорироваться, пока их не исправят.'
+notifications.configIssues.message#*: 'Hermes нашёл в config.yaml проблем: {0}. Эти настройки могут игнорироваться, пока их не исправят.'
 notifications.configIssues.title: Проблемы в config.yaml
 notifications.copyDetail: Копировать подробность
 notifications.copyDetailFailed: Не удалось скопировать подробность уведомления
@@ -1992,6 +2086,8 @@ notifications.errors.diskFull: Диск заполнен — освободит�
 notifications.errors.elevenLabsNeedsKey: Для STT ElevenLabs нужен ELEVENLABS_API_KEY.
 notifications.errors.elevenLabsRejectedKey: ElevenLabs отклонил API-ключ (401).
 notifications.errors.errorPage: Сервер вернул ошибку ({0}). Попробуйте ещё раз.
+notifications.errors.errorPage#*: Сервер вернул ошибку ({0}). Попробуйте ещё раз.
+notifications.errors.errorPage#0:none: Сервер вернул ошибку. Попробуйте ещё раз.
 notifications.errors.gatewayAuthFailed: Аутентификация шлюза не удалась — проверьте API_SERVER_KEY.
 notifications.errors.gatewayConnectionChanged: Hermes переподключился, пока это выполнялось. Попробуйте снова.
 notifications.errors.gatewayDisconnected: Соединение с Hermes потеряно. Оно восстановится само; повторите через минуту.
@@ -2015,6 +2111,9 @@ notifications.mcp.needsAuthMessage: Для MCP {0} требуется повто
 notifications.mcp.needsAuthTitle: Серверу MCP требуется повторная аутентификация
 notifications.mcp.signIn: Войти
 notifications.mcp.view: Просмотр
+notifications.more#*: Ещё {0} уведомлений
+notifications.more#0:few: Ещё {0} уведомления
+notifications.more#0:one: Ещё {0} уведомление
 notifications.native.accessReadBody: 'Только чтение: {0}'
 notifications.native.accessReadWriteBody: 'Чтение и запись: {0}'
 notifications.native.accessTitle: Нужен доступ к папке
@@ -2041,6 +2140,9 @@ notifications.seeWhatsNew: Смотреть, что нового
 notifications.show: Показать
 notifications.updateDesktopApp: Обновить приложение
 notifications.updateHermes: Обновить Hermes
+notifications.updateReadyMessage#*: Доступно {0} новых изменений.
+notifications.updateReadyMessage#0:few: Доступно {0} новых изменения.
+notifications.updateReadyMessage#0:one: Доступно {0} новое изменение.
 notifications.updateReadyMessageUnknown: Доступно новое обновление.
 notifications.updateReadyTitle: Обновление готово
 notifications.voice.ackCode: Уже работаю.
@@ -2049,6 +2151,8 @@ notifications.voice.ackSteer: Понял, добавлю.
 notifications.voice.ackWeb: Сейчас проверю.
 notifications.voice.authFallbackQuota: Голосовой лимит {1} исчерпан, поэтому этот звонок {0} идёт через ваш API-ключ {2} (поминутная оплата).
 notifications.voice.authFallbackRefused: План {1} отклонил {0}, поэтому этот звонок идёт через ваш API-ключ {2} (поминутная оплата).
+notifications.voice.authFallbackToNous#*: API-ключ {2} не смог принять этот звонок {0}, поэтому он идёт за счёт ваших кредитов Nous (посекундная оплата).
+notifications.voice.authFallbackToNous#3:none: План {1} не смог принять этот звонок {0}, поэтому он идёт за счёт ваших кредитов Nous (посекундная оплата).
 notifications.voice.autoFallback: '{0} не запустился с вашим аккаунтом {1}, поэтому Auto использует для этого звонка {2}.'
 notifications.voice.configureSpeechToText: Настройте распознавание речи, чтобы использовать голосовой режим.
 notifications.voice.couldNotStartSession: Не удалось начать голосовой сеанс
@@ -2088,6 +2192,8 @@ notifications.voice.speechFailed: 'Не удаётся озвучить отве
 notifications.voice.speechKeyRejected: 'Не удаётся озвучить ответы: {0} отклонил ключ. Исправьте в Настройки > Голос.'
 notifications.voice.speechProviderUnknown: голосовой провайдер
 notifications.voice.speechUnavailable: 'Не удаётся озвучивать ответы: для этого агента не настроен голос. Ответы остаются в чате.'
+notifications.voice.subscriptionRefused#*: '{0} не запустился по плану {1}: голосовой лимит исчерпан или голос не входит в план. Переключите {0} на API-ключ {2}, чтобы продолжить.'
+notifications.voice.subscriptionRefused#3:none: '{0} не запустился по плану {1}: голосовой лимит исчерпан или голос не входит в план. Добавьте API-ключ {2}, чтобы продолжить.'
 notifications.voice.transcriptionFailed: Не удалось расшифровать речь
 notifications.voice.transcriptionUnavailable: Расшифровка речи пока недоступна.
 notifications.voice.tryRecordingAgain: Попробуйте записать ещё раз.
@@ -2202,12 +2308,18 @@ preview.console.copyFailed: Не удалось скопировать выво�
 preview.console.copySelected: Скопировать выбранное в буфер
 preview.console.deselect: Снять выделение записи
 preview.console.empty: Сообщений консоли пока нет.
+preview.console.messages#*: '{0} сообщений консоли'
+preview.console.messages#0:few: '{0} сообщения консоли'
+preview.console.messages#0:one: '{0} сообщение консоли'
 preview.console.promptHeader: 'Консоль предпросмотра:'
 preview.console.resize: Изменить размер консоли предпросмотра
 preview.console.select: Выбрать запись
 preview.console.selected: '{0} выделено'
 preview.console.sendEntry: Отправить эту запись в чат
 preview.console.sendToChat: Отправить в чат
+preview.console.sentMessage#*: '{0} записей лога добавлено в композер'
+preview.console.sentMessage#0:few: '{0} записи лога добавлено в композер'
+preview.console.sentMessage#0:one: '{0} запись лога добавлено в композер'
 preview.console.sentTitle: Отправлено в чат
 preview.console.title: Консоль предпросмотра
 preview.discardReload: Сбросить и перезагрузить
@@ -2220,6 +2332,8 @@ preview.largeBody: '{0} — {1}. Загрузка больших файлов м
 preview.largeTitle: Этот файл большой
 preview.linkHint: ⌘/Ctrl-клик — панель предпросмотра
 preview.loading: Загрузка предпросмотра
+preview.noInlineBody#*: '{0} всё равно можно прикрепить как контекст.'
+preview.noInlineBody#0:none: Этот тип файла всё равно можно прикрепить как контекст.
 preview.noInlineTitle: Нет inline-предпросмотра
 preview.openInBrowser: Открыть в браузере
 preview.openPreview: Открыть предпросмотр
@@ -2233,6 +2347,7 @@ preview.reportExport.checking: Проверяем, что может экспо�
 preview.reportExport.doneMessage: '{0} в {1}'
 preview.reportExport.doneTitle: Отчёт экспортирован
 preview.reportExport.exportAction: 'Экспортировать форматов: {0}'
+preview.reportExport.exportAction#*: 'Экспортировать форматов: {0}'
 preview.reportExport.exporting: Экспорт…
 preview.reportExport.failedTitle: Экспорт не удался
 preview.reportExport.openCopy: Открыть копию
@@ -2271,10 +2386,18 @@ preview.web.failedRestarting: 'Перезапуск сервера не удал
 preview.web.failedToLoad: Не удалось загрузить предпросмотр
 preview.web.fallbackTitle: Предпросмотр
 preview.web.fileChanged: 'Файл изменился, перезагружаем предпросмотр: {0}'
+preview.web.filesChanged#*: '{0} изменений файла, перезагружаем предпросмотр: {1}'
+preview.web.filesChanged#0:few: '{0} изменения файла, перезагружаем предпросмотр: {1}'
+preview.web.filesChanged#0:one: '{0} изменение файла, перезагружаем предпросмотр: {1}'
+preview.web.finishedRestarting#*: 'Hermes завершил перезапуск сервера предпросмотра: {0}'
+preview.web.finishedRestarting#0:none: Hermes завершил перезапуск сервера предпросмотра
 preview.web.goBack: Назад
 preview.web.goForward: Вперёд
 preview.web.hideConsole: Скрыть консоль предпросмотра
 preview.web.hideDevTools: Скрыть DevTools предпросмотра
+preview.web.loadFailedConsole#*: 'Не удалось загрузить ({0}): {1}'
+preview.web.loadFailedConsole#0:none: 'Не удалось загрузить: {1}'
+preview.web.loadFailedConsole#0=0: 'Не удалось загрузить: {1}'
 preview.web.lookingRestart: Hermes ищет сервер предпросмотра для перезапуска ({0})
 preview.web.moduleMimeDescription: Модульные скрипты раздаются с неверным MIME-типом. Обычно это значит, что статический файл-сервер раздаёт Vite/React-приложение вместо dev-сервера проекта.
 preview.web.openDevTools: Открыть DevTools предпросмотра
@@ -2323,6 +2446,9 @@ profiles.colorFor: Цвет
 profiles.connectGateway: Управлять шлюзами…
 profiles.copySetup: Скопировать команду установки
 profiles.copying: Копирование...
+profiles.count#*: '{0} профилей'
+profiles.count#0:few: '{0} профиля'
+profiles.count#0:one: '{0} профиль'
 profiles.createAction: Создать профиль
 profiles.createDesc: 'Профили — это независимые среды Hermes: отдельные настройки, навыки и SOUL.md.'
 profiles.created: Профиль создан
@@ -2399,6 +2525,9 @@ profiles.setAsDefault: Сделать по умолчанию
 profiles.setColor: Установить цвет {0}
 profiles.setupCopied: Команда установки скопирована
 profiles.showAllProfiles: Показать все профили
+profiles.skills#*: '{0} навыков'
+profiles.skills#0:few: '{0} навыка'
+profiles.skills#0:one: '{0} навык'
 profiles.skillsLabel: Навыки
 profiles.soulDesc: Системный промпт и инструкции по персоне, встроенные в этот профиль.
 profiles.soulMissing: В этом профиле ещё нет файла SOUL.md. Введите инструкции ниже и сохраните, чтобы создать его. Настройки персонажей в config.yaml управляются отдельно.
@@ -2435,6 +2564,8 @@ promptNotices.desktopCommands.importRemote: /import устанавливает �
 promptNotices.desktopCommands.noDiff: С этой контрольной точки изменений нет.
 promptNotices.desktopCommands.processesHeader: 'Фоновые процессы ({0}):'
 promptNotices.desktopCommands.reopenForRewind: Откройте этот чат заново, чтобы увидеть откаченный разговор.
+promptNotices.desktopCommands.restored#*: Контрольная точка {0} восстановлена.
+promptNotices.desktopCommands.restored#0:none: Контрольная точка восстановлена.
 promptNotices.desktopCommands.rewound: 'Из этого разговора откачено сообщений: {0}.'
 promptNotices.desktopCommands.rollbackFailed: 'Откат не удался: {0}'
 promptNotices.desktopCommands.rollbackUsage: 'использование: /rollback [list] | diff <n|hash> | <n|hash> [file] [--all]'
@@ -2475,6 +2606,8 @@ promptNotices.sessionCommands.steerQueued: 'уточнение в очереди
 promptNotices.sessionCommands.steerRejected: уточнение отклонено — нет активного хода, поставлено в очередь на следующий ход
 promptNotices.sessionCommands.steerUsage: 'использование: /steer <запрос>'
 promptNotices.sessionCommands.titleCleared: Название сеанса очищено.
+promptNotices.sessionCommands.titleSet#*: 'Название сеанса задано: {0} (применится после запуска сеанса)'
+promptNotices.sessionCommands.titleSet#1:none: 'Название сеанса задано: {0}'
 promptNotices.sessionCommands.undidOne: 'отменено сообщений: {0} — удалённое сообщение в поле ввода'
 promptNotices.sessionCommands.undidOther: 'отменено сообщений: {0} — удалённое сообщение в поле ввода'
 promptNotices.sessionCommands.undoNothing: нечего отменять
@@ -2892,6 +3025,7 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: Статус ком
 redesign.catalog.commandCenter.sections.sessions: Чаты
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 'Все агенты на этом устройстве переподключатся: {0}'
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: Перезапустить Hermes для всех агентов?
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: 'Hermes перезапущен (агентов: {0})'
 redesign.catalog.commandCenter.statSessions: Чаты
 redesign.catalog.commandCenter.unpinSession: Открепить чат
 redesign.catalog.common.bots: Агенты
@@ -2928,6 +3062,9 @@ redesign.catalog.cron.blueprints.emptyDesc: На этом бэкенде нет 
 redesign.catalog.cron.blueprints.scheduled: Регулярная задача создана из шаблона
 redesign.catalog.cron.blueprints.subtitle: Готовые регулярные задачи
 redesign.catalog.cron.close: Закрыть регулярные задачи
+redesign.catalog.cron.count#*: '{0} регулярных задач'
+redesign.catalog.cron.count#0:few: '{0} регулярные задачи'
+redesign.catalog.cron.count#0:one: '{0} регулярная задача'
 redesign.catalog.cron.createAction: Создать регулярную задачу
 redesign.catalog.cron.createDesc: Агент выполнит ваши инструкции автоматически по расписанию. Используйте синтаксис cron или фразу вроде «каждые 15 минут».
 redesign.catalog.cron.createTitle: Новая регулярная задача
@@ -2973,6 +3110,8 @@ redesign.catalog.desktop.sessionReconnectFailed: Не удалось переп�
 redesign.catalog.desktop.sessionUnavailable: Чат недоступен
 redesign.catalog.desktop.setProfileFailed: Не удалось выбрать агента
 redesign.catalog.desktop.unknownProfile: Неизвестный агент
+redesign.catalog.desktop.yoloSystem#*: YOLO включён для этого чата
+redesign.catalog.desktop.yoloSystem#0:none: YOLO выключен для этого чата
 redesign.catalog.firstRun.guide.upgradeRequired: Для настройки без чата необходимо обновить Hermes на этом компьютере. Выполните на нём hermes update, перезапустите Hermes и повторите попытку. Ваши чаты не изменены.
 redesign.catalog.firstRun.intro.greeting: Привет, я ваш агент.
 redesign.catalog.gatewayGroupOpen.lookupFailed: Не удалось найти эту группу на компьютере. Попробуйте ещё раз.
@@ -3066,6 +3205,8 @@ redesign.catalog.onboarding.headerTitle: Настроим для вас аген
 redesign.catalog.preview.saveScopeChanged: Чтобы сохранить этот черновик, вернитесь к исходному подключению и агенту.
 redesign.catalog.preview.web.askRestart: Попросить агента перезапустить сервер
 redesign.catalog.preview.web.blankPageBody: Введите адрес выше, чтобы просматривать, или попросите агента открыть страницу.
+redesign.catalog.preview.web.finishedRestarting#*: 'Агент завершил перезапуск сервера предпросмотра: {0}'
+redesign.catalog.preview.web.finishedRestarting#0:none: Агент завершил перезапуск сервера предпросмотра
 redesign.catalog.preview.web.lookingRestart: Агент ищет сервер предпросмотра для перезапуска ({0})
 redesign.catalog.preview.web.remoteLoopback: Этот адрес указывает на компьютер, на котором работает ваш агент, а не на этот. Панель браузера загружает страницы локально, поэтому для удалённого dev-сервера нужен порт-форвардинг или доступный hostname.
 redesign.catalog.preview.web.restartFailedMessage: Агент не смог перезапустить сервер.
@@ -3078,6 +3219,9 @@ redesign.catalog.profiles.cloneFromDefaultDesc: Скопируйте настр�
 redesign.catalog.profiles.cloneFromDesc: Копирует настройки, навыки и SOUL.md выбранного агента.
 redesign.catalog.profiles.close: Закрыть агентов
 redesign.catalog.profiles.connectGateway: Управлять компьютерами…
+redesign.catalog.profiles.count#*: '{0} агентов'
+redesign.catalog.profiles.count#0:few: '{0} агента'
+redesign.catalog.profiles.count#0:one: '{0} агент'
 redesign.catalog.profiles.createAction: Создать агента
 redesign.catalog.profiles.createDesc: У каждого агента свои инструкции, настройки, навыки и чаты.
 redesign.catalog.profiles.created: Агент создан
@@ -3129,6 +3273,8 @@ redesign.catalog.promptNotices.desktopCommands.savedOnHost: 'Сохранено 
 redesign.catalog.promptNotices.sessionCommands.busy: чат занят — агент ещё отвечает. Сначала остановите текущий ответ (кнопка «Стоп» или Ctrl+C в терминале), затем выполните /{0}.
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: чат занят — выполняется /compress; выполните /{0}, когда он завершится.
 redesign.catalog.promptNotices.sessionCommands.titleCleared: Название чата очищено.
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 'Название чата задано: {0} (применится после запуска чата)'
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 'Название чата задано: {0}'
 redesign.catalog.prompts.gatewayDisconnected: Hermes не подключён
 redesign.catalog.prompts.secretDesc: Агенту нужны учётные данные, чтобы продолжить.
 redesign.catalog.prompts.sudoDesc: Проверьте команду перед вводом пароля sudo. Пароль отправляется агенту, который её выполняет, и кэшируется на время чата.
@@ -3152,6 +3298,9 @@ redesign.catalog.settings.appearance.reactionsDesc: Реакции на сооб
 redesign.catalog.settings.appearance.sessionDensityDesc: Выберите, сколько контекста показывать под заголовками чатов в боковой панели.
 redesign.catalog.settings.appearance.sessionDensityTitle: Плотность списка чатов
 redesign.catalog.settings.appearance.themeProfileNote: Сохранено для агента {0} — у каждого агента своя тема.
+redesign.catalog.settings.backup.pitchPoints.1: 'Удобно в мобильном приложении: общайтесь с теми же агентами, вместе с историей, со своего телефона.'
+redesign.catalog.settings.backup.pitchPoints.2: 'Одни и те же агенты везде: компьютер, веб и телефон обращаются к одному месту.'
+redesign.catalog.settings.backup.pitchPoints.3: 'Компьютер остаётся как есть: агенты копируются, а не переносятся отсюда.'
 redesign.catalog.settings.backup.replaces.0: Память
 redesign.catalog.settings.backup.replaces.2: Навыки
 redesign.catalog.settings.backup.replaces.4: Рутины
@@ -3298,6 +3447,8 @@ redesign.catalog.sidebar.projects.createdInPreviousContext: Проект соз�
 redesign.catalog.sidebar.projects.moveFailed: Не удалось переместить чат
 redesign.catalog.sidebar.projects.showAllCount: Показать все чаты ({0})
 redesign.catalog.sidebar.projects.showAllSessions: Показать все чаты
+redesign.catalog.sidebar.projects.toggle#*: Показать чаты {0}
+redesign.catalog.sidebar.projects.toggle#1:none: Скрыть чаты {0}
 redesign.catalog.sidebar.row.copyIdFailed: Не удалось скопировать ID чата
 redesign.catalog.sidebar.row.deleteTitle: Удалить чат?
 redesign.catalog.sidebar.row.deleted: Чат удалён
@@ -3313,6 +3464,9 @@ redesign.catalog.sidebar.showPinnedDetails: Показать агента и к�
 redesign.catalog.sidebar.showSessions: Показать чаты
 redesign.catalog.skillDeepLink.installDescription: Навык будет доступен в новых чатах. Устанавливайте только из источников, которым доверяете.
 redesign.catalog.skills.appliesToNewSessions: '{0} применится к новым чатам.'
+redesign.catalog.skills.bulkUpdated#*: Обновлено {0} элементов для новых чатов.
+redesign.catalog.skills.bulkUpdated#0:few: Обновлено {0} элемента для новых чатов.
+redesign.catalog.skills.bulkUpdated#0:one: Обновлено {0} элемент для новых чатов.
 redesign.catalog.skills.changesApplyNewSessions: Изменения применяются к новым чатам.
 redesign.catalog.skills.openAgentSettings: Настройки агента
 redesign.catalog.skills.openToolLibrary: Открыть каталог инструментов
@@ -3327,6 +3481,9 @@ redesign.catalog.statusStack.control.controlUnavailable: 'Управление �
 redesign.catalog.statusStack.control.loopDeferredNotice: Активная цель в данный момент управляет чатом.
 redesign.catalog.statusStack.control.waitSession: Ожидание чата {0}
 redesign.catalog.titlebar.searchTitle: Поиск чатов, видов и действий
+redesign.catalog.titlebar.unreadSessions#*: '{0} непрочитанных чатов'
+redesign.catalog.titlebar.unreadSessions#0:few: '{0} непрочитанных чата'
+redesign.catalog.titlebar.unreadSessions#0:one: '{0} непрочитанный чат'
 redesign.catalog.updates.applyStatus.noReturn: Бэкенд не вернулся в сеть. Обновление могло не завершиться — проверьте компьютер, на котором работает Hermes.
 redesign.catalog.updates.bundleOutOfSyncDesc: 'Рантайм Hermes обновлён, но само приложение — ещё старая сборка: новые функции интерфейса (например, режим агента) не появятся до обновления. Запустите обновление ниже, чтобы пересобрать приложение. Если предупреждение не исчезнет, переустановите с последнего установщика.'
 redesign.catalog.webhooks.disabledBody: Вебхуки — это отдельная платформа Hermes. Включите их здесь, чтобы принимать входящие HTTP-события; чат-каналы нужны только когда подписка доставляет в Telegram, Discord, Slack или другой канал.
@@ -4369,6 +4526,9 @@ settings.appearance.embedsAlways: Всегда
 settings.appearance.embedsAsk: Спрашивать
 settings.appearance.embedsDesc: Богатые превью загружаются со сторонних сайтов (YouTube, X, …). «Спрашивать» показывает заглушку, пока вы не разрешите каждый источник; «Всегда» загружает их автоматически; «Выкл» оставляет обычные ссылки.
 settings.appearance.embedsOff: Выкл
+settings.appearance.embedsReset#*: Сбросить {0} разрешённых сервисов
+settings.appearance.embedsReset#0:few: Сбросить {0} разрешённых сервиса
+settings.appearance.embedsReset#0:one: Сбросить {0} разрешённый сервис
 settings.appearance.embedsTitle: Встроенные превью
 settings.appearance.fileBrowserDesc: Показывает файловый браузер рядом с чатом, когда открыто рабочее пространство. Кнопка в заголовке окна меняет эту настройку.
 settings.appearance.fileBrowserTitle: Файловый браузер
@@ -4391,6 +4551,9 @@ settings.appearance.modelPricingTitle: Цены моделей
 settings.appearance.pet.adoptFailed: Не удалось забрать {0}
 settings.appearance.pet.chooseDesc: Выбор установит его (при необходимости) и сделает активным.
 settings.appearance.pet.chooseTitle: Выбрать питомца
+settings.appearance.pet.count#*: '{0} питомцев.'
+settings.appearance.pet.count#0:few: '{0} питомца.'
+settings.appearance.pet.count#0:one: '{0} питомец.'
 settings.appearance.pet.countCapped: Показаны {0} из {1} — начните вводить, чтобы сузить выбор.
 settings.appearance.pet.delete: Удалить навсегда {0}
 settings.appearance.pet.deleteBody: Питомец будет удалён безвозвратно — переустановить его будет нельзя.
@@ -4488,7 +4651,10 @@ settings.backup.allowAccessTitle: Разрешить доступ к вашим 
 settings.backup.cancel: Отмена
 settings.backup.collision: На {0} уже есть агент с именем {1}. Выберите для этого новое имя.
 settings.backup.copyAgents: Скопировать агентов ({0}) на {1}
+settings.backup.copyAgents#*: Скопировать агентов ({0}) на {1}
 settings.backup.doneAgents: Агенты ({0}) теперь на {1}, рядом с теми, что там уже были.
+settings.backup.doneAgents#*: Агенты ({0}) теперь на {1}, рядом с теми, что там уже были.
+settings.backup.doneTitle: Скопировано
 settings.backup.down: Недоступен
 settings.backup.duplicateName: Это имя уже выбрано для другого агента.
 settings.backup.invalidName: Используйте строчные буквы, цифры, - и _ (не «default»).
@@ -4894,6 +5060,8 @@ settings.gateway.authTitle: Аутентификация
 settings.gateway.cloudConnectFailed: Не удалось подключиться к этому агенту
 settings.gateway.cloudDesc: Войдите в Hermes Cloud один раз и выбирайте агентов из своего аккаунта — без вставки URL.
 settings.gateway.cloudSignInFailed: Не удалось войти в Hermes Cloud
+settings.gateway.connectedTo#*: Подключено к {0} · Hermes {1}
+settings.gateway.connectedTo#1:none: Подключено к {0}
 settings.gateway.diagnostics: Диагностика
 settings.gateway.diagnosticsDesc: Показать desktop.log в файловом менеджере — полезно, если шлюз не запускается.
 settings.gateway.enterUrlFirst: Сначала введите удалённый URL.
@@ -5080,7 +5248,58 @@ settings.managedUpdates.updated: Обновлено
 settings.managedUpdates.updating: Обновление…
 settings.mcp.allServers: Все серверы
 settings.mcp.authenticate: Аутентифицироваться
+settings.mcp.authenticatedMessage#*: '{0}: {1} инструментов'
+settings.mcp.authenticatedMessage#1:few: '{0}: {1} инструмента'
+settings.mcp.authenticatedMessage#1:one: '{0}: {1} инструмент'
 settings.mcp.authenticatedTitle: Аутентифицирован
+settings.mcp.capabilitySummary#*: '{0} инструментов, {1} промптов, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:few&1:many&2:many: '{0} инструмента, {1} промптов, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:few&1:many&2=0: '{0} инструмента, {1} промптов включено'
+settings.mcp.capabilitySummary#0:few&1=0&2:many: '{0} инструмента, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:few&1=0&2=0: '{0} инструмента включено'
+settings.mcp.capabilitySummary#0:many&1:few&2:many: '{0} инструментов, {1} промпта, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:many&1:few&2=0: '{0} инструментов, {1} промпта включено'
+settings.mcp.capabilitySummary#0:many&1:many&2:few: '{0} инструментов, {1} промптов, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:many&1:many&2:one: '{0} инструментов, {1} промптов, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:many&1:one: '{0} инструментов, {1} промпт, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:many&1:one&2:many: '{0} инструментов, {1} промпт, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:many&1:one&2:one: '{0} инструментов, {1} промпт, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:many&1:one&2=0: '{0} инструментов, {1} промпт включено'
+settings.mcp.capabilitySummary#0:many&1=0&2:few: '{0} инструментов, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:many&1=0&2:one: '{0} инструментов, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:many&2:few: '{0} инструментов, {1} промпта, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:many&2:one: '{0} инструментов, {1} промпта, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:one: '{0} инструмент, {1} промпта, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:one&1:many: '{0} инструмент, {1} промптов, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:one&1:many&2:many: '{0} инструмент, {1} промптов, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:one&1:many&2:one: '{0} инструмент, {1} промптов, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:one&1:many&2=0: '{0} инструмент, {1} промптов включено'
+settings.mcp.capabilitySummary#0:one&1:one: '{0} инструмент, {1} промпт, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:one&1:one&2:many: '{0} инструмент, {1} промпт, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:one&1:one&2:one: '{0} инструмент, {1} промпт, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:one&1:one&2=0: '{0} инструмент, {1} промпт включено'
+settings.mcp.capabilitySummary#0:one&1=0: '{0} инструмент, {2} ресурса включено'
+settings.mcp.capabilitySummary#0:one&1=0&2:many: '{0} инструмент, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:one&1=0&2:one: '{0} инструмент, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:one&1=0&2=0: '{0} инструмент включено'
+settings.mcp.capabilitySummary#0:one&2:many: '{0} инструмент, {1} промпта, {2} ресурсов включено'
+settings.mcp.capabilitySummary#0:one&2:one: '{0} инструмент, {1} промпта, {2} ресурс включено'
+settings.mcp.capabilitySummary#0:one&2=0: '{0} инструмент, {1} промпта включено'
+settings.mcp.capabilitySummary#1:few&2:many: '{0} инструмента, {1} промпта, {2} ресурсов включено'
+settings.mcp.capabilitySummary#1:few&2=0: '{0} инструмента, {1} промпта включено'
+settings.mcp.capabilitySummary#1:many&2:few: '{0} инструмента, {1} промптов, {2} ресурса включено'
+settings.mcp.capabilitySummary#1:many&2:one: '{0} инструмента, {1} промптов, {2} ресурс включено'
+settings.mcp.capabilitySummary#1:one: '{0} инструмента, {1} промпт, {2} ресурса включено'
+settings.mcp.capabilitySummary#1:one&2:many: '{0} инструмента, {1} промпт, {2} ресурсов включено'
+settings.mcp.capabilitySummary#1:one&2:one: '{0} инструмента, {1} промпт, {2} ресурс включено'
+settings.mcp.capabilitySummary#1:one&2=0: '{0} инструмента, {1} промпт включено'
+settings.mcp.capabilitySummary#1=0: '{0} инструментов, {2} ресурсов включено'
+settings.mcp.capabilitySummary#1=0&2:few: '{0} инструмента, {2} ресурса включено'
+settings.mcp.capabilitySummary#1=0&2:one: '{0} инструмента, {2} ресурс включено'
+settings.mcp.capabilitySummary#1=0&2=0: '{0} инструментов включено'
+settings.mcp.capabilitySummary#2:few: '{0} инструмента, {1} промпта, {2} ресурса включено'
+settings.mcp.capabilitySummary#2:one: '{0} инструмента, {1} промпта, {2} ресурс включено'
+settings.mcp.capabilitySummary#2=0: '{0} инструментов, {1} промптов включено'
 settings.mcp.costTokens: ~{0} ток/вызов
 settings.mcp.deepLinkConfirm: Добавить сервер
 settings.mcp.deepLinkDescription: Ссылка запросила добавить этот MCP-сервер в Hermes. Проверьте конфигурацию ниже — она пришла из ссылки, а не из Hermes.
@@ -5170,6 +5389,8 @@ settings.model.moaOpenProviders: Открыть провайдеров
 settings.model.moaPreset: Пресет
 settings.model.moaReferenceHint: по умолчанию советует один раз за ход
 settings.model.moaReferenceTitle: Референс {0}
+settings.model.moaReferenceToggle#*: Отключить референс {1}
+settings.model.moaReferenceToggle#0:none: Включить референс {1}
 settings.model.moaSetDefault: Сделать основным
 settings.model.moaTitle: Смесь агентов
 settings.model.model: Модель
@@ -5186,6 +5407,7 @@ settings.model.speed: Скорость
 settings.model.speedStandard: Стандартная
 settings.model.staleAuxAfter: ', а не основную модель.'
 settings.model.staleAuxBefore: "Вспомогательные задачи ({0}: {1}) по-прежнему используют "
+settings.model.staleAuxBefore#*: "Вспомогательные задачи ({0}: {1}) по-прежнему используют "
 settings.model.staleAuxDismiss: Больше не показывать
 settings.model.staleAuxOtherProviders: других провайдеров
 settings.model.subagents.catalogFailed: Каталог моделей недоступен. Введите провайдера и модель вручную или повторите попытку.
@@ -5403,6 +5625,7 @@ settings.pluginPages.empty: Пока ни у одного плагина нет 
 settings.pluginPages.manage: Управление плагинами
 settings.pluginPages.missing: У этого плагина нет страницы настроек. Возможно, он отключён или удалён.
 settings.pluginPages.pageCount: 'Страниц: {0}'
+settings.pluginPages.pageCount#*: 'Страниц: {0}'
 settings.plugins.failed: ошибка
 settings.plugins.installModal.advanced: Дополнительно
 settings.plugins.installModal.agentFailed: Не удалось установить плагин агента
@@ -5433,6 +5656,8 @@ settings.plugins.installModal.missingEnv: 'Не хватает переменн�
 settings.plugins.installModal.missingEnvAction: Настроить
 settings.plugins.installModal.nextChat: остальные инструменты появятся в следующем чате
 settings.plugins.installModal.nothingToInstall: В этом пакете нечего устанавливать здесь.
+settings.plugins.installModal.partialInstall#*: 'Плагин установлен лишь частично: агентная часть установлена на коммите {0}, а настольная не смогла последовать за ней, потому что репозиторий изменился после вашей проверки. Включите принудительную переустановку в разделе «Дополнительно», чтобы заменить обе части показанной версией, или отмените, чтобы оставить только агентную часть.'
+settings.plugins.installModal.partialInstall#0:none: 'Плагин установлен лишь частично: агентная часть установлена, а настольная не смогла последовать за ней, потому что репозиторий изменился после вашей проверки. Включите принудительную переустановку в разделе «Дополнительно», чтобы заменить обе части показанной версией, или отмените, чтобы оставить только агентную часть.'
 settings.plugins.installModal.pinToCommit: Закрепить на коммите (необязательно)
 settings.plugins.installModal.pinToCommitHint: Все, кто установит этот SHA, получат одинаковый код; плагин перестанет обновляться до смены пина. Оставьте пустым для последнего коммита.
 settings.plugins.installModal.pinToCommitInvalid: Нужен полный SHA коммита из 40 символов (ветки и теги не принимаются).
@@ -5442,12 +5667,19 @@ settings.plugins.installModal.probing: Осмотр репозитория…
 settings.plugins.installModal.profileLabel: Установить для профиля
 settings.plugins.installModal.repoLabel: Репозиторий
 settings.plugins.installModal.reviewedByNous: Проверен Nous.
+settings.plugins.installModal.reviewedPin#*: Проверенный пин {0}
+settings.plugins.installModal.reviewedPin#0:none: Проверенный пин
 settings.plugins.installModal.runInBackground: Выполнять в фоне
 settings.plugins.installModal.securityIntro: Устанавливайте только из проверенных источников — при желании просмотрите репозиторий ниже, чтобы увидеть, что будет добавлено.
 settings.plugins.installModal.selectComponent: Выберите хотя бы один компонент для установки.
+settings.plugins.installModal.serverNotConnected#*: 'MCP-сервер {0} не подключён: {1}'
+settings.plugins.installModal.serverNotConnected#1:none: MCP-сервер {0} не подключён.
 settings.plugins.installModal.sourceHeading: Исходный код
+settings.plugins.installModal.sourceMoved#*: Репозиторий изменился после вашей проверки. Проверьте новую версию (коммит {0}) перед установкой.
+settings.plugins.installModal.sourceMoved#0:none: Репозиторий изменился после вашей проверки. Читаем новую версию…
 settings.plugins.installModal.title: Установка плагина
 settings.plugins.installModal.toolsConnected: 'Подключено инструментов: {0}'
+settings.plugins.installModal.toolsConnected#*: 'Подключено инструментов: {0}'
 settings.plugins.installModal.unverified: Не проверен
 settings.plugins.installModal.verified: Проверен
 settings.plugins.installModal.versionLabel: Версия
@@ -5578,6 +5810,8 @@ settings.sessions.clear: Очистить
 settings.sessions.clearDirFailed: Не удалось очистить папку по умолчанию
 settings.sessions.defaultDirDesc: Новые сеансы начинаются в этой папке, если вы не выбрали другую. Оставьте пустым, чтобы использовать домашнюю директорию.
 settings.sessions.defaultDirTitle: Папка проекта по умолчанию
+settings.sessions.defaultDirUpdated#*: Папка проекта по умолчанию обновлена — начните новый чат ({0}), чтобы она вступила в силу
+settings.sessions.defaultDirUpdated#0:none: Папка проекта по умолчанию обновлена — начните новый чат, чтобы она вступила в силу
 settings.sessions.defaultsTo: 'По умолчанию: {0}.'
 settings.sessions.deleteConfirm: Безвозвратно удалить «{0}»? Это действие необратимо.
 settings.sessions.deleteFailed: Не удалось удалить
@@ -5586,6 +5820,9 @@ settings.sessions.emptyArchivedDesc: Архивируйте чат, чтобы �
 settings.sessions.emptyArchivedTitle: Архив пуст
 settings.sessions.failedLoad: Не удалось загрузить архивные сеансы
 settings.sessions.loading: Загрузка архивных сеансов…
+settings.sessions.messages#*: '{0} сообщений'
+settings.sessions.messages#0:few: '{0} сообщения'
+settings.sessions.messages#0:one: '{0} сообщение'
 settings.sessions.notSet: Не задано
 settings.sessions.restored: Восстановлено
 settings.sessions.unarchive: Восстановить
@@ -5647,6 +5884,7 @@ settings.toolsets.browserRealProfile.prompt.notNow: Не сейчас
 settings.toolsets.browserRealProfile.reimportSignins: Импортировать входы заново
 settings.toolsets.browserRealProfile.signinsFailed: Не удалось импортировать входы во встроенный браузер
 settings.toolsets.browserRealProfile.signinsImported: 'Встроенный браузер вошёл с cookie из профиля браузера: {0}.'
+settings.toolsets.browserRealProfile.signinsImported#*: 'Встроенный браузер вошёл с cookie из профиля браузера: {0}.'
 settings.toolsets.browserRealProfile.signinsImportedTitle: Входы во встроенном браузере
 settings.toolsets.browserRealProfile.signinsRemote: Этот бэкенд работает на другом компьютере, поэтому его профиль браузера не импортируется во встроенный браузер.
 settings.toolsets.browserRealProfile.unavailable: 'Недоступно: на машине, где работает Hermes, браузером по умолчанию не выбран Chrome, Edge, Brave или Chromium, поэтому копировать нечего. У облачных агентов такого профиля не бывает.'
@@ -5660,6 +5898,9 @@ settings.toolsets.failedSelectCapability: Не удалось настроить
 settings.toolsets.failedSelectModel: Не удалось выбрать {0}
 settings.toolsets.loadingConfig: Загрузка конфигурации
 settings.toolsets.loadingModels: Загрузка каталога моделей…
+settings.toolsets.modelCount#*: '{0} моделей'
+settings.toolsets.modelCount#0:few: '{0} модели'
+settings.toolsets.modelCount#0:one: '{0} модель'
 settings.toolsets.modelDefault: по умолчанию
 settings.toolsets.modelInUse: В использовании
 settings.toolsets.modelInactiveHint: Сначала выберите этот бэкенд, чтобы изменить его модель.
@@ -5834,6 +6075,8 @@ shell.modelMenu.favorites: Избранное
 shell.modelMenu.followDefault: Использовать модель по умолчанию из настроек
 shell.modelMenu.free: бесплатно
 shell.modelMenu.limited: Лимит
+shell.modelMenu.limitedTip#*: '{0} исчерпал лимит использования. Он сбросится в {1}; модель на потом можно выбрать уже сейчас.'
+shell.modelMenu.limitedTip#1:none: '{0} исчерпал лимит использования. Модель на время после сброса можно выбрать уже сейчас.'
 shell.modelMenu.limitedUntil: Лимит до {0}
 shell.modelMenu.localSetup.action: Настроить
 shell.modelMenu.localSetup.text: '{0} подходит для этого компьютера · загрузка {1}'
@@ -5845,17 +6088,36 @@ shell.modelMenu.noModels: Модели не найдены
 shell.modelMenu.pickDeferred: '{0} применится со следующего сообщения'
 shell.modelMenu.poolAccount: Аккаунт {0}
 shell.modelMenu.poolAccounts: 'Аккаунтов: {0}'
+shell.modelMenu.poolAccounts#*: 'Аккаунтов: {0}'
 shell.modelMenu.poolLimited: Лимит у {0}/{1} аккаунтов
 shell.modelMenu.poolUnavailable: Войдите снова
 shell.modelMenu.poolUnknown: Данные об использовании недоступны
+shell.modelMenu.priceTitle#*: Вход {0}/Mtok · Выход {1}/Mtok · Чтение из кэша {2}/Mtok
+shell.modelMenu.priceTitle#2:none: Вход {0}/Mtok · Выход {1}/Mtok
 shell.modelMenu.refreshModels: Обновить модели
 shell.modelMenu.removeFavorite: Убрать из избранного
 shell.modelMenu.search: Поиск моделей
 shell.modelMenu.sessionExpired: Сеанс истёк
 shell.modelMenu.sessionExpiredDetail: Срок действия сеанса истёк. Подключитесь заново, чтобы продолжить.
+shell.modelMenu.signInExpired#*: Срок действия входа в {0} истёк
+shell.modelMenu.signInExpired#0:none: Срок действия входа истёк
 shell.modelMenu.usageLastKnown: Осталось {0}%, данные {1}
+shell.modelMenu.usageLeft#*: Осталось {0}%
+shell.modelMenu.usageLeft#0:few: Осталось {0}% · сброс в {1}
+shell.modelMenu.usageLeft#0:few&1:none: Осталось {0}%
+shell.modelMenu.usageLeft#0:many: Осталось {0}% · сброс в {1}
+shell.modelMenu.usageLeft#0:many&1:none: Осталось {0}%
+shell.modelMenu.usageLeft#0:one: Осталось {0}% · сброс в {1}
+shell.modelMenu.usageLeft#0:one&1:none: Осталось {0}%
 shell.modelMenu.usageTip: '{0} почти исчерпал лимит использования.'
 shell.modelMenu.usageUnavailable: Данные об использовании временно недоступны
+shell.modelMenu.usageWindow#*: '{0}: осталось {1}%'
+shell.modelMenu.usageWindow#1:few: '{0}: осталось {1}%, сброс в {2}'
+shell.modelMenu.usageWindow#1:few&2:none: '{0}: осталось {1}%'
+shell.modelMenu.usageWindow#1:many: '{0}: осталось {1}%, сброс в {2}'
+shell.modelMenu.usageWindow#1:many&2:none: '{0}: осталось {1}%'
+shell.modelMenu.usageWindow#1:one: '{0}: осталось {1}%, сброс в {2}'
+shell.modelMenu.usageWindow#1:one&2:none: '{0}: осталось {1}%'
 shell.modelOptions.daybreakFailed: Не удалось обновить Daybreak
 shell.modelOptions.effort: Усилия
 shell.modelOptions.extendedContext: Контекст {0}
@@ -5887,6 +6149,9 @@ shell.statusbar.clientLabel: клиент v{0}
 shell.statusbar.closeAgents: Закрыть агентов
 shell.statusbar.closeCommandCenter: Закрыть командный центр
 shell.statusbar.commit: коммит {0}
+shell.statusbar.commitsBehind#*: '{0} коммитов позади {1}'
+shell.statusbar.commitsBehind#0:few: '{0} коммита позади {1}'
+shell.statusbar.commitsBehind#0:one: '{0} коммит позади {1}'
 shell.statusbar.compressions: 'Сжатий: {0}'
 shell.statusbar.connectionCloud: 'Облако: {0}'
 shell.statusbar.connectionRemote: 'Удалённый: {0}'
@@ -5921,6 +6186,9 @@ shell.statusbar.contextUsagePanel.percentFull: '{0}% занято'
 shell.statusbar.contextUsagePanel.title: Использование контекста
 shell.statusbar.contextUsagePanel.tokenSummary: '{0} / {1} токенов'
 shell.statusbar.customizeTitle: Показывать в статус-баре
+shell.statusbar.failed#*: '{0} сбоев'
+shell.statusbar.failed#0:few: '{0} сбоя'
+shell.statusbar.failed#0:one: '{0} сбой'
 shell.statusbar.focusedSince: В фокусе с
 shell.statusbar.focusedSinceTitle: Время с момента фокуса этого чата — не длительность хода
 shell.statusbar.gateway: Шлюз
@@ -5956,6 +6224,9 @@ shell.statusbar.restart: перезапуск
 shell.statusbar.running: 'выполняется: {0}'
 shell.statusbar.showTerminal: Показать терминал
 shell.statusbar.starmap: Граф памяти
+shell.statusbar.subagents#*: '{0} субагентов'
+shell.statusbar.subagents#0:few: '{0} субагента'
+shell.statusbar.subagents#0:one: '{0} субагент'
 shell.statusbar.switchModel: Сменить модель
 shell.statusbar.toggleApprovalMode: Подтверждения
 shell.statusbar.toggleBackendVersion: Версия бэкенда
@@ -6039,6 +6310,9 @@ sidebar.loadOlder: Загрузить более старые
 sidebar.loading: Загрузка…
 sidebar.logs: Журналы
 sidebar.markAllRead: Отметить все как прочитанные
+sidebar.messageCount#*: '{0} сообщений'
+sidebar.messageCount#0:few: '{0} сообщения'
+sidebar.messageCount#0:one: '{0} сообщение'
 sidebar.nav.artifacts: Артефакты
 sidebar.nav.capabilities: Возможности
 sidebar.nav.cron: Запланированные задачи
@@ -6144,6 +6418,8 @@ sidebar.projects.showAllSessions: Показать все сессии
 sidebar.projects.staleBackend: Обновите бэкенд Hermes, чтобы создавать проекты — ваш бэкенд старше этого desktop-приложения (Настройки → Обновления → Бэкенд).
 sidebar.projects.startWork: Новый worktree
 sidebar.projects.startWorkFailed: Не удалось создать worktree
+sidebar.projects.toggle#*: Показать сеансы {0}
+sidebar.projects.toggle#1:none: Скрыть сеансы {0}
 sidebar.projects.undoHide: Отменить
 sidebar.projects.worktreeProjectLabel: Проект
 sidebar.projects.worktreeProjectNone: Нет проектов с папкой
@@ -6174,6 +6450,9 @@ sidebar.row.handoffOrigin: Передано из {0}
 sidebar.row.hideTabBar: Скрыть панель вкладок
 sidebar.row.markRead: Отметить как прочитанное
 sidebar.row.markUnread: Отметить как непрочитанное
+sidebar.row.messageCount#*: '{0} сообщений'
+sidebar.row.messageCount#0:few: '{0} сообщения'
+sidebar.row.messageCount#0:one: '{0} сообщение'
 sidebar.row.needsInput: Нужен ваш ввод
 sidebar.row.newWindow: Новое окно
 sidebar.row.openInNewTab: Открыть в новой вкладке
@@ -6182,7 +6461,14 @@ sidebar.row.openInSplit: Открыть в сплит-виде
 sidebar.row.openInTerminal: Открыть в терминале
 sidebar.row.ownedByProfile: 'Профиль: {0}'
 sidebar.row.pin: Закрепить
+sidebar.row.popoverDelegatingAdvanced#*: '{0} субагентов в работе'
+sidebar.row.popoverDelegatingAdvanced#0=1: 1 субагент в работе
 sidebar.row.popoverDelegatingSimple: Завершается · осталось {0}
+sidebar.row.popoverDelegatingSimple#*: Завершается · осталось {0}
+sidebar.row.popoverWorkingAdvanced#*: Пишет ответ · {0} субагентов в работе
+sidebar.row.popoverWorkingAdvanced#0=1: Пишет ответ · 1 субагент в работе
+sidebar.row.popoverWorkingSimple#*: Пишет ответ · {0} задач в работе
+sidebar.row.popoverWorkingSimple#0=1: Пишет ответ · 1 задача в работе
 sidebar.row.rename: Переименовать
 sidebar.row.renameDesc: Оставьте пустым, чтобы очистить.
 sidebar.row.renameFailed: Переименование не удалось
@@ -6196,9 +6482,13 @@ sidebar.row.sessionRunning: Сеанс выполняется
 sidebar.row.srAllTasksDoneAdvanced: все субагенты завершили работу
 sidebar.row.srAllTasksDoneSimple: все задачи выполнены
 sidebar.row.srDelegatingAdvanced: 'ответ готов, ещё работает субагентов: {0}'
+sidebar.row.srDelegatingAdvanced#*: 'ответ готов, ещё работает субагентов: {0}'
 sidebar.row.srDelegatingSimple: 'ответ готов, ещё выполняется задач: {0}'
+sidebar.row.srDelegatingSimple#*: 'ответ готов, ещё выполняется задач: {0}'
 sidebar.row.statusBackgroundAdvanced: Фоновая задача
 sidebar.row.statusBackgroundSimple: Выполняется
+sidebar.row.statusDelegatingAdvanced#*: '{0} субагентов'
+sidebar.row.statusDelegatingAdvanced#0=1: 1 субагент
 sidebar.row.statusDelegatingSimple: '{0} в работе'
 sidebar.row.statusNeedsInput: Нужен ввод
 sidebar.row.statusNeedsYou: Ждёт вас
@@ -6223,7 +6513,13 @@ sidebar.showSessions: Показать сеансы
 sidebar.statusDivider.done: Готово
 sidebar.statusDivider.working: Работает
 sidebar.terminal: Терминал
+sidebar.toolCallCount#*: '{0} вызовов инструмента'
+sidebar.toolCallCount#0:few: '{0} вызова инструмента'
+sidebar.toolCallCount#0:one: '{0} вызов инструмента'
 simplifiedAgents.agents: Агенты
+simplifiedAgents.chatCount#*: '{0} чатов'
+simplifiedAgents.chatCount#0:few: '{0} чата'
+simplifiedAgents.chatCount#0:one: '{0} чат'
 simplifiedAgents.chatCountAtLeast: '{0}+ чатов'
 simplifiedAgents.chats: Чаты
 simplifiedAgents.clearSearchToCollapse: Очистите поиск, чтобы свернуть чаты
@@ -6263,6 +6559,9 @@ skills.all: Все
 skills.appliesToNewSessions: '{0} применится к новым сеансам.'
 skills.archive: В архив
 skills.bulkNoChange: Менять нечего.
+skills.bulkUpdated#*: Обновлено {0} элементов для новых сеансов.
+skills.bulkUpdated#0:few: Обновлено {0} элемента для новых сеансов.
+skills.bulkUpdated#0:one: Обновлено {0} элемент для новых сеансов.
 skills.changesApplyNewSessions: Изменения применяются к новым сеансам.
 skills.configureToolset: Настроить {0}
 skills.configured: Настроено
@@ -6283,6 +6582,9 @@ skills.hub.connectedHubs: 'Подключённые хабы:'
 skills.hub.connectingHubs: Подключение к хабам навыков...
 skills.hub.featured: Избранные навыки
 skills.hub.files: Файлы
+skills.hub.findings#*: '{0} находок'
+skills.hub.findings#0:few: '{0} находки'
+skills.hub.findings#0:one: '{0} находка'
 skills.hub.install: Установить
 skills.hub.installStarted: Установка {0}...
 skills.hub.installed: Установлен
@@ -6297,6 +6599,12 @@ skills.hub.policyAsk: Проверьте перед установкой
 skills.hub.policyBlock: Установка заблокирована политикой
 skills.hub.preview: Предпросмотр
 skills.hub.previewFailed: Не удалось получить предпросмотр навыка
+skills.hub.resultCount#*: '{0} результатов за {1}мс'
+skills.hub.resultCount#0:few: '{0} результата за {1}мс'
+skills.hub.resultCount#0:few&1:none: '{0} результата'
+skills.hub.resultCount#0:one: '{0} результат за {1}мс'
+skills.hub.resultCount#0:one&1:none: '{0} результат'
+skills.hub.resultCount#1:none: '{0} результатов'
 skills.hub.scan: Сканировать
 skills.hub.scanFailed: Не удалось выполнить проверку безопасности
 skills.hub.scanning: Сканирование...
@@ -6371,6 +6679,8 @@ skills.plugins.previewScriptRevoke: Отозвать доступ к {0}
 skills.plugins.previewScriptRevokeUnsaved: Не удалось сохранить изменение, поэтому оно действует только до перезапуска Hermes. Пока {0} заблокирован на {1}.
 skills.plugins.previewScriptRevoked: '{0} больше не может запускать скрипты на {1}.'
 skills.plugins.restartRequired: Нужен перезапуск
+skills.plugins.restartRequiredBanner#*: 'Чтобы плагины ({0}) начали действовать, перезапустите Hermes: {1}.'
+skills.plugins.restartRequiredBanner#0=1: Чтобы плагин {1} начал действовать, перезапустите Hermes.
 skills.plugins.restartRequiredTip: Перезапустите Hermes, чтобы этот плагин начал действовать.
 skills.plugins.restartRequiredToast: Плагин {0} включён. Перезапустите Hermes, чтобы он начал действовать.
 skills.plugins.serverStates.connected: подключено
@@ -6379,10 +6689,15 @@ skills.plugins.settingsForm.required: Обязательно
 skills.plugins.uninstall: Удаление
 skills.plugins.uninstallFailed: Не удалось удалить {0}
 skills.plugins.updateAll: Обновить все
+skills.plugins.updateAllDone#*: 'Обновлено: {0}, требуют проверки: {1}, с ошибкой: {2}'
+skills.plugins.updateAllDone#1=0: 'Обновлено: {0}, с ошибкой: {2}'
+skills.plugins.updateAllDone#1=0&2=0: 'Обновлено: {0}'
+skills.plugins.updateAllDone#2=0: 'Обновлено: {0}, требуют проверки: {1}'
 skills.plugins.updateAllFailed: Не удалось обновить плагины
 skills.plugins.updateAllNone: Все плагины в актуальном состоянии
 skills.plugins.updateAllTip: Проверить все установленные плагины и применить обновления, не требующие проверки
 skills.plugins.updatesAvailable: 'Доступно обновлений плагинов: {0}'
+skills.plugins.updatesAvailable#*: 'Доступно обновлений плагинов: {0}'
 skills.plugins.updatesSection: Обновления
 skills.plugins.updatingAll: Обновление…
 skills.plugins.useDesktopHalfInApp: Использовать {0} в приложении
@@ -6408,6 +6723,8 @@ skills.sortMostUsedDesc: ↓ Самые используемые
 skills.tabPlugins: Плагины
 skills.tabSkills: Навыки
 skills.tabToolsets: Инструменты
+skills.toggleToolset#*: Включить набор инструментов {0}
+skills.toggleToolset#1:none: Отключить набор инструментов {0}
 skills.toolSecretsHint: Ключи API, адреса подключения и провайдеры, используемые этим агентом. Авторизация у провайдеров может быть общей для нескольких агентов; учётные записи размещённых коннекторов общие для агентов, использующих одну учётную запись Nous.
 skills.toolsetDisabled: Набор инструментов отключён
 skills.toolsetEnabled: Набор инструментов включён
@@ -6428,6 +6745,9 @@ starmap.filterUsed: Использованные
 starmap.importBtn: Загрузить
 starmap.importEmpty: Вставьте код карты для загрузки.
 starmap.importMap: Импортировать карту
+starmap.importSuccess#*: Загружена карта с {0} узлов.
+starmap.importSuccess#0:few: Загружена карта с {0} узла.
+starmap.importSuccess#0:one: Загружена карта с {0} узлом.
 starmap.importedBadge: импортированная карта
 starmap.loadFailed: Не удалось загрузить граф памяти
 starmap.loading: Загрузка…
@@ -6438,9 +6758,21 @@ starmap.share: Поделиться картой
 starmap.shareHint: Скопируйте код, чтобы поделиться этой картой, или вставьте код для загрузки. Включает только раскладку, а не вашу память или текст навыков.
 starmap.sharePlaceholder: Вставьте код карты…
 starmap.shareTitle: Импорт / экспорт карты
+starmap.subtitle#*: '{0} навыков в {1} категорий'
+starmap.subtitle#0:few&1:many: '{0} навыка в {1} категорий'
+starmap.subtitle#0:many&1:few: '{0} навыков в {1} категории'
+starmap.subtitle#0:many&1:one: '{0} навыков в {1} категория'
+starmap.subtitle#0:one: '{0} навык в {1} категории'
+starmap.subtitle#0:one&1:many: '{0} навык в {1} категорий'
+starmap.subtitle#0:one&1:one: '{0} навык в {1} категория'
+starmap.subtitle#1:few: '{0} навыка в {1} категории'
+starmap.subtitle#1:one: '{0} навыка в {1} категория'
 starmap.title: Граф памяти
 starmap.viewGraph: Граф
 statusStack.agents: Агенты
+statusStack.background#*: '{0} фоновых задач'
+statusStack.background#0:few: '{0} фоновые задачи'
+statusStack.background#0:one: '{0} фоновая задача'
 statusStack.backgroundTask: Фоновая задача
 statusStack.coding.agentShip: Попросить Hermes открыть PR
 statusStack.coding.agentShipPrompt: Проверьте текущие изменения, закоммитьте их с ясным conventional-commit сообщением, запушьте ветку и создайте pull request.
@@ -6479,6 +6811,7 @@ statusStack.coding.scopeBranch: Ветка
 statusStack.coding.scopeLastTurn: Последний ход
 statusStack.coding.scopeUncommitted: Незакоммиченные
 statusStack.coding.sessionBranches: 'Ветки: {0}'
+statusStack.coding.sessionBranches#*: 'Ветки: {0}'
 statusStack.coding.sessionBranchesTitle: Ветки, с которыми работает этот чат
 statusStack.coding.stage: Добавить в индекс
 statusStack.coding.stageAll: Добавить всё в индекс
@@ -6527,11 +6860,14 @@ statusStack.control.dueWaitingForIdle: пора — ожидание прост�
 statusStack.control.gateAttempts: '{0}/{1} попыток'
 statusStack.control.gateCommand: Команда
 statusStack.control.gateLastExit: 'Код возврата: {0}'
+statusStack.control.gateLastExit#*: 'Код возврата: {0}'
+statusStack.control.gateLastExit#0:none: В ожидании
 statusStack.control.gateTimeout: таймаут {0}с
 statusStack.control.goalActions: Действия с целью
 statusStack.control.goalActiveTurns: Ход {0}/{1}
 statusStack.control.goalDetailsTitle: Детали цели
 statusStack.control.goalDoneTurns: '{0} ходов'
+statusStack.control.goalDoneTurns#*: '{0} ходов'
 statusStack.control.goalIdleDays: простой {0} д
 statusStack.control.goalIdleHours: простой {0} ч
 statusStack.control.goalTurn: Ход {0}
@@ -6541,6 +6877,7 @@ statusStack.control.heartbeatEveryHours: каждые {0}ч
 statusStack.control.heartbeatEveryMinutes: каждые {0}м
 statusStack.control.heartbeatEverySeconds: каждые {0}с
 statusStack.control.heartbeatFiredCount: Сработал {0} раз
+statusStack.control.heartbeatFiredCount#*: Сработал {0} раз
 statusStack.control.heartbeatNext: следующий {0}
 statusStack.control.heartbeatPaused: Пульс приостановлен
 statusStack.control.loopActions: Действия цикла
@@ -6558,6 +6895,7 @@ statusStack.control.loopPaused: Цикл приостановлен
 statusStack.control.loopPromptLabel: Промпт
 statusStack.control.loopRunCount: Запуск {0}/{1}
 statusStack.control.loopRuns: '{0} запусков'
+statusStack.control.loopRuns#*: '{0} запусков'
 statusStack.control.loopSelfPaced: автономный
 statusStack.control.loopUntilLabel: Условие окончания
 statusStack.control.noCriteria: Нет критериев
@@ -6594,6 +6932,12 @@ statusStack.running: Выполняется
 statusStack.showStack: Показать панель состояния
 statusStack.stop: Стоп
 statusStack.subagent: Субагент
+statusStack.subagents#*: '{0} субагентов'
+statusStack.subagents#0:few: '{0} субагента'
+statusStack.subagents#0:one: '{0} субагент'
+statusStack.tasksRunning#*: '{0} задач выполняются'
+statusStack.tasksRunning#0:few: '{0} задачи выполняются'
+statusStack.tasksRunning#0:one: '{0} задача выполняется'
 statusStack.todos: Задачи {0}/{1}
 tips.items.local-runtime-update.action: Обновить сейчас
 titlebar.enterHud: Режим HUD
@@ -6611,6 +6955,9 @@ titlebar.showRightSidebar: Показать правую панель
 titlebar.showSidebar: Показать боковую панель
 titlebar.swapSidebarSides: Поменять панели местами
 titlebar.unmuteHaptics: Включить вибрацию
+titlebar.unreadSessions#*: '{0} непрочитанных сеансов'
+titlebar.unreadSessions#0:few: '{0} непрочитанных сеанса'
+titlebar.unreadSessions#0:one: '{0} непрочитанный сеанс'
 ui.logs.bottom: В конец журнала
 ui.logs.search: Поиск в журналах…
 ui.logs.top: В начало журнала
@@ -6622,6 +6969,8 @@ ui.pagination.previousAria: Перейти на предыдущую стран�
 ui.search.clear: Очистить поиск
 ui.sidebar.description: Показывает мобильную боковую панель.
 ui.sidebar.title: Боковая панель
+ui.sidebar.toggle#*: Показать боковую панель
+ui.sidebar.toggle#0:none: Скрыть боковую панель
 updates.allSetTitle: Всё готово
 updates.appName: Hermes
 updates.applyStatus.failed: Не удалось обновить бэкенд.
@@ -6702,7 +7051,13 @@ updates.manualPickedUpBackend: Бэкенд загрузит новую верс
 updates.manualTitle: Обновление из терминала
 updates.manualUnavailableTitle: Обновление здесь недоступно
 updates.maybeLater: Возможно позже
+updates.minAgo#*: '{0} минут назад'
+updates.minAgo#0:few: '{0} минуты назад'
+updates.minAgo#0:one: '{0} минуту назад'
 updates.mixedBlockerBody: Hermes может закрыть локальные предпросмотры, перечисленные ниже. Остальные процессы нужно закрыть вручную, прежде чем обновление сможет продолжиться.
+updates.moreChanges#*: + ещё {0} изменений включено.
+updates.moreChanges#0:few: + ещё {0} изменения включено.
+updates.moreChanges#0:one: + ещё {0} изменение включено.
 updates.never: никогда
 updates.notAvailableTitle: Обновление недоступно
 updates.notNow: Не сейчас
@@ -6729,6 +7084,9 @@ updates.tryAgain: Попробовать снова
 updates.unsupportedMessage: Эта версия Hermes не может обновлять себя из приложения.
 updates.updateNow: Обновить сейчас
 updates.updatePreparingBackground: Подготовка обновления в фоне…
+updates.updateReady#*: Готово новое обновление (включено {0} изменений).
+updates.updateReady#0:few: Готово новое обновление (включено {0} изменения).
+updates.updateReady#0:one: Готово новое обновление (включено {0} изменение).
 updates.updateReadyUnknown: Готово новое обновление.
 updates.updateStagedReady: Обновление готово — перезапустите для применения
 updates.version: Версия {0}
@@ -6745,6 +7103,8 @@ updates.wait.cancelling: Отмена…
 updates.wait.continueInBackground: Продолжить в фоне
 updates.wait.forceAction: Остановить работу и обновить сейчас
 updates.wait.forceConfirmAction: Остановить и обновить
+updates.wait.forceConfirmBody#*: Это прервёт выполняющиеся задачи ({0}), чтобы бэкенд мог сразу перезапуститься.
+updates.wait.forceConfirmBody#0=1: Это прервёт 1 выполняющуюся задачу, чтобы бэкенд мог сразу перезапуститься.
 updates.wait.forceConfirmTitle: Остановить активную работу и обновить сейчас?
 updates.wait.forcing: Остановка активной работы…
 updates.wait.keepWaiting: Продолжать ждать
@@ -6754,8 +7114,14 @@ updates.wait.kindRoutine: Запущенная рутина
 updates.wait.kindSubagent: Субагент
 updates.wait.kindWork: Активная задача
 updates.wait.openChat: Открыть чат
+updates.wait.pillHint#*: ожидание · {0}
+updates.wait.pillHint#0=0: ожидание
+updates.wait.pillTooltip#*: Обновление бэкенда ждёт активные задачи ({0}) — нажмите, чтобы посмотреть
+updates.wait.pillTooltip#0=1: Обновление бэкенда ждёт 1 активную задачу — нажмите, чтобы посмотреть
 updates.wait.preflightBody: Активная работа никогда не прерывается. Обновление дождётся её завершения перед перезапуском.
 updates.wait.preflightErrorHeading: Не удалось проверить активные задачи
+updates.wait.preflightHeading#*: 'Выполняется активных задач: {0}'
+updates.wait.preflightHeading#0=1: Выполняется 1 активная задача
 updates.wait.retryCheck: Повторить проверку
 updates.wait.updateWhenIdle: Обновить после завершения
 updates.wait.waitingBody: Активная работа не прерывается. Обновление продолжится автоматически после её завершения.
@@ -6820,6 +7186,8 @@ webhooks.search: Поиск вебхуков...
 webhooks.secretOnce: Секрет (показывается один раз)
 webhooks.signatureOptions.generic: Общая (с меткой времени)
 webhooks.subscriptions: Подписки ({0})
+webhooks.toggleFailed#*: Не удалось включить «{0}»
+webhooks.toggleFailed#1:none: Не удалось отключить «{0}»
 webhooks.webhookUrl: URL вебхука
 zones.closeAll: Закрыть все
 zones.closeOthers: Закрыть другие
@@ -6839,6 +7207,9 @@ zones.hideTabStrip: Скрыть вкладки
 zones.lastTabKeptBody: В этой зоне нужна хотя бы одна видимая вкладка. Сначала покажите другую вкладку или сверните всю боковую панель.
 zones.lastTabKeptTitle: Последняя вкладка остаётся
 zones.layoutNamePlaceholder: Название раскладки ({0})
+zones.mergeZones#*: Слить {0} зон
+zones.mergeZones#0:few: Слить {0} зоны
+zones.mergeZones#0:one: Слить {0} зона
 zones.minimize: Свернуть
 zones.missingPane: 'нет панели: {0}'
 zones.nameLayoutPlaceholder: Название этой раскладки…
@@ -6856,12 +7227,18 @@ zones.saveCurrentAs: Сохранить текущую расстановку к
 zones.showStripTab: Показать {0}
 zones.showTabStrip: Показать вкладки
 zones.tabActions: 'Действия: {0}'
+zones.tabCount#*: '{0} вкладок'
+zones.tabCount#0:few: '{0} вкладки'
+zones.tabCount#0:one: '{0} вкладка'
 zones.templateColumns: Колонки
 zones.templateGrid: Сетка
 zones.templatePriority: Приоритет
 zones.templateRows: Строки
 zones.templates: Шаблоны
 zones.toggleStripTab: Переключить вкладку {0}
+zones.zoneCount#*: '{0} зон'
+zones.zoneCount#0:few: '{0} зоны'
+zones.zoneCount#0:one: '{0} зона'
 zones.zoneEditorTitle: Редактор зон
 zones.zoneMenuLabel: Параметры зоны для {0}
 zones.zoneTag: зона {0}

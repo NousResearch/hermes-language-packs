@@ -48,6 +48,7 @@ assistant.thread.errorRetry: Повторити
 assistant.thread.errorRetryScheduledCancel: Скасувати
 assistant.thread.errorSwitchProvider: Змінити провайдера
 assistant.thread.refresh: Оновити
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Думає
 assistant.thread.thought: Міркував
 assistant.tool.actions.reading: Читає
@@ -602,6 +603,7 @@ settings.appearance.redesign.toolViewTitle: Виклики інструмент�
 settings.appearance.themeTitle: Тема
 settings.appearance.translucencyModeClear: Очистити
 settings.backup.cancel: Скасувати
+settings.backup.doneTitle: Скопійовано
 settings.backup.replaces.0: Пам'ять
 settings.backup.replaces.2: Навички
 settings.backup.retry: Повторити
@@ -832,6 +834,7 @@ sidebar.projects.menu: Дії
 sidebar.projects.menuDelete: Видалити
 sidebar.projects.removeFolder: Видалити
 sidebar.projects.removeFromSidebar: Сховати з бічної панелі
+sidebar.projects.shareAgentsSave: Зберегти
 sidebar.row.archive: Архівувати
 sidebar.row.deleteTitle: Видалити сесію?
 sidebar.row.deleted: Сесію видалено

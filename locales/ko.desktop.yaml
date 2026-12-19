@@ -48,6 +48,7 @@ assistant.thread.errorRetry: 다시 시도
 assistant.thread.errorRetryScheduledCancel: 취소
 assistant.thread.errorSwitchProvider: 제공자 전환
 assistant.thread.refresh: 새로고침
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: 생각 중
 assistant.thread.thought: 생각함
 assistant.tool.actions.reading: 읽는 중
@@ -602,6 +603,7 @@ settings.appearance.redesign.toolViewTitle: 도구 호출
 settings.appearance.themeTitle: 테마
 settings.appearance.translucencyModeClear: 지우기
 settings.backup.cancel: 취소
+settings.backup.doneTitle: 복사됨
 settings.backup.replaces.0: 메모리
 settings.backup.replaces.2: 스킬
 settings.backup.retry: 다시 시도
@@ -832,6 +834,7 @@ sidebar.projects.menu: 작업
 sidebar.projects.menuDelete: 삭제
 sidebar.projects.removeFolder: 제거
 sidebar.projects.removeFromSidebar: 사이드바에서 숨기기
+sidebar.projects.shareAgentsSave: 저장
 sidebar.row.archive: 보관
 sidebar.row.deleteTitle: 세션을 삭제하시겠습니까?
 sidebar.row.deleted: 세션이 삭제되었습니다

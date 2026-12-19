@@ -32,6 +32,45 @@ def overlay_source(english: dict[str, str], key: str) -> str | None:
     return english.get(key[len(REDESIGN_CATALOG):])
 
 
+CASE = "#"
+# The ``english()`` entry holding Desktop functions that are no template, by key (``case_source``).
+CASE_SOURCES = "desktop_cases"
+CONDITION = re.compile(r"([0-9]+)(?:=-?[0-9]+|:(?:zero|one|two|few|many|other|none))")
+POSITIONAL = re.compile(r"\{([0-9]+)\}")
+
+
+def case_parts(key: str) -> tuple[str, str] | None:
+    """``("cron.count", "0:one")`` for a Desktop case line ``cron.count#0:one``: one wording of a
+    function message, chosen by its call arguments (Hermes ``messageFromCases``). None for any
+    other key."""
+    base, sep, case = key.partition(CASE)
+    return (base, case) if sep and base else None
+
+
+def case_source(english: dict[str, str], cases: dict[str, str], key: str) -> str | None:
+    """What a case line follows: the English of its function, as ``extract_english`` fingerprints
+    a function that is no template (``cases``), or its template text. A ``redesign.catalog.<k>``
+    case falls back to ``k`` like ``overlay_source``. None when no such English exists."""
+    parts = case_parts(key)
+    if parts is None:
+        return None
+    base = parts[0]
+    candidates = [base] + ([base[len(REDESIGN_CATALOG):]] if base.startswith(REDESIGN_CATALOG) else [])
+    for name in candidates:
+        for source in (cases, english):
+            if name in source:
+                return source[name]
+    return None
+
+
+def case_arity(source: str) -> int:
+    """How many arguments the English function takes, from its ``case_source``."""
+    try:
+        return int(json.loads(source)["arity"])
+    except (ValueError, TypeError, KeyError):
+        return max((int(i) + 1 for i in POSITIONAL.findall(source)), default=0)
+
+
 def english_hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:12]
 
