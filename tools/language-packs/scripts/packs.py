@@ -47,8 +47,16 @@ def _unflatten(flat: dict[str, str]) -> dict:
     for key in sorted(flat):
         node = tree
         *parents, leaf = key.split(".")
-        for part in parents:
-            node = node.setdefault(part, {})
+        for depth, part in enumerate(parents):
+            existing = node.get(part)
+            if existing is None:
+                existing = node[part] = {}
+            elif not isinstance(existing, dict):
+                # A flat key cannot be both a leaf and a parent of another key:
+                # nested catalogs (core, web) have no way to carry both.
+                prefix = ".".join(parents[:depth + 1])
+                raise ValueError(f"catalog key {key!r} collides with leaf key {prefix!r}")
+            node = existing
         node[leaf] = flat[key]
     return tree
 

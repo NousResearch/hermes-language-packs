@@ -26,6 +26,14 @@ def test_ambiguous_strings_stay_strings(tmp_path, value):
     assert hermes_yaml.safe_load(text) == {"k": value}
 
 
+@pytest.mark.parametrize("surface,value", [("core", "x"), ("web", ["x"])])
+def test_leaf_parent_key_collision_is_an_error(tmp_path, surface, value):
+    # `a` cannot be both a leaf and the parent of `a.b`: fail by name instead
+    # of crashing inside dict/setdefault handling.
+    with pytest.raises(ValueError, match=r"catalog key 'a\.b' collides with leaf key 'a'"):
+        packs.save_pack(tmp_path, "de", surface, {"a": value, "a.b": "y"})
+
+
 def test_state_holds_only_human_fixes(tmp_path):
     assert packs.load_state(tmp_path, "de") == {}
     packs.save_state(tmp_path, "de", {"core:b": "h2", "core:a": "h1"})
