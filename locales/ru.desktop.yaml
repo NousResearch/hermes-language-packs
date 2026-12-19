@@ -92,8 +92,13 @@ assistant.approval.command: Команда
 assistant.approval.deny: Запретить
 assistant.approval.denyReason: Причина запрета
 assistant.approval.denyReasonPlaceholder: Объясните Hermes причину (необязательно)
+assistant.approval.device.allow: Разрешить
+assistant.approval.device.askBody: Агент сможет запускать команды, редактировать файлы и пользоваться приложениями здесь — с вашими обычными подтверждениями команд. «Не разрешать» отключает это для агента; включить снова можно на его странице.
+assistant.approval.device.askFailed: Не удалось сохранить ответ
+assistant.approval.device.askTitle: Разрешить {0} на {1} использовать этот компьютер?
 assistant.approval.device.badge: Ваш компьютер
 assistant.approval.device.badgeHint: Выполнено на вашем компьютере, а не на машине агента.
+assistant.approval.device.deny: Не разрешать
 assistant.approval.gatewayDisconnected: Шлюз Hermes не подключён
 assistant.approval.jumpToApproval: Нужно подтверждение
 assistant.approval.moreOptions: Больше опций подтверждения
@@ -187,6 +192,7 @@ assistant.themePicker.noPick: Не выбрано
 assistant.themePicker.themeAccent: Цвет темы
 assistant.thread.attachingFile: Прикрепление…
 assistant.thread.branchNewChat: Ветка в новый чат
+assistant.thread.cancelReply: Отменить ответ
 assistant.thread.contentRefusedNotice: Это сообщение отклонено фильтром безопасности модели — попробуйте другой запрос.
 assistant.thread.continuingWithModel: Продолжение с {0}
 assistant.thread.copy: Копировать
@@ -253,6 +259,9 @@ assistant.thread.readAloud: Зачитать вслух
 assistant.thread.readAloudFailed: Не удалось зачитать вслух
 assistant.thread.readAloudFullResponseHint: 'Shift+клик: прочитать весь ответ'
 assistant.thread.refresh: Обновить
+assistant.thread.reply: Ответить
+assistant.thread.replyTargetUser: Вы
+assistant.thread.replyingTo: 'Ответ: {0}'
 assistant.thread.restoreBody: Всё, что было после этого промпта, будет удалено из разговора, и промпт запустится снова отсюда.
 assistant.thread.restoreCheckpoint: Восстановить чекпоинт
 assistant.thread.restoreConfirm: Восстановить и запустить
@@ -1339,10 +1348,14 @@ desktop.sessionExported: Сеанс экспортирован
 desktop.sessionOpenFailed: Не удалось открыть этот сеанс
 desktop.sessionOwnerConflictBody: Другой чат с тем же ID уже открыт. Сначала закройте его или откройте этот чат в новом окне.
 desktop.sessionOwnerConflictTitle: Не удалось открыть этот чат
+desktop.sessionReconnectFailed: Не удалось переподключиться к этому сеансу
 desktop.sessionUnavailable: Сеанс недоступен
 desktop.setProfileFailed: Не удалось установить профиль
+desktop.slashCommandIgnoredBody: Эта команда не отправила вложения. Они остались в черновике.
+desktop.slashCommandIgnoredTitle: Вложения не отправлены
 desktop.steerAttachmentsIgnoredBody: Направление не может содержать вложения; используйте /queue или отправьте после завершения хода.
 desktop.stopFailed: Остановка не удалась
+desktop.stopHoldNotStored: 'Остановлено, но паузу очереди не удалось сохранить: после перезапуска Hermes сообщения из очереди будут отправлены.'
 desktop.stopRetry: Повторить
 desktop.sttCheckFailed: Не удалось проверить, включено ли распознавание речи для этого агента. Попробуйте ещё раз.
 desktop.sttDisabled: Распознавание речи отключено в настройках.
@@ -1655,7 +1668,7 @@ keybinds.actions.view.terminalPaste: Вставить в терминал
 keybinds.actions.view.toggleHud: Включить / выключить режим HUD
 keybinds.actions.view.toggleProfileRail: Показать / скрыть панель профилей
 keybinds.actions.view.toggleReview: Показать / скрыть панель ревью
-keybinds.actions.view.toggleRightSidebar: Показать / скрыть браузер файлов
+keybinds.actions.view.toggleRightSidebar: Показать / скрыть правую панель
 keybinds.actions.view.toggleSidebar: Показать / скрыть панель сеансов
 keybinds.actions.view.toggleSimpleMode: Переключить простой режим
 keybinds.actions.view.toggleStatusbar: Показать / скрыть строку состояния
@@ -2956,6 +2969,7 @@ redesign.catalog.desktop.sessionBusy: Чат занят
 redesign.catalog.desktop.sessionExportFailed: Не удалось экспортировать чат
 redesign.catalog.desktop.sessionExported: Чат экспортирован
 redesign.catalog.desktop.sessionOpenFailed: Не удалось открыть этот чат
+redesign.catalog.desktop.sessionReconnectFailed: Не удалось переподключиться к этому чату
 redesign.catalog.desktop.sessionUnavailable: Чат недоступен
 redesign.catalog.desktop.setProfileFailed: Не удалось выбрать агента
 redesign.catalog.desktop.unknownProfile: Неизвестный агент
@@ -4345,6 +4359,8 @@ settings.appearance.chatTextScaleDesc: Масштабирует текст бе�
 settings.appearance.chatTextScaleTitle: Размер текста чата
 settings.appearance.colorMode: Цветовой режим
 settings.appearance.colorModeDesc: Выберите фиксированный режим или позвольте Hermes следовать настройкам системы.
+settings.appearance.composerAutopredictDesc: Показывать при вводе призрачные дополнения из прошлых запросов и подсказки для следующего сообщения.
+settings.appearance.composerAutopredictTitle: Автоподсказки в поле ввода
 settings.appearance.composerPopoutDesc: Позволяет вытягивать композер из его док-зоны. Когда выключено, он остаётся закреплённым внизу.
 settings.appearance.composerPopoutTitle: Плавающий композер
 settings.appearance.edgeHoverRevealDesc: Наведение на край окна выдвигает скрытую боковую панель или панель файлов. Если выключено, они остаются закрытыми до нажатия кнопки или сочетания клавиш.
@@ -4465,10 +4481,28 @@ settings.appearance.uiScaleDesc: 'Масштабирует текст и эле�
 settings.appearance.uiScaleTitle: Масштаб интерфейса
 settings.appearance.userBubbleDesc: Насколько прозрачны ваши сообщения. 0 — сплошная заливка, 100 — остаётся только контур.
 settings.appearance.userBubbleTitle: Пузырь сообщения
+settings.backup.agentsTitle: Агенты для копирования
+settings.backup.allowAccess: Разрешить доступ к вашим машинам Hermes Cloud
+settings.backup.allowAccessHelp: Вы уже вошли в Nous Portal. Один раз разрешите этому Hermes открывать ваши машины Hermes Cloud, и они появятся здесь.
+settings.backup.allowAccessTitle: Разрешить доступ к вашим машинам Hermes Cloud
 settings.backup.cancel: Отмена
+settings.backup.collision: На {0} уже есть агент с именем {1}. Выберите для этого новое имя.
+settings.backup.copyAgents: Скопировать агентов ({0}) на {1}
+settings.backup.doneAgents: Агенты ({0}) теперь на {1}, рядом с теми, что там уже были.
 settings.backup.down: Недоступен
+settings.backup.duplicateName: Это имя уже выбрано для другого агента.
+settings.backup.invalidName: Используйте строчные буквы, цифры, - и _ (не «default»).
+settings.backup.machinesNotListed: Пока не удалось получить список ваших облачных машин.
+settings.backup.newAgentTitle: Новая облачная машина
+settings.backup.notAdded: 'Не добавлен: {0}. {1}'
 settings.backup.openAgent: Открыть агента
 settings.backup.openProviders: Открыть провайдеров
+settings.backup.pitchPoints.0: 'Всегда на связи: ваши агенты работают, отвечают и выполняют рутины, даже когда этот компьютер спит или выключен.'
+settings.backup.pitchPoints.1: 'Удобно в мобильном приложении: общайтесь с теми же агентами, вместе с историей, со своего телефона.'
+settings.backup.pitchPoints.2: 'Одни и те же агенты везде: компьютер, веб и телефон обращаются к одному месту.'
+settings.backup.pitchPoints.3: 'Компьютер остаётся как есть: агенты копируются, а не переносятся отсюда.'
+settings.backup.pitchTitle: Зачем переходить в Hermes Cloud?
+settings.backup.renameLabel: Новое имя для {0}
 settings.backup.replaces.0: Память
 settings.backup.replaces.2: Навыки
 settings.backup.replaces.4: Запланированные задачи
@@ -4476,6 +4510,7 @@ settings.backup.replaces.5: Настройки
 settings.backup.restoreUnknown: Не удалось выяснить, завершилось ли восстановление. Агент остаётся зарезервированным. «Проверить снова» запрашивает статус, не запуская восстановление заново.
 settings.backup.retry: Повторить
 settings.backup.signIn: Войти
+settings.backup.signInsAgain: 'Войдите снова на {1} в {0}: данные входа никогда не покидают этот компьютер.'
 settings.backup.sourceChanged: Адрес источника изменился или его не удалось проверить. Начните заново, чтобы подтвердить источник перед переносом.
 settings.backup.unavailableHere: 'Недоступно для этого агента: его настройки хранятся в удалённой конфигурации, а не в файле настроек на его машине, а резервная копия и перенос копируют этот файл.'
 settings.backup.undo: Отменить
@@ -4953,6 +4988,7 @@ settings.gateway.userDevice.computerUseOn: Управление компьюте
 settings.gateway.userDevice.description: Разрешите этому агенту, работающему на другой машине, выполнять команды, читать и изменять файлы и пользоваться приложениями на этом компьютере. У каждого агента своя настройка. Подтверждения команд Hermes по-прежнему действуют.
 settings.gateway.userDevice.failed: Не удалось изменить настройку
 settings.gateway.userDevice.noGitBash: Для запуска команд здесь нужен Git for Windows. Установите его с git-scm.com и перезапустите Hermes.
+settings.gateway.userDevice.notAsked: 'Ещё не спрашивали: Hermes спросит, когда этот агент впервые обратится к этому компьютеру.'
 settings.gateway.userDevice.overviewDescription: Выполнять команды, изменять файлы и пользоваться приложениями на этом компьютере
 settings.gateway.userDevice.section: Ваш компьютер
 settings.gateway.userDevice.status: '{0} · {1}'
@@ -6039,10 +6075,15 @@ sidebar.projects.copyPath: Копировать путь
 sidebar.projects.create: Создать
 sidebar.projects.createDesc: Назовите рабочее пространство и добавьте одну или несколько папок.
 sidebar.projects.createFailed: Не удалось создать проект
+sidebar.projects.createShareAgents: Поделиться с агентами
+sidebar.projects.createShareHint: Необязательно — отмеченные агенты тоже увидят этот проект.
 sidebar.projects.createTitle: Новый проект
 sidebar.projects.createdInPreviousContext: Проект создан в прежнем подключении или профиле. Вернитесь к нему; файл IDEA.md не был записан.
 sidebar.projects.defaultIcon: Значок по умолчанию
 sidebar.projects.deleteConfirm: Это удалит сохранённый проект из Hermes. Файлы, git-репозитории и worktrees не пострадают.
+sidebar.projects.deleteForAllAgents: Удалить для всех агентов
+sidebar.projects.deleteSharedBody: Этот проект доступен нескольким агентам. Отсоедините его только от этого агента или удалите для всех агентов.
+sidebar.projects.deleteSharedTitle: Удалить «{0}»?
 sidebar.projects.enter: Открыть {0}
 sidebar.projects.foldersLabel: Папки
 sidebar.projects.forceRemove: Удалить принудительно
@@ -6082,6 +6123,7 @@ sidebar.projects.noColor: Без цвета
 sidebar.projects.noFolders: Папки ещё не добавлены.
 sidebar.projects.primaryBadge: основная
 sidebar.projects.removeFolder: Удалить
+sidebar.projects.removeFromAgent: Отсоединить от {0}
 sidebar.projects.removeFromSidebar: Скрыть из боковой панели
 sidebar.projects.removeWorktree: Удалить worktree
 sidebar.projects.removeWorktreeConfirm: Удалить из git (сотрёт каталог worktree; ветка останется) или просто скрыть лану из боковой панели, оставив worktree на диске.
@@ -6091,6 +6133,12 @@ sidebar.projects.renameTitle: Переименовать проект
 sidebar.projects.reorder: Изменить порядок {0}
 sidebar.projects.reveal: Показать в папке
 sidebar.projects.sectionLabel: Проекты
+sidebar.projects.shareAgents: Поделиться с агентами…
+sidebar.projects.shareAgentsHint: Выберите, какие агенты на этой машине увидят этот проект.
+sidebar.projects.shareAgentsRequired: Оставьте хотя бы одного агента.
+sidebar.projects.shareAgentsSave: Сохранить
+sidebar.projects.shareAgentsTitle: Поделиться «{0}»
+sidebar.projects.sharedWith: 'Доступно агентам: {0}'
 sidebar.projects.showAllCount: Показать все сессии ({0})
 sidebar.projects.showAllSessions: Показать все сессии
 sidebar.projects.staleBackend: Обновите бэкенд Hermes, чтобы создавать проекты — ваш бэкенд старше этого desktop-приложения (Настройки → Обновления → Бэкенд).

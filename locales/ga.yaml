@@ -2031,6 +2031,9 @@ explainer:
     locked: stopadh an seal mar go raibh stóras an tseisiúin gnóthach (bhí próiseas Hermes eile ag scríobh chuig an mbunachar sonraí staide). Ba cheart go mbeadh do theachtaireacht sábháilte cheana — seol í arís i gceann nóiméid le do thoil.
     replaced: cuireadh comhad eile in ionad chomhad bhunachar sonraí na seisiún fad a bhí Hermes ag rith, mar sin níor sábháladh an teachtaireacht seo (coinnítear cóip in {home}/sessions/). Stop Hermes (`hermes {profile_arg}gateway stop`), rith `hermes {profile_arg}doctor` — ní `hermes {profile_arg}doctor --fix`, a dheiseodh an comhad mícheart san áit — ansin tosaigh é arís agus seol do theachtaireacht arís. Tá céimeanna athshlánaithe ardleibhéil sa loga.
     session_row_missing: scriosadh an seisiún seo ón stóras fad a bhí an comhrá fós ar oscailt, agus níorbh fhéidir le Hermes é a athchruthú, mar sin níor sábháladh an teachtaireacht seo. Seol do theachtaireacht arís; má leanann sé ag teip, rith `hermes {profile_arg}doctor`.
+    tool_round: Níorbh fhéidir le Hermes an babhta seo de ghlaonna ar uirlisí a shábháil. Seans gur ritheadh roinnt uirlisí cheana féin. Seiceáil cad a tharla sula ndéanann tú aon ghníomh arís.
+    tool_round_busy: bhí stóras an tseisiúin gnóthach. Seans gur ritheadh roinnt uirlisí cheana féin. Seiceáil cad a tharla sula ndéanann tú aon ghníomh arís.
+    tool_round_check: Seans gur ritheadh roinnt uirlisí cheana féin. Seiceáil cad a tharla sula ndéanann tú aon ghníomh arís.
     turn_lease: stopadh an seal mar gur ghlac próiseas Hermes eile seilbh ar an seisiún seo. Níor sábháladh do fhreagra — fan go gcríochnóidh an próiseas eile, ansin seol do theachtaireacht arís.
   shared:
     and_more: "  • … agus {count} eile"
@@ -3046,6 +3049,8 @@ gateway:
     matrix_scope_thread: "  thread_id: {thread_id}"
     model: '**Samhail:** `{model}`'
     model_provider: '**Samhail:** `{model}` ({provider})'
+    network_wait: '**Feitheamh líonra taifeadta:** {since}; teorainn bhunaidh {deadline}.'
+    network_wait_interrupted: '**Babhta gan réiteach:** taifeadadh feitheamh líonra ag {since}.'
     platforms: '**Ardáin Cheangailte:** {platforms}'
     queued: '**Tascanna i scuaine:** {count}'
     session_id: '**ID Seisiúin:** `{session_id}`'
