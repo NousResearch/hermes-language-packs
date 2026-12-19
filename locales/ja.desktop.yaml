@@ -1,35 +1,3 @@
-redesign.agentCapability.skills.summary: "このエージェントでオンのスキルは{0}個です。不要なものはオフにします。"
-redesign.agentCapability.tools.summary: "{0}個のツールセットがオン・ツール{1}個。このエージェントに不要なものはオフにします。"
-redesign.agentOverview.routinesValue: "{0}件のルーティン"
-redesign.chatItems.itemsButton: "{0} 件"
-redesign.connections.card.toolsOff: "ツール {0} 件がオフ"
-redesign.connections.card.toolsOn: "ツール {0} 件がオン"
-redesign.connections.filters.activeFilters: "{0} 個のフィルター"
-redesign.connections.filters.resultCount: "{0} 件の接続"
-redesign.connections.sheet.toolsCount: "{0} 個のツール"
-redesign.connections.toast.toolsOff: "{0} 個のツールをオフにしました。"
-redesign.connections.toast.toolsOn: "{0} 個のツールをオンにしました。"
-redesign.connections.tools.pageSummary: "{1} 個中 {0} 個のツールがオンです。変更は {2} を使うすべてのエージェントに適用されます。"
-redesign.connections.tools.showTools: "{0} 個のツールを表示"
-redesign.designSystem.tokenCount: "{0} 件のトークン"
-redesign.library.range: "{2} 件中 {0}–{1} 件"
-redesign.machineVersions.updateAllConfirm: "{0} 台をアップデート"
-redesign.portalBranch.branchedFrom.after: " から分岐"
-redesign.portalBranch.branchedFrom.before: ""
-redesign.portalBranch.moreBranches: "他 {0} 件のブランチ"
-redesign.portalProjects.importDone: "ローカルで整理したチャット {0} 件をこの Hermes に同期しました。"
-redesign.portalProjects.importPartial: "{0} 件のチャットを同期しました。{1} 件は失敗しました（再試行できます）。"
-redesign.portalProjects.importPrompt: "ローカルでプロジェクトに整理したチャット {0} 件をこの Hermes に同期しますか？"
-redesign.portalProjects.importRetry: "ローカルで整理したチャット {0} 件を同期…"
-redesign.routines.railAttention: "要確認のルーティンが {0} 件あります"
-redesign.routines.schedule.everyDays: "{0} 日ごと"
-redesign.routines.schedule.everyHours: "{0} 時間ごと"
-redesign.routines.schedule.everyMinutes: "{0} 分ごと"
-redesign.settingsPages.archiveChats.afterDays: "{0}日後"
-redesign.settingsPages.gateway.agents: "{0} エージェント"
-redesign.sshAgentTools.rowBadge: "エージェントツール"
-redesign.sshAgentTools.toggleDesc: "エージェントがSSH経由でこのマシン上のターミナルとファイルツールを実行できるようにします。"
-redesign.sshAgentTools.toggleTitle: "エージェントツールを許可"
 agents.activeCount: '{0} アクティブ'
 agents.ageDays: '{0}日前'
 agents.ageHours: '{0}時間前'
@@ -2584,10 +2552,12 @@ redesign.agentCapability.skills.bannerBody: '{0}個の既製スキルをワン�
 redesign.agentCapability.skills.bannerTitle: このエージェントに新しい専門知識を
 redesign.agentCapability.skills.browse: スキルカタログを見る
 redesign.agentCapability.skills.builtIn: 組み込み
+redesign.agentCapability.skills.summary: このエージェントでオンのスキルは{0}個です。不要なものはオフにします。
 redesign.agentCapability.tools.bannerBody: 検索、メディア、デスクトップ操作など。すべて組み込み済みです。
 redesign.agentCapability.tools.bannerTitle: カタログにはさらにツールセットがあります
 redesign.agentCapability.tools.onDesc: ツールセットは含まれるツールをまとめてオン・オフします。
 redesign.agentCapability.tools.otherKeys: その他
+redesign.agentCapability.tools.summary: '{0}個のツールセットがオン・ツール{1}個。このエージェントに不要なものはオフにします。'
 redesign.agentDirectory.addSection: セクションを追加
 redesign.agentDirectory.createAgent: エージェントを作成
 redesign.agentDirectory.importAgent: ファイルからエージェントを読み込む…
@@ -2656,6 +2626,7 @@ redesign.agentOverview.retry: 再試行
 redesign.agentOverview.routines: ルーティン
 redesign.agentOverview.routinesDescription: スケジュールで実行するタスク
 redesign.agentOverview.routinesFailing: '{0}件失敗'
+redesign.agentOverview.routinesValue: '{0}件のルーティン'
 redesign.agentOverview.runsInApp: アプリで動作
 redesign.agentOverview.runsInAppHint: ここでの切り替えや削除はすべてのエージェントに適用されます。
 redesign.agentOverview.runtimeLimits: 実行と制限
@@ -3369,6 +3340,7 @@ redesign.chatItems.artifactsIntro: このチャットで作られたページ、
 redesign.chatItems.close: 閉じる
 redesign.chatItems.emptyDescription: このチャットでエージェントが作成または見つけたページ、ファイル、リンクがここに表示されます。
 redesign.chatItems.emptyTitle: まだ何もありません
+redesign.chatItems.itemsButton: '{0} 件'
 redesign.chatItems.madeForYou: あなたのために作成
 redesign.chatItems.noChat: チャットを開くと、作成されたものが表示されます。
 redesign.chatItems.pane: アイテム
@@ -3463,6 +3435,8 @@ redesign.connections.card.reconnect: 再接続
 redesign.connections.card.refreshTools: ツール一覧を更新
 redesign.connections.card.remove: 削除
 redesign.connections.card.rename: 名前を変更
+redesign.connections.card.toolsOff: ツール {0} 件がオフ
+redesign.connections.card.toolsOn: ツール {0} 件がオン
 redesign.connections.card.toolsSomeOn: ツール {0}/{1} 件がオン
 redesign.connections.card.waiting: サインイン待ち
 redesign.connections.categories.customers-growth.name: 顧客と成長
@@ -3503,6 +3477,7 @@ redesign.connections.errors.tryAgain: 再試行
 redesign.connections.facetTooltips.destructive: 破壊的：データを削除したり、作業を取り消したりできます。
 redesign.connections.facetTooltips.read: 読み取り：データを見るだけで、変更はできません。
 redesign.connections.facetTooltips.write: 書き込み：データを作成・変更できます。
+redesign.connections.filters.activeFilters: '{0} 個のフィルター'
 redesign.connections.filters.addMcpServer: MCP サーバーを追加
 redesign.connections.filters.all: すべて
 redesign.connections.filters.allCategories: すべてのカテゴリ
@@ -3518,6 +3493,7 @@ redesign.connections.filters.findCategory: カテゴリを検索
 redesign.connections.filters.noResultsBody: このフィルターに一致するものはありません。クリアするとすべてのアプリが表示されます。
 redesign.connections.filters.noResultsQuery: 「{0}」に一致するものはありません。別の検索語を試すか、フィルターをクリアしてください。
 redesign.connections.filters.noResultsTitle: 一致する接続がありません
+redesign.connections.filters.resultCount: '{0} 件の接続'
 redesign.connections.filters.searchCategory: '{0} を検索'
 redesign.connections.filters.selectedCount: '{0} 件選択中'
 redesign.connections.filters.showConnections: '{0} 件の接続を表示'
@@ -3584,6 +3560,7 @@ redesign.connections.sheet.startsOff: 最初からオフ
 redesign.connections.sheet.startsOn: 最初からオン
 redesign.connections.sheet.toolPermissions: ツールの権限
 redesign.connections.sheet.tools: ツール
+redesign.connections.sheet.toolsCount: '{0} 個のツール'
 redesign.connections.sheet.waiting: サインイン待ち
 redesign.connections.sheet.waitingFor: '{0} を待機中…'
 redesign.connections.subgroups.ai-media-presentations: AI・メディア・プレゼン
@@ -3613,6 +3590,8 @@ redesign.connections.toast.connected: '{0} を接続しました。'
 redesign.connections.toast.disconnected: '{0} を切断しました。'
 redesign.connections.toast.removed: '{0} を削除しました。'
 redesign.connections.toast.renamed: '{0} に名前を変更しました。'
+redesign.connections.toast.toolsOff: '{0} 個のツールをオフにしました。'
+redesign.connections.toast.toolsOn: '{0} 個のツールをオンにしました。'
 redesign.connections.toolFilters.all: すべて
 redesign.connections.toolFilters.apply: 結果を表示
 redesign.connections.toolFilters.areas: 領域
@@ -3636,10 +3615,12 @@ redesign.connections.tools.noResultsBody: この検索やフィルターに一�
 redesign.connections.tools.noResultsTitle: 一致するツールがありません
 redesign.connections.tools.off: オフ
 redesign.connections.tools.on: オン
+redesign.connections.tools.pageSummary: '{1} 個中 {0} 個のツールがオンです。変更は {2} を使うすべてのエージェントに適用されます。'
 redesign.connections.tools.pageTitle: '{0} のツール'
 redesign.connections.tools.permissionChipLabel: 権限
 redesign.connections.tools.searchAppTools: '{0} のツールを検索'
 redesign.connections.tools.searchPlaceholder: ツールを検索
+redesign.connections.tools.showTools: '{0} 個のツールを表示'
 redesign.connections.tools.subtitle: '{0} にできることを選びます。'
 redesign.connections.tools.summary: '{0}/{1} 件オン'
 redesign.connections.tools.title: すべてのツール
@@ -3681,6 +3662,7 @@ redesign.designSystem.previewNote: ここでの選択は外観の設定を変更
 redesign.designSystem.stillToUnify: 統一が残っている箇所
 redesign.designSystem.stillToUnifyIntro: 実装がまだ言語と異なる箇所です。一覧は DESIGN.md が管理しています。
 redesign.designSystem.title: デザインシステム
+redesign.designSystem.tokenCount: '{0} 件のトークン'
 redesign.designSystem.tokens: トークン
 redesign.designSystem.tokensIntro: src/app/redesign/tokens のすべてのトークンを CSS から読み込んでいます。値は現在のテーマで解決されます。名前を選ぶとコピーされます。
 redesign.discovery.classicNames.artifacts: アーティファクト
@@ -3876,6 +3858,7 @@ redesign.library.pages: ページ
 redesign.library.position: '{0} / {1}'
 redesign.library.previousImage: 前の画像
 redesign.library.previousPage: 前のページ
+redesign.library.range: '{2} 件中 {0}–{1} 件'
 redesign.library.refresh: 更新
 redesign.library.refreshing: 更新中
 redesign.library.retry: 再試行
@@ -3906,6 +3889,7 @@ redesign.machineVersions.unknown: バージョン不明
 redesign.machineVersions.upToDate: 最新
 redesign.machineVersions.update: アップデート
 redesign.machineVersions.updateAll: すべてアップデート
+redesign.machineVersions.updateAllConfirm: '{0} 台をアップデート'
 redesign.machineVersions.updateAllDesc: 最新でないマシンの Hermes を更新して再起動します。実行中のチャットは再開まで止まります。
 redesign.machineVersions.updateAllNothing: すべてのマシンが最新です。
 redesign.machineVersions.updateAllTitle: 古いマシンをアップデートしますか？
@@ -3931,6 +3915,9 @@ redesign.pageFrame.webhooksTitle: Webhook
 redesign.pinnedEmpty.0: よく使うチャットをピン留め。
 redesign.pinnedEmpty.1: チャットをここにドロップしてピン留め。
 redesign.portalBranch.branchOf: '{0} から分岐'
+redesign.portalBranch.branchedFrom.after: " から分岐"
+redesign.portalBranch.branchedFrom.before: ""
+redesign.portalBranch.moreBranches: 他 {0} 件のブランチ
 redesign.portalBranch.openParentChat: '親チャットを開く: {0}'
 redesign.portalBranch.untitledChat: 無題のチャット
 redesign.portalProjects.addFolder: フォルダーを追加…
@@ -3950,7 +3937,11 @@ redesign.portalProjects.deletedToast: '{0} を削除しました。'
 redesign.portalProjects.folderHint: このプロジェクトの新しいチャットは、Git とファイルツール付きでこのフォルダーから開始します。
 redesign.portalProjects.folderLabel: フォルダー
 redesign.portalProjects.importDismiss: 閉じる
+redesign.portalProjects.importDone: ローカルで整理したチャット {0} 件をこの Hermes に同期しました。
 redesign.portalProjects.importNothing: ローカルのプロジェクト整理はすべて同期済みか、もう適用されません。
+redesign.portalProjects.importPartial: '{0} 件のチャットを同期しました。{1} 件は失敗しました（再試行できます）。'
+redesign.portalProjects.importPrompt: ローカルでプロジェクトに整理したチャット {0} 件をこの Hermes に同期しますか？
+redesign.portalProjects.importRetry: ローカルで整理したチャット {0} 件を同期…
 redesign.portalProjects.importSync: 同期
 redesign.portalProjects.importSyncing: 同期中…
 redesign.portalProjects.nameDuplicate: 「{0}」というプロジェクトはこのエージェントにすでに存在します。
@@ -4057,6 +4048,7 @@ redesign.routines.openRoutines: ルーティンを開く
 redesign.routines.optional: （任意）
 redesign.routines.pauseUnconfirmed: 一時停止での保存を確認できませんでした。変更する前にルーティンを確認してください。
 redesign.routines.pausedTargetChanged: 元のマシンに戻って保存を再試行してください。
+redesign.routines.railAttention: 要確認のルーティンが {0} 件あります
 redesign.routines.rememberHint: 毎回、前回の報告内容を踏まえて続きから進めます。
 redesign.routines.rememberLastRun: 前回の実行を覚える
 redesign.routines.routineId: ルーティン ID
@@ -4081,6 +4073,9 @@ redesign.routines.saveRoutine: ルーティンを保存
 redesign.routines.savedPaused: 再開するまで一時停止中
 redesign.routines.schedule.custom: カスタムスケジュール
 redesign.routines.schedule.daily: 毎日 {0}
+redesign.routines.schedule.everyDays: '{0} 日ごと'
+redesign.routines.schedule.everyHours: '{0} 時間ごと'
+redesign.routines.schedule.everyMinutes: '{0} 分ごと'
 redesign.routines.schedule.hourly: 毎時
 redesign.routines.schedule.hourlyAt: 毎時 {0} 分
 redesign.routines.schedule.monthly: 毎月 {0} 日 {1}
@@ -4156,6 +4151,7 @@ redesign.settingsPages.about.detailsDesc: ビルド、ランタイム、イン�
 redesign.settingsPages.about.whatsNew: 新機能
 redesign.settingsPages.account.planCredits: プランとクレジット
 redesign.settingsPages.archive: アーカイブ
+redesign.settingsPages.archiveChats.afterDays: '{0}日後'
 redesign.settingsPages.archiveChats.archived: アーカイブ済みのチャット
 redesign.settingsPages.archiveChats.archivedDesc: チャットをアーカイブから戻すか、完全に削除します。
 redesign.settingsPages.archiveChats.hide: アーカイブを隠す
@@ -4170,6 +4166,7 @@ redesign.settingsPages.configuration.reset: リセット…
 redesign.settingsPages.configuration.resetDesc: すべての設定を Hermes の既定値に戻します。元に戻せません。
 redesign.settingsPages.configuration.title: 構成
 redesign.settingsPages.gateway.advancedDesc: リモート更新、起動、診断
+redesign.settingsPages.gateway.agents: '{0} エージェント'
 redesign.settingsPages.gateway.connectionMode: 接続方法
 redesign.settingsPages.gateway.manage: 管理
 redesign.settingsPages.gateway.saved: 保存済みの接続
@@ -4208,6 +4205,9 @@ redesign.settingsPages.vault.credentialsDesc: ログイン、カード、住所�
 redesign.settingsPages.vault.managers: パスワードマネージャー
 redesign.settingsPages.vault.managersDesc: セッションごとに一度ロックを解除すると、エージェントが利用できます。
 redesign.settingsPages.vault.offline: Hermes はオフラインです。再接続すると保存済みの認証情報が表示されます。
+redesign.sshAgentTools.rowBadge: エージェントツール
+redesign.sshAgentTools.toggleDesc: エージェントがSSH経由でこのマシン上のターミナルとファイルツールを実行できるようにします。
+redesign.sshAgentTools.toggleTitle: エージェントツールを許可
 redesign.usageStats.card.body: Hermes の利用状況を共有して、使い心地の改善にご協力ください。
 redesign.usageStats.card.decline: 共有しない
 redesign.usageStats.card.details: 詳細

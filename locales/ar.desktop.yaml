@@ -1,28 +1,3 @@
-redesign.agentCapability.skills.summary: "{0} مهارات مفعّلة لهذا الوكيل. أوقف ما لا ينبغي له استخدامه."
-redesign.agentCapability.tools.summary: "{0} مجموعات أدوات مفعّلة · {1} أدوات. أوقف ما لا ينبغي لهذا الوكيل استخدامه."
-redesign.agentOverview.routinesValue: "{0} روتين"
-redesign.chatItems.itemsButton: "العناصر: {0}"
-redesign.connections.card.toolsOff: "{0} أداة متوقفة"
-redesign.connections.card.toolsOn: "{0} أداة مفعّلة"
-redesign.connections.filters.activeFilters: "{0} عامل تصفية"
-redesign.connections.sheet.toolsCount: "{0} أداة"
-redesign.connections.toast.toolsOff: "{0} أداة أُوقفت."
-redesign.connections.toast.toolsOn: "{0} أداة شُغّلت."
-redesign.connections.tools.pageSummary: "{0} من {1} أداة مفعّلة. تُطبّق التغييرات على كل وكيل يستخدم {2}."
-redesign.connections.tools.showTools: "عرض {0} أداة"
-redesign.designSystem.tokenCount: "{0} رمز"
-redesign.library.range: "{0}–{1} من {2}"
-redesign.portalProjects.importDone: "تمت مزامنة الروابط المحلية بين المحادثات والمشاريع مع Hermes هذا: {0}."
-redesign.portalProjects.importPartial: "المحادثات التي تمت مزامنتها: {0}؛ تعذّرت مزامنة {1} ويمكن إعادة المحاولة."
-redesign.portalProjects.importPrompt: "هل تريد مزامنة الروابط المحلية بين المحادثات والمشاريع ({0}) مع Hermes هذا؟"
-redesign.portalProjects.importRetry: "مزامنة الروابط المحلية بين المحادثات والمشاريع ({0})…"
-redesign.routines.railAttention: "مهام روتينية تحتاج إلى انتباه: {0}"
-redesign.routines.schedule.everyDays: "كل {0} يوم"
-redesign.routines.schedule.everyHours: "كل {0} ساعة"
-redesign.routines.schedule.everyMinutes: "كل {0} دقيقة"
-redesign.sshAgentTools.rowBadge: "أدوات الوكيل"
-redesign.sshAgentTools.toggleDesc: "اسمح لوكيلك بتشغيل أدوات الطرفية والملفات على هذا الجهاز عبر SSH."
-redesign.sshAgentTools.toggleTitle: "السماح بأدوات الوكيل"
 agents.activeCount: '{0} نشط'
 agents.ageDays: منذ {0} ي
 agents.ageHours: قبل {0} س
@@ -2578,10 +2553,12 @@ redesign.agentCapability.skills.bannerBody: '{0} مهارة جاهزة، تُض�
 redesign.agentCapability.skills.bannerTitle: امنح هذا الوكيل خبرة جديدة
 redesign.agentCapability.skills.browse: تصفح كتالوج المهارات
 redesign.agentCapability.skills.builtIn: مدمجة
+redesign.agentCapability.skills.summary: 'المهارات المفعّلة لهذا الوكيل: {0}. أوقف ما لا ينبغي له استخدامه.'
 redesign.agentCapability.tools.bannerBody: البحث والوسائط والتحكم في سطح المكتب وغيرها. كلها مدمجة.
 redesign.agentCapability.tools.bannerTitle: مجموعات أدوات أخرى في الكتالوج
 redesign.agentCapability.tools.onDesc: تشغّل المجموعة كل أدواتها أو توقفها معًا.
 redesign.agentCapability.tools.otherKeys: أخرى
+redesign.agentCapability.tools.summary: 'مجموعات الأدوات المفعّلة: {0} · الأدوات: {1}. أوقف ما لا ينبغي لهذا الوكيل استخدامه.'
 redesign.agentDirectory.addSection: إضافة قسم
 redesign.agentDirectory.createAgent: إنشاء وكيل
 redesign.agentDirectory.importAgent: استيراد وكيل من ملف…
@@ -2650,6 +2627,7 @@ redesign.agentOverview.retry: إعادة المحاولة
 redesign.agentOverview.routines: الروتينات
 redesign.agentOverview.routinesDescription: مهام ينفّذها وفق جدول
 redesign.agentOverview.routinesFailing: '{0} فاشلة'
+redesign.agentOverview.routinesValue: '{0} روتين'
 redesign.agentOverview.runsInApp: تعمل في التطبيق
 redesign.agentOverview.runsInAppHint: التبديل أو الإزالة من هنا ينطبق على جميع الوكلاء.
 redesign.agentOverview.runtimeLimits: التشغيل والحدود
@@ -3354,6 +3332,7 @@ redesign.chatItems.artifactsIntro: الصفحات والرسومات والشي�
 redesign.chatItems.close: إغلاق
 redesign.chatItems.emptyDescription: تظهر هنا الصفحات والملفات والروابط التي ينشئها الوكيل أو يجدها في هذه المحادثة.
 redesign.chatItems.emptyTitle: لا شيء هنا بعد
+redesign.chatItems.itemsButton: 'العناصر: {0}'
 redesign.chatItems.madeForYou: صُنع لك
 redesign.chatItems.noChat: افتح محادثة لترى ما أنشأته.
 redesign.chatItems.pane: العناصر
@@ -3449,6 +3428,8 @@ redesign.connections.card.reconnect: إعادة الاتصال
 redesign.connections.card.refreshTools: تحديث قائمة الأدوات
 redesign.connections.card.remove: إزالة
 redesign.connections.card.rename: إعادة التسمية
+redesign.connections.card.toolsOff: '{0} أداة متوقفة'
+redesign.connections.card.toolsOn: '{0} أداة مفعّلة'
 redesign.connections.card.toolsSomeOn: '{0} من {1} أداة مفعّلة'
 redesign.connections.card.waiting: بانتظار تسجيل الدخول
 redesign.connections.categories.customers-growth.name: العملاء والنمو
@@ -3489,6 +3470,7 @@ redesign.connections.errors.tryAgain: إعادة المحاولة
 redesign.connections.facetTooltips.destructive: 'تدميرية: يمكنها حذف البيانات أو التراجع عن العمل.'
 redesign.connections.facetTooltips.read: 'قراءة: يمكنها الاطلاع على بياناتك دون تغييرها.'
 redesign.connections.facetTooltips.write: 'كتابة: يمكنها إنشاء البيانات وتغييرها.'
+redesign.connections.filters.activeFilters: '{0} عامل تصفية'
 redesign.connections.filters.addMcpServer: إضافة خادم MCP
 redesign.connections.filters.all: الكل
 redesign.connections.filters.allCategories: كل الفئات
@@ -3569,6 +3551,7 @@ redesign.connections.sheet.startsOff: يبدأ متوقفًا
 redesign.connections.sheet.startsOn: يبدأ مفعّلًا
 redesign.connections.sheet.toolPermissions: أذونات الأدوات
 redesign.connections.sheet.tools: الأدوات
+redesign.connections.sheet.toolsCount: '{0} أداة'
 redesign.connections.sheet.waiting: بانتظار تسجيل الدخول
 redesign.connections.sheet.waitingFor: بانتظار {0}…
 redesign.connections.subgroups.ai-media-presentations: الذكاء الاصطناعي والوسائط والعروض
@@ -3598,6 +3581,8 @@ redesign.connections.toast.connected: تم اتصال {0}.
 redesign.connections.toast.disconnected: تم قطع اتصال {0}.
 redesign.connections.toast.removed: تمت إزالة {0}.
 redesign.connections.toast.renamed: أُعيدت التسمية إلى {0}.
+redesign.connections.toast.toolsOff: '{0} أداة أُوقفت.'
+redesign.connections.toast.toolsOn: '{0} أداة شُغّلت.'
 redesign.connections.toolFilters.all: الكل
 redesign.connections.toolFilters.apply: عرض النتائج
 redesign.connections.toolFilters.areas: المجالات
@@ -3621,10 +3606,12 @@ redesign.connections.tools.noResultsBody: لا شيء يطابق هذا البح
 redesign.connections.tools.noResultsTitle: لا أدوات مطابقة
 redesign.connections.tools.off: متوقفة
 redesign.connections.tools.on: مفعّلة
+redesign.connections.tools.pageSummary: '{0} من {1} أداة مفعّلة. تُطبّق التغييرات على كل وكيل يستخدم {2}.'
 redesign.connections.tools.pageTitle: أدوات {0}
 redesign.connections.tools.permissionChipLabel: الإذن
 redesign.connections.tools.searchAppTools: ابحث في أدوات {0}
 redesign.connections.tools.searchPlaceholder: ابحث في الأدوات
+redesign.connections.tools.showTools: عرض {0} أداة
 redesign.connections.tools.subtitle: اختر ما يمكن لـ {0} فعله.
 redesign.connections.tools.summary: '{0} من {1} مفعّلة'
 redesign.connections.tools.title: كل الأدوات
@@ -3666,6 +3653,7 @@ redesign.designSystem.previewNote: تغيّر هذه الخيارات إعداد
 redesign.designSystem.stillToUnify: ما زال بحاجة إلى توحيد
 redesign.designSystem.stillToUnifyIntro: حيث ما زال التنفيذ يختلف عن اللغة، وفق DESIGN.md الذي يحتفظ بالقائمة.
 redesign.designSystem.title: نظام التصميم
+redesign.designSystem.tokenCount: '{0} رمز'
 redesign.designSystem.tokens: الرموز
 redesign.designSystem.tokensIntro: كل الرموز في src/app/redesign/tokens، مقروءة من CSS. القيم محسوبة في السمة الحالية؛ اختر اسمًا لنسخه.
 redesign.discovery.classicNames.artifacts: المخرجات
@@ -3862,6 +3850,7 @@ redesign.library.pages: الصفحات
 redesign.library.position: '{0} من {1}'
 redesign.library.previousImage: الصورة السابقة
 redesign.library.previousPage: الصفحة السابقة
+redesign.library.range: '{0}–{1} من {2}'
 redesign.library.refresh: تحديث
 redesign.library.refreshing: جارٍ التحديث
 redesign.library.retry: إعادة المحاولة
@@ -3937,7 +3926,11 @@ redesign.portalProjects.deletedToast: تم حذف {0}.
 redesign.portalProjects.folderHint: تبدأ المحادثات الجديدة في هذا المشروع داخل هذا المجلد مع أدوات Git والملفات.
 redesign.portalProjects.folderLabel: المجلد
 redesign.portalProjects.importDismiss: تجاهل
+redesign.portalProjects.importDone: 'تمت مزامنة الروابط المحلية بين المحادثات والمشاريع مع Hermes هذا: {0}.'
 redesign.portalProjects.importNothing: كل الروابط المحلية بين المحادثات والمشاريع متزامنة بالفعل أو لم تعد سارية.
+redesign.portalProjects.importPartial: 'المحادثات التي تمت مزامنتها: {0}؛ تعذّرت مزامنة {1} ويمكن إعادة المحاولة.'
+redesign.portalProjects.importPrompt: هل تريد مزامنة الروابط المحلية بين المحادثات والمشاريع ({0}) مع Hermes هذا؟
+redesign.portalProjects.importRetry: مزامنة الروابط المحلية بين المحادثات والمشاريع ({0})…
 redesign.portalProjects.importSync: مزامنة
 redesign.portalProjects.importSyncing: جارٍ المزامنة…
 redesign.portalProjects.nameDuplicate: يوجد بالفعل مشروع باسم «{0}» لهذا الوكيل.
@@ -4044,6 +4037,7 @@ redesign.routines.openRoutines: فتح المهام الروتينية
 redesign.routines.optional: (اختياري)
 redesign.routines.pauseUnconfirmed: تعذّر تأكيد الحفظ في وضع الإيقاف المؤقت. راجع المهام الروتينية قبل إجراء تغييرات.
 redesign.routines.pausedTargetChanged: عُد إلى الجهاز الأصلي لإعادة محاولة الحفظ.
+redesign.routines.railAttention: 'مهام روتينية تحتاج إلى انتباه: {0}'
 redesign.routines.rememberHint: يرى كل تشغيل ما أبلغ عنه التشغيل السابق ويكمل من حيث توقف.
 redesign.routines.rememberLastRun: تذكّر آخر تشغيل
 redesign.routines.routineId: معرّف المهمة الروتينية
@@ -4068,6 +4062,9 @@ redesign.routines.saveRoutine: حفظ المهمة الروتينية
 redesign.routines.savedPaused: متوقفة مؤقتًا حتى تستأنفها
 redesign.routines.schedule.custom: وفق جدول مخصص
 redesign.routines.schedule.daily: كل يوم في {0}
+redesign.routines.schedule.everyDays: كل {0} يوم
+redesign.routines.schedule.everyHours: كل {0} ساعة
+redesign.routines.schedule.everyMinutes: كل {0} دقيقة
 redesign.routines.schedule.hourly: كل ساعة
 redesign.routines.schedule.hourlyAt: كل ساعة عند الدقيقة {0}
 redesign.routines.schedule.monthly: اليوم {0} من كل شهر في {1}
@@ -4195,6 +4192,9 @@ redesign.settingsPages.vault.credentialsDesc: تسجيلات الدخول وال
 redesign.settingsPages.vault.managers: مديرو كلمات المرور
 redesign.settingsPages.vault.managersDesc: افتحها مرة واحدة لكل جلسة ليستخدمها الوكيل.
 redesign.settingsPages.vault.offline: Hermes غير متصل الآن. ستظهر بيانات الدخول المحفوظة عند إعادة الاتصال.
+redesign.sshAgentTools.rowBadge: أدوات الوكيل
+redesign.sshAgentTools.toggleDesc: اسمح لوكيلك بتشغيل أدوات الطرفية والملفات على هذا الجهاز عبر SSH.
+redesign.sshAgentTools.toggleTitle: السماح بأدوات الوكيل
 redesign.usageStats.card.body: ساعد في تحسين تجربتك بمشاركة استخدامك لـ Hermes.
 redesign.usageStats.card.decline: لا، شكرًا
 redesign.usageStats.card.details: التفاصيل

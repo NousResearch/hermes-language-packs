@@ -1,33 +1,3 @@
-redesign.agentCapability.skills.summary: "此智能体已开启 {0} 个技能。关闭它不该使用的技能。"
-redesign.agentCapability.tools.summary: "已开启 {0} 个工具集 · {1} 个工具。关闭此智能体不该使用的工具。"
-redesign.agentOverview.routinesValue: "{0} 个例行任务"
-redesign.chatItems.itemsButton: "{0} 项"
-redesign.connections.card.toolsOff: "{0} 个工具已关闭"
-redesign.connections.card.toolsOn: "{0} 个工具已开启"
-redesign.connections.filters.activeFilters: "{0} 个筛选条件"
-redesign.connections.filters.resultCount: "{0} 个连接"
-redesign.connections.sheet.toolsCount: "{0} 个工具"
-redesign.connections.toast.toolsOff: "{0} 个工具已关闭。"
-redesign.connections.toast.toolsOn: "{0} 个工具已开启。"
-redesign.connections.tools.pageSummary: "{1} 个工具中有 {0} 个已开启。更改会应用于每个使用 {2} 的智能体。"
-redesign.connections.tools.showTools: "显示 {0} 个工具"
-redesign.designSystem.tokenCount: "{0} 个令牌"
-redesign.library.range: "第 {0}–{1} 项，共 {2} 项"
-redesign.machineVersions.updateAllConfirm: "更新 {0} 台机器"
-redesign.portalBranch.moreBranches: "还有 {0} 个分支"
-redesign.portalProjects.importDone: "已将本地归入项目的 {0} 个对话同步到此 Hermes。"
-redesign.portalProjects.importPartial: "已同步 {0} 个对话；{1} 个失败，可重试。"
-redesign.portalProjects.importPrompt: "将本地归入项目的 {0} 个对话同步到此 Hermes？"
-redesign.portalProjects.importRetry: "同步本地归入项目的 {0} 个对话…"
-redesign.routines.railAttention: "{0} 个例行任务需要处理"
-redesign.routines.schedule.everyDays: "每 {0} 天"
-redesign.routines.schedule.everyHours: "每 {0} 小时"
-redesign.routines.schedule.everyMinutes: "每 {0} 分钟"
-redesign.settingsPages.archiveChats.afterDays: "{0} 天后"
-redesign.settingsPages.gateway.agents: "{0} 个代理"
-redesign.sshAgentTools.rowBadge: "代理工具"
-redesign.sshAgentTools.toggleDesc: "允许代理通过 SSH 在此机器上运行终端和文件工具。"
-redesign.sshAgentTools.toggleTitle: "允许代理工具"
 agents.activeCount: '{0} 个活跃'
 agents.ageDays: '{0} 天前'
 agents.ageHours: '{0} 小时前'
@@ -2801,10 +2771,12 @@ redesign.agentCapability.skills.bannerBody: '{0} 个现成技能，一键添加�
 redesign.agentCapability.skills.bannerTitle: 为此智能体增添新专长
 redesign.agentCapability.skills.browse: 浏览技能目录
 redesign.agentCapability.skills.builtIn: 内置
+redesign.agentCapability.skills.summary: 此智能体已开启 {0} 个技能。关闭它不该使用的技能。
 redesign.agentCapability.tools.bannerBody: 搜索、媒体、桌面控制等，全部内置。
 redesign.agentCapability.tools.bannerTitle: 目录中还有更多工具集
 redesign.agentCapability.tools.onDesc: 工具集会一起开启或关闭其中的所有工具。
 redesign.agentCapability.tools.otherKeys: 其他
+redesign.agentCapability.tools.summary: 已开启 {0} 个工具集 · {1} 个工具。关闭此智能体不该使用的工具。
 redesign.agentDirectory.addSection: 添加分区
 redesign.agentDirectory.createAgent: 创建智能体
 redesign.agentDirectory.importAgent: 从文件导入智能体…
@@ -2873,6 +2845,7 @@ redesign.agentOverview.retry: 重试
 redesign.agentOverview.routines: 例行任务
 redesign.agentOverview.routinesDescription: 它按计划运行的任务
 redesign.agentOverview.routinesFailing: '{0} 个失败'
+redesign.agentOverview.routinesValue: '{0} 个例行任务'
 redesign.agentOverview.runsInApp: 在应用中运行
 redesign.agentOverview.runsInAppHint: 在此切换或移除会应用于所有智能体。
 redesign.agentOverview.runtimeLimits: 运行与限制
@@ -3764,6 +3737,7 @@ redesign.chatItems.artifactsIntro: 此对话中生成的页面、图形和长代
 redesign.chatItems.close: 关闭
 redesign.chatItems.emptyDescription: 智能体在此对话中创建或找到的页面、文件和链接会显示在这里。
 redesign.chatItems.emptyTitle: 这里还没有内容
+redesign.chatItems.itemsButton: '{0} 项'
 redesign.chatItems.madeForYou: 为你制作
 redesign.chatItems.noChat: 打开一个对话即可查看它生成的内容。
 redesign.chatItems.pane: 项目
@@ -3859,6 +3833,8 @@ redesign.connections.card.reconnect: 重新连接
 redesign.connections.card.refreshTools: 刷新工具列表
 redesign.connections.card.remove: 移除
 redesign.connections.card.rename: 重命名
+redesign.connections.card.toolsOff: '{0} 个工具已关闭'
+redesign.connections.card.toolsOn: '{0} 个工具已开启'
 redesign.connections.card.toolsSomeOn: '{1} 个工具中有 {0} 个已开启'
 redesign.connections.card.waiting: 等待登录
 redesign.connections.categories.customers-growth.name: 客户与增长
@@ -3899,6 +3875,7 @@ redesign.connections.errors.tryAgain: 重试
 redesign.connections.facetTooltips.destructive: 破坏性：可以删除数据或撤销操作。
 redesign.connections.facetTooltips.read: 读取：可以查看你的数据，但不能更改。
 redesign.connections.facetTooltips.write: 写入：可以创建和更改数据。
+redesign.connections.filters.activeFilters: '{0} 个筛选条件'
 redesign.connections.filters.addMcpServer: 添加 MCP 服务器
 redesign.connections.filters.all: 全部
 redesign.connections.filters.allCategories: 所有类别
@@ -3914,6 +3891,7 @@ redesign.connections.filters.findCategory: 查找类别
 redesign.connections.filters.noResultsBody: 没有符合这些筛选条件的内容。清除筛选即可查看所有应用。
 redesign.connections.filters.noResultsQuery: 没有与“{0}”匹配的内容。请尝试其他搜索，或清除筛选条件。
 redesign.connections.filters.noResultsTitle: 没有匹配的连接
+redesign.connections.filters.resultCount: '{0} 个连接'
 redesign.connections.filters.searchCategory: 搜索 {0}
 redesign.connections.filters.selectedCount: 已选择 {0} 项
 redesign.connections.filters.showConnections: 显示 {0} 个连接
@@ -3980,6 +3958,7 @@ redesign.connections.sheet.startsOff: 默认关闭
 redesign.connections.sheet.startsOn: 默认开启
 redesign.connections.sheet.toolPermissions: 工具权限
 redesign.connections.sheet.tools: 工具
+redesign.connections.sheet.toolsCount: '{0} 个工具'
 redesign.connections.sheet.waiting: 等待登录
 redesign.connections.sheet.waitingFor: 正在等待 {0}…
 redesign.connections.subgroups.ai-media-presentations: AI、媒体与演示
@@ -4009,6 +3988,8 @@ redesign.connections.toast.connected: '{0} 已连接。'
 redesign.connections.toast.disconnected: '{0} 已断开连接。'
 redesign.connections.toast.removed: 已移除 {0}。
 redesign.connections.toast.renamed: 已重命名为 {0}。
+redesign.connections.toast.toolsOff: '{0} 个工具已关闭。'
+redesign.connections.toast.toolsOn: '{0} 个工具已开启。'
 redesign.connections.toolFilters.all: 全部
 redesign.connections.toolFilters.apply: 显示结果
 redesign.connections.toolFilters.areas: 领域
@@ -4032,10 +4013,12 @@ redesign.connections.tools.noResultsBody: 没有符合此搜索或筛选条件�
 redesign.connections.tools.noResultsTitle: 没有匹配的工具
 redesign.connections.tools.off: 已关闭
 redesign.connections.tools.on: 已开启
+redesign.connections.tools.pageSummary: '{1} 个工具中有 {0} 个已开启。更改会应用于每个使用 {2} 的智能体。'
 redesign.connections.tools.pageTitle: '{0} 工具'
 redesign.connections.tools.permissionChipLabel: 权限
 redesign.connections.tools.searchAppTools: 搜索 {0} 工具
 redesign.connections.tools.searchPlaceholder: 搜索工具
+redesign.connections.tools.showTools: 显示 {0} 个工具
 redesign.connections.tools.subtitle: 选择 {0} 可以做什么。
 redesign.connections.tools.summary: '{1} 个中有 {0} 个已开启'
 redesign.connections.tools.title: 所有工具
@@ -4077,6 +4060,7 @@ redesign.designSystem.previewNote: 这些选项会更改你的外观设置。
 redesign.designSystem.stillToUnify: 待统一
 redesign.designSystem.stillToUnifyIntro: 实现与设计语言仍有差异之处，清单由 DESIGN.md 维护。
 redesign.designSystem.title: 设计系统
+redesign.designSystem.tokenCount: '{0} 个令牌'
 redesign.designSystem.tokens: 令牌
 redesign.designSystem.tokensIntro: src/app/redesign/tokens 中的全部令牌，从 CSS 读取。数值按当前主题解析；选择名称即可复制。
 redesign.discovery.classicNames.artifacts: 产物
@@ -4272,6 +4256,7 @@ redesign.library.pages: 页码
 redesign.library.position: '{0} / {1}'
 redesign.library.previousImage: 上一张
 redesign.library.previousPage: 上一页
+redesign.library.range: 第 {0}–{1} 项，共 {2} 项
 redesign.library.refresh: 刷新
 redesign.library.refreshing: 正在刷新
 redesign.library.retry: 重试
@@ -4302,6 +4287,7 @@ redesign.machineVersions.unknown: 版本未知
 redesign.machineVersions.upToDate: 已是最新
 redesign.machineVersions.update: 更新
 redesign.machineVersions.updateAll: 全部更新
+redesign.machineVersions.updateAllConfirm: 更新 {0} 台机器
 redesign.machineVersions.updateAllDesc: Hermes 会更新并重启版本落后的机器。其上正在运行的对话会暂停，直到它们恢复。
 redesign.machineVersions.updateAllNothing: 所有机器都已是最新。
 redesign.machineVersions.updateAllTitle: 更新版本落后的机器？
@@ -4328,6 +4314,7 @@ redesign.pinnedEmpty.0: 置顶常用聊天。
 redesign.pinnedEmpty.1: 将聊天拖到此处即可置顶。
 redesign.portalBranch.branchOf: 分支自 {0}
 redesign.portalBranch.branchedFrom.before: "分支自 "
+redesign.portalBranch.moreBranches: 还有 {0} 个分支
 redesign.portalBranch.openParentChat: 打开父对话：{0}
 redesign.portalBranch.untitledChat: 未命名对话
 redesign.portalProjects.addFolder: 添加文件夹…
@@ -4347,7 +4334,11 @@ redesign.portalProjects.deletedToast: 已删除 {0}。
 redesign.portalProjects.folderHint: 此项目中的新对话将从该文件夹启动，并附带 Git 和文件工具。
 redesign.portalProjects.folderLabel: 文件夹
 redesign.portalProjects.importDismiss: 忽略
+redesign.portalProjects.importDone: 已将本地归入项目的 {0} 个对话同步到此 Hermes。
 redesign.portalProjects.importNothing: 所有本地项目归类均已同步，或已不再适用。
+redesign.portalProjects.importPartial: 已同步 {0} 个对话；{1} 个失败，可重试。
+redesign.portalProjects.importPrompt: 将本地归入项目的 {0} 个对话同步到此 Hermes？
+redesign.portalProjects.importRetry: 同步本地归入项目的 {0} 个对话…
 redesign.portalProjects.importSync: 同步
 redesign.portalProjects.importSyncing: 正在同步…
 redesign.portalProjects.nameDuplicate: 此智能体下已存在名为“{0}”的项目。
@@ -4454,6 +4445,7 @@ redesign.routines.openRoutines: 打开例行任务
 redesign.routines.optional: （可选）
 redesign.routines.pauseUnconfirmed: 无法确认是否已暂停保存。修改前请先检查例行任务。
 redesign.routines.pausedTargetChanged: 请切换回原来的机器再重试保存。
+redesign.routines.railAttention: '{0} 个例行任务需要处理'
 redesign.routines.rememberHint: 每次运行都能看到上一次的报告，从上次停下的地方继续。
 redesign.routines.rememberLastRun: 记住上次运行
 redesign.routines.routineId: 例行任务 ID
@@ -4478,6 +4470,9 @@ redesign.routines.saveRoutine: 保存例行任务
 redesign.routines.savedPaused: 已暂停，恢复后才会运行
 redesign.routines.schedule.custom: 自定义计划
 redesign.routines.schedule.daily: 每天 {0}
+redesign.routines.schedule.everyDays: 每 {0} 天
+redesign.routines.schedule.everyHours: 每 {0} 小时
+redesign.routines.schedule.everyMinutes: 每 {0} 分钟
 redesign.routines.schedule.hourly: 每小时
 redesign.routines.schedule.hourlyAt: 每小时第 {0} 分
 redesign.routines.schedule.monthly: 每月 {0} 日 {1}
@@ -4553,6 +4548,7 @@ redesign.settingsPages.about.detailsDesc: 构建、运行时和安装详情
 redesign.settingsPages.about.whatsNew: 新功能
 redesign.settingsPages.account.planCredits: 套餐与额度
 redesign.settingsPages.archive: 归档
+redesign.settingsPages.archiveChats.afterDays: '{0} 天后'
 redesign.settingsPages.archiveChats.archived: 已归档的对话
 redesign.settingsPages.archiveChats.archivedDesc: 取消归档对话，或将其永久删除。
 redesign.settingsPages.archiveChats.hide: 隐藏归档
@@ -4567,6 +4563,7 @@ redesign.settingsPages.configuration.reset: 重置…
 redesign.settingsPages.configuration.resetDesc: 将所有设置恢复为 Hermes 默认值。此操作无法撤销。
 redesign.settingsPages.configuration.title: 配置
 redesign.settingsPages.gateway.advancedDesc: 远程更新、启动和诊断
+redesign.settingsPages.gateway.agents: '{0} 个智能体'
 redesign.settingsPages.gateway.connectionMode: 连接方式
 redesign.settingsPages.gateway.manage: 管理
 redesign.settingsPages.gateway.saved: 已保存的连接
@@ -4605,6 +4602,9 @@ redesign.settingsPages.vault.credentialsDesc: 登录信息、卡片和地址，�
 redesign.settingsPages.vault.managers: 密码管理器
 redesign.settingsPages.vault.managersDesc: 每个会话解锁一次，智能体即可使用。
 redesign.settingsPages.vault.offline: Hermes 当前离线。重新连接后将显示已保存的凭据。
+redesign.sshAgentTools.rowBadge: 智能体工具
+redesign.sshAgentTools.toggleDesc: 允许智能体通过 SSH 在此机器上运行终端和文件工具。
+redesign.sshAgentTools.toggleTitle: 允许智能体工具
 redesign.usageStats.card.body: 分享 Hermes 的使用情况，帮助改进你的体验。
 redesign.usageStats.card.decline: 不用了
 redesign.usageStats.card.details: 详情

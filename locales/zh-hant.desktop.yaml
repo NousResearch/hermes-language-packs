@@ -1,33 +1,3 @@
-redesign.agentCapability.skills.summary: "此智慧體已開啟 {0} 個技能。關閉它不該使用的技能。"
-redesign.agentCapability.tools.summary: "已開啟 {0} 個工具集 · {1} 個工具。關閉此智慧體不該使用的工具。"
-redesign.agentOverview.routinesValue: "{0} 個例行任務"
-redesign.chatItems.itemsButton: "{0} 項"
-redesign.connections.card.toolsOff: "{0} 個工具已關閉"
-redesign.connections.card.toolsOn: "{0} 個工具已開啟"
-redesign.connections.filters.activeFilters: "{0} 個篩選條件"
-redesign.connections.filters.resultCount: "{0} 個連線"
-redesign.connections.sheet.toolsCount: "{0} 個工具"
-redesign.connections.toast.toolsOff: "{0} 個工具已關閉。"
-redesign.connections.toast.toolsOn: "{0} 個工具已開啟。"
-redesign.connections.tools.pageSummary: "{1} 個工具中有 {0} 個已開啟。變更會套用至每個使用 {2} 的智慧代理。"
-redesign.connections.tools.showTools: "顯示 {0} 個工具"
-redesign.designSystem.tokenCount: "{0} 個權杖"
-redesign.library.range: "第 {0}–{1} 項，共 {2} 項"
-redesign.machineVersions.updateAllConfirm: "更新 {0} 台機器"
-redesign.portalBranch.moreBranches: "還有 {0} 個分支"
-redesign.portalProjects.importDone: "已將本機歸入專案的 {0} 個對話同步到此 Hermes。"
-redesign.portalProjects.importPartial: "已同步 {0} 個對話；{1} 個失敗，可重試。"
-redesign.portalProjects.importPrompt: "要將本機歸入專案的 {0} 個對話同步到此 Hermes 嗎？"
-redesign.portalProjects.importRetry: "同步本機歸入專案的 {0} 個對話…"
-redesign.routines.railAttention: "{0} 個例行任務需要處理"
-redesign.routines.schedule.everyDays: "每 {0} 天"
-redesign.routines.schedule.everyHours: "每 {0} 小時"
-redesign.routines.schedule.everyMinutes: "每 {0} 分鐘"
-redesign.settingsPages.archiveChats.afterDays: "{0} 天後"
-redesign.settingsPages.gateway.agents: "{0} 個代理"
-redesign.sshAgentTools.rowBadge: "代理工具"
-redesign.sshAgentTools.toggleDesc: "允許代理透過 SSH 在此機器上執行終端機與檔案工具。"
-redesign.sshAgentTools.toggleTitle: "允許代理工具"
 agents.activeCount: '{0} 個活躍'
 agents.ageDays: '{0} 天前'
 agents.ageHours: '{0} 小時前'
@@ -2584,10 +2554,12 @@ redesign.agentCapability.skills.bannerBody: '{0} 個現成技能，一鍵加入�
 redesign.agentCapability.skills.bannerTitle: 為此智慧體增添新專長
 redesign.agentCapability.skills.browse: 瀏覽技能目錄
 redesign.agentCapability.skills.builtIn: 內建
+redesign.agentCapability.skills.summary: 此智慧體已開啟 {0} 個技能。關閉它不該使用的技能。
 redesign.agentCapability.tools.bannerBody: 搜尋、媒體、桌面控制等，全部內建。
 redesign.agentCapability.tools.bannerTitle: 目錄中還有更多工具集
 redesign.agentCapability.tools.onDesc: 工具集會一起開啟或關閉其中的所有工具。
 redesign.agentCapability.tools.otherKeys: 其他
+redesign.agentCapability.tools.summary: 已開啟 {0} 個工具集 · {1} 個工具。關閉此智慧體不該使用的工具。
 redesign.agentDirectory.addSection: 新增分區
 redesign.agentDirectory.createAgent: 建立智慧體
 redesign.agentDirectory.importAgent: 從檔案匯入智慧體…
@@ -2656,6 +2628,7 @@ redesign.agentOverview.retry: 重試
 redesign.agentOverview.routines: 例行任務
 redesign.agentOverview.routinesDescription: 它按排程執行的任務
 redesign.agentOverview.routinesFailing: '{0} 個失敗'
+redesign.agentOverview.routinesValue: '{0} 個例行任務'
 redesign.agentOverview.runsInApp: 在應用程式中執行
 redesign.agentOverview.runsInAppHint: 在此切換或移除會套用至所有智慧體。
 redesign.agentOverview.runtimeLimits: 執行與限制
@@ -3511,6 +3484,7 @@ redesign.chatItems.artifactsIntro: 此對話中產生的頁面、圖形和長程
 redesign.chatItems.close: 關閉
 redesign.chatItems.emptyDescription: 代理在此對話中建立或找到的頁面、檔案和連結會顯示在這裡。
 redesign.chatItems.emptyTitle: 這裡還沒有內容
+redesign.chatItems.itemsButton: '{0} 項'
 redesign.chatItems.madeForYou: 為你製作
 redesign.chatItems.noChat: 開啟一個對話即可查看它產生的內容。
 redesign.chatItems.pane: 項目
@@ -3606,6 +3580,8 @@ redesign.connections.card.reconnect: 重新連線
 redesign.connections.card.refreshTools: 重新整理工具清單
 redesign.connections.card.remove: 移除
 redesign.connections.card.rename: 重新命名
+redesign.connections.card.toolsOff: '{0} 個工具已關閉'
+redesign.connections.card.toolsOn: '{0} 個工具已開啟'
 redesign.connections.card.toolsSomeOn: '{1} 個工具中有 {0} 個已開啟'
 redesign.connections.card.waiting: 等待登入
 redesign.connections.categories.customers-growth.name: 客戶與成長
@@ -3646,6 +3622,7 @@ redesign.connections.errors.tryAgain: 重試
 redesign.connections.facetTooltips.destructive: 破壞性：可以刪除資料或復原操作。
 redesign.connections.facetTooltips.read: 讀取：可以查看你的資料，但不能變更。
 redesign.connections.facetTooltips.write: 寫入：可以建立與變更資料。
+redesign.connections.filters.activeFilters: '{0} 個篩選條件'
 redesign.connections.filters.addMcpServer: 新增 MCP 伺服器
 redesign.connections.filters.all: 全部
 redesign.connections.filters.allCategories: 所有類別
@@ -3661,6 +3638,7 @@ redesign.connections.filters.findCategory: 尋找類別
 redesign.connections.filters.noResultsBody: 沒有符合這些篩選條件的內容。清除篩選即可查看所有應用程式。
 redesign.connections.filters.noResultsQuery: 沒有符合「{0}」的內容。請嘗試其他搜尋，或清除篩選條件。
 redesign.connections.filters.noResultsTitle: 沒有符合的連線
+redesign.connections.filters.resultCount: '{0} 個連線'
 redesign.connections.filters.searchCategory: 搜尋 {0}
 redesign.connections.filters.selectedCount: 已選擇 {0} 項
 redesign.connections.filters.showConnections: 顯示 {0} 個連線
@@ -3727,6 +3705,7 @@ redesign.connections.sheet.startsOff: 預設關閉
 redesign.connections.sheet.startsOn: 預設開啟
 redesign.connections.sheet.toolPermissions: 工具權限
 redesign.connections.sheet.tools: 工具
+redesign.connections.sheet.toolsCount: '{0} 個工具'
 redesign.connections.sheet.waiting: 等待登入
 redesign.connections.sheet.waitingFor: 正在等待 {0}…
 redesign.connections.subgroups.ai-media-presentations: AI、媒體與簡報
@@ -3756,6 +3735,8 @@ redesign.connections.toast.connected: '{0} 已連線。'
 redesign.connections.toast.disconnected: '{0} 已中斷連線。'
 redesign.connections.toast.removed: 已移除 {0}。
 redesign.connections.toast.renamed: 已重新命名為 {0}。
+redesign.connections.toast.toolsOff: '{0} 個工具已關閉。'
+redesign.connections.toast.toolsOn: '{0} 個工具已開啟。'
 redesign.connections.toolFilters.all: 全部
 redesign.connections.toolFilters.apply: 顯示結果
 redesign.connections.toolFilters.areas: 領域
@@ -3779,10 +3760,12 @@ redesign.connections.tools.noResultsBody: 沒有符合此搜尋或篩選條件�
 redesign.connections.tools.noResultsTitle: 沒有符合的工具
 redesign.connections.tools.off: 已關閉
 redesign.connections.tools.on: 已開啟
+redesign.connections.tools.pageSummary: '{1} 個工具中有 {0} 個已開啟。變更會套用至每個使用 {2} 的智慧體。'
 redesign.connections.tools.pageTitle: '{0} 工具'
 redesign.connections.tools.permissionChipLabel: 權限
 redesign.connections.tools.searchAppTools: 搜尋 {0} 工具
 redesign.connections.tools.searchPlaceholder: 搜尋工具
+redesign.connections.tools.showTools: 顯示 {0} 個工具
 redesign.connections.tools.subtitle: 選擇 {0} 可以做什麼。
 redesign.connections.tools.summary: '{1} 個中有 {0} 個已開啟'
 redesign.connections.tools.title: 所有工具
@@ -3824,6 +3807,7 @@ redesign.designSystem.previewNote: 這些選項會變更你的外觀設定。
 redesign.designSystem.stillToUnify: 待統一
 redesign.designSystem.stillToUnifyIntro: 實作與設計語言仍有差異之處，清單由 DESIGN.md 維護。
 redesign.designSystem.title: 設計系統
+redesign.designSystem.tokenCount: '{0} 個權杖'
 redesign.designSystem.tokens: 權杖
 redesign.designSystem.tokensIntro: src/app/redesign/tokens 中的全部權杖，從 CSS 讀取。數值依目前主題解析；選取名稱即可複製。
 redesign.discovery.classicNames.artifacts: 成品
@@ -4019,6 +4003,7 @@ redesign.library.pages: 頁碼
 redesign.library.position: '{0} / {1}'
 redesign.library.previousImage: 上一張
 redesign.library.previousPage: 上一頁
+redesign.library.range: 第 {0}–{1} 項，共 {2} 項
 redesign.library.refresh: 重新整理
 redesign.library.refreshing: 正在重新整理
 redesign.library.retry: 重試
@@ -4049,6 +4034,7 @@ redesign.machineVersions.unknown: 版本未知
 redesign.machineVersions.upToDate: 已是最新
 redesign.machineVersions.update: 更新
 redesign.machineVersions.updateAll: 全部更新
+redesign.machineVersions.updateAllConfirm: 更新 {0} 台機器
 redesign.machineVersions.updateAllDesc: Hermes 會更新並重新啟動版本落後的機器。其上正在執行的對話會暫停，直到它們恢復。
 redesign.machineVersions.updateAllNothing: 所有機器都已是最新。
 redesign.machineVersions.updateAllTitle: 更新版本落後的機器？
@@ -4074,6 +4060,7 @@ redesign.pinnedEmpty.0: 釘選常用聊天。
 redesign.pinnedEmpty.1: 將聊天拖到此處即可釘選。
 redesign.portalBranch.branchOf: 分支自 {0}
 redesign.portalBranch.branchedFrom.before: "分支自 "
+redesign.portalBranch.moreBranches: 還有 {0} 個分支
 redesign.portalBranch.openParentChat: 開啟父對話：{0}
 redesign.portalBranch.untitledChat: 未命名對話
 redesign.portalProjects.addFolder: 新增資料夾…
@@ -4093,7 +4080,11 @@ redesign.portalProjects.deletedToast: 已刪除 {0}。
 redesign.portalProjects.folderHint: 此專案中的新對話會從該資料夾啟動，並附帶 Git 與檔案工具。
 redesign.portalProjects.folderLabel: 資料夾
 redesign.portalProjects.importDismiss: 略過
+redesign.portalProjects.importDone: 已將本機歸入專案的 {0} 個對話同步到此 Hermes。
 redesign.portalProjects.importNothing: 所有本機專案歸類皆已同步，或已不再適用。
+redesign.portalProjects.importPartial: 已同步 {0} 個對話；{1} 個失敗，可重試。
+redesign.portalProjects.importPrompt: 要將本機歸入專案的 {0} 個對話同步到此 Hermes 嗎？
+redesign.portalProjects.importRetry: 同步本機歸入專案的 {0} 個對話…
 redesign.portalProjects.importSync: 同步
 redesign.portalProjects.importSyncing: 正在同步…
 redesign.portalProjects.nameDuplicate: 此智慧體已有名為「{0}」的專案。
@@ -4200,6 +4191,7 @@ redesign.routines.openRoutines: 開啟例行任務
 redesign.routines.optional: （選填）
 redesign.routines.pauseUnconfirmed: 無法確認是否已暫停儲存。修改前請先檢查例行任務。
 redesign.routines.pausedTargetChanged: 請切換回原來的機器再重試儲存。
+redesign.routines.railAttention: '{0} 個例行任務需要處理'
 redesign.routines.rememberHint: 每次執行都能看到上一次的回報，從上次停下的地方繼續。
 redesign.routines.rememberLastRun: 記住上次執行
 redesign.routines.routineId: 例行任務 ID
@@ -4224,6 +4216,9 @@ redesign.routines.saveRoutine: 儲存例行任務
 redesign.routines.savedPaused: 已暫停，恢復後才會執行
 redesign.routines.schedule.custom: 自訂排程
 redesign.routines.schedule.daily: 每天 {0}
+redesign.routines.schedule.everyDays: 每 {0} 天
+redesign.routines.schedule.everyHours: 每 {0} 小時
+redesign.routines.schedule.everyMinutes: 每 {0} 分鐘
 redesign.routines.schedule.hourly: 每小時
 redesign.routines.schedule.hourlyAt: 每小時第 {0} 分
 redesign.routines.schedule.monthly: 每月 {0} 日 {1}
@@ -4299,6 +4294,7 @@ redesign.settingsPages.about.detailsDesc: 建置、執行環境與安裝詳細�
 redesign.settingsPages.about.whatsNew: 新功能
 redesign.settingsPages.account.planCredits: 方案與點數
 redesign.settingsPages.archive: 封存
+redesign.settingsPages.archiveChats.afterDays: '{0} 天後'
 redesign.settingsPages.archiveChats.archived: 已封存的對話
 redesign.settingsPages.archiveChats.archivedDesc: 取消封存對話，或將其永久刪除。
 redesign.settingsPages.archiveChats.hide: 隱藏封存
@@ -4313,6 +4309,7 @@ redesign.settingsPages.configuration.reset: 重設…
 redesign.settingsPages.configuration.resetDesc: 將所有設定還原為 Hermes 預設值。此操作無法復原。
 redesign.settingsPages.configuration.title: 設定
 redesign.settingsPages.gateway.advancedDesc: 遠端更新、啟動與診斷
+redesign.settingsPages.gateway.agents: '{0} 個智慧體'
 redesign.settingsPages.gateway.connectionMode: 連線方式
 redesign.settingsPages.gateway.manage: 管理
 redesign.settingsPages.gateway.saved: 已儲存的連線
@@ -4351,6 +4348,9 @@ redesign.settingsPages.vault.credentialsDesc: 登入資訊、卡片和地址，�
 redesign.settingsPages.vault.managers: 密碼管理工具
 redesign.settingsPages.vault.managersDesc: 每個工作階段解鎖一次，智慧體即可使用。
 redesign.settingsPages.vault.offline: Hermes 目前離線。重新連線後將顯示已儲存的憑證。
+redesign.sshAgentTools.rowBadge: 智慧體工具
+redesign.sshAgentTools.toggleDesc: 允許智慧體透過 SSH 在此機器上執行終端機與檔案工具。
+redesign.sshAgentTools.toggleTitle: 允許智慧體工具
 redesign.usageStats.card.body: 分享 Hermes 的使用情況，協助改善你的體驗。
 redesign.usageStats.card.decline: 不用了
 redesign.usageStats.card.details: 詳情

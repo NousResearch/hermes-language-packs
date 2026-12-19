@@ -1,12 +1,3 @@
-redesign.agentCapability.skills.summary: "{0} habilidades activas para este agente. Desactiva las que no deba usar."
-redesign.agentCapability.tools.summary: "{0} conjuntos activos · {1} herramientas. Desactiva las que este agente no deba usar."
-redesign.portalProjects.importDone: "Asignaciones locales sincronizadas con este Hermes: {0}."
-redesign.portalProjects.importPartial: "Chats sincronizados: {0}; con error (se pueden reintentar): {1}."
-redesign.portalProjects.importPrompt: "¿Sincronizar con este Hermes las asignaciones locales de chats a proyectos ({0})?"
-redesign.portalProjects.importRetry: "Sincronizar asignaciones locales a proyectos ({0})…"
-redesign.sshAgentTools.rowBadge: "Herramientas del agente"
-redesign.sshAgentTools.toggleDesc: "Permite que tu agente ejecute herramientas de terminal y archivos en esta máquina por SSH."
-redesign.sshAgentTools.toggleTitle: "Permitir herramientas del agente"
 agents.activeCount: '{0} activos'
 agents.ageDays: hace {0}d
 agents.ageHours: hace {0}h
@@ -2902,10 +2893,12 @@ redesign.agentCapability.skills.bannerBody: '{0} habilidades listas, se añaden 
 redesign.agentCapability.skills.bannerTitle: Dale nuevas habilidades a este agente
 redesign.agentCapability.skills.browse: Explorar habilidades
 redesign.agentCapability.skills.builtIn: Integradas
+redesign.agentCapability.skills.summary: '{0} habilidades activas para este agente. Desactiva las que no deba usar.'
 redesign.agentCapability.tools.bannerBody: Búsqueda, multimedia, control del escritorio y más. Todo integrado.
 redesign.agentCapability.tools.bannerTitle: Más herramientas en el catálogo
 redesign.agentCapability.tools.onDesc: Un conjunto activa o desactiva todas sus herramientas a la vez.
 redesign.agentCapability.tools.otherKeys: Otras
+redesign.agentCapability.tools.summary: '{0} conjuntos activos · {1} herramientas. Desactiva las que este agente no deba usar.'
 redesign.agentDirectory.addSection: Añadir sección
 redesign.agentDirectory.createAgent: Crear agente
 redesign.agentDirectory.importAgent: Importar agente desde archivo…
@@ -4357,7 +4350,11 @@ redesign.portalProjects.deletedToast: '{0} eliminado.'
 redesign.portalProjects.folderHint: Los nuevos chats de este proyecto empiezan en esta carpeta con Git y herramientas de archivo.
 redesign.portalProjects.folderLabel: Carpeta
 redesign.portalProjects.importDismiss: Descartar
+redesign.portalProjects.importDone: 'Asignaciones locales sincronizadas con este Hermes: {0}.'
 redesign.portalProjects.importNothing: Todas las asignaciones locales a proyectos ya estaban sincronizadas o ya no aplican.
+redesign.portalProjects.importPartial: 'Chats sincronizados: {0}; con error (se pueden reintentar): {1}.'
+redesign.portalProjects.importPrompt: ¿Sincronizar con este Hermes las asignaciones locales de chats a proyectos ({0})?
+redesign.portalProjects.importRetry: Sincronizar asignaciones locales a proyectos ({0})…
 redesign.portalProjects.importSync: Sincronizar
 redesign.portalProjects.importSyncing: Sincronizando…
 redesign.portalProjects.nameDuplicate: Ya existe un proyecto llamado «{0}» para este agente.
@@ -4615,6 +4612,9 @@ redesign.settingsPages.vault.credentialsDesc: Inicios de sesión, tarjetas y dir
 redesign.settingsPages.vault.managers: Gestores de contraseñas
 redesign.settingsPages.vault.managersDesc: Desbloquéalos una vez por sesión para que el agente pueda usarlos.
 redesign.settingsPages.vault.offline: Hermes está sin conexión. Las credenciales guardadas aparecerán cuando se reconecte.
+redesign.sshAgentTools.rowBadge: Herramientas del agente
+redesign.sshAgentTools.toggleDesc: Permite que tu agente ejecute herramientas de terminal y archivos en esta máquina por SSH.
+redesign.sshAgentTools.toggleTitle: Permitir herramientas del agente
 redesign.usageStats.card.body: Ayuda a mejorar tu experiencia compartiendo el uso de Hermes.
 redesign.usageStats.card.decline: No, gracias
 redesign.usageStats.card.details: Detalles

@@ -1,11 +1,3 @@
-redesign.agentCapability.skills.summary: "{0} compétence(s) active(s) pour cet agent. Désactivez celles qu’il ne doit pas utiliser."
-redesign.agentCapability.tools.summary: "{0} ensemble(s) d’outils actif(s) · {1} outil(s). Désactivez ceux que cet agent ne doit pas utiliser."
-redesign.portalProjects.importDone: "Classements locaux synchronisés avec ce Hermes : {0}."
-redesign.portalProjects.importPartial: "Discussions synchronisées : {0} ; échecs à réessayer : {1}."
-redesign.routines.schedule.everyMinutes: "Toutes les {0} minutes"
-redesign.sshAgentTools.rowBadge: "Outils de l'agent"
-redesign.sshAgentTools.toggleDesc: "Permet à votre agent d'exécuter les outils de terminal et de fichiers sur cette machine via SSH."
-redesign.sshAgentTools.toggleTitle: "Autoriser les outils de l'agent"
 agents.activeCount: '{0} actifs'
 agents.ageDays: il y a {0}j
 agents.ageHours: il y a {0}h
@@ -2890,10 +2882,12 @@ redesign.agentCapability.skills.bannerBody: '{0} compétences prêtes à l’emp
 redesign.agentCapability.skills.bannerTitle: Donnez de nouvelles compétences à cet agent
 redesign.agentCapability.skills.browse: Parcourir les compétences
 redesign.agentCapability.skills.builtIn: Intégrées
+redesign.agentCapability.skills.summary: '{0} compétence(s) active(s) pour cet agent. Désactivez celles qu’il ne doit pas utiliser.'
 redesign.agentCapability.tools.bannerBody: Recherche, médias, contrôle du bureau et plus. Tout est intégré.
 redesign.agentCapability.tools.bannerTitle: Plus d’outils dans le catalogue
 redesign.agentCapability.tools.onDesc: Un ensemble active ou désactive tous ses outils à la fois.
 redesign.agentCapability.tools.otherKeys: Autres
+redesign.agentCapability.tools.summary: '{0} ensemble(s) d’outils actif(s) · {1} outil(s). Désactivez ceux que cet agent ne doit pas utiliser.'
 redesign.agentDirectory.addSection: Ajouter une section
 redesign.agentDirectory.createAgent: Créer un agent
 redesign.agentDirectory.importAgent: Importer un agent depuis un fichier…
@@ -4360,7 +4354,9 @@ redesign.portalProjects.deletedToast: '{0} supprimé.'
 redesign.portalProjects.folderHint: Les nouvelles discussions de ce projet démarrent dans ce dossier avec Git et les outils fichiers.
 redesign.portalProjects.folderLabel: Dossier
 redesign.portalProjects.importDismiss: Ignorer
+redesign.portalProjects.importDone: 'Classements locaux synchronisés avec ce Hermes : {0}.'
 redesign.portalProjects.importNothing: Tous les classements locaux sont déjà synchronisés ou ne s’appliquent plus.
+redesign.portalProjects.importPartial: 'Discussions synchronisées : {0} ; échecs à réessayer : {1}.'
 redesign.portalProjects.importSync: Synchroniser
 redesign.portalProjects.importSyncing: Synchronisation…
 redesign.portalProjects.nameDuplicate: Un projet nommé « {0} » existe déjà pour cet agent.
@@ -4491,6 +4487,7 @@ redesign.routines.saveRoutine: Enregistrer la routine
 redesign.routines.savedPaused: En pause jusqu’à ce que vous la repreniez
 redesign.routines.schedule.custom: Selon un horaire personnalisé
 redesign.routines.schedule.daily: Tous les jours à {0}
+redesign.routines.schedule.everyMinutes: Toutes les {0} minutes
 redesign.routines.schedule.hourly: Toutes les heures
 redesign.routines.schedule.hourlyAt: Toutes les heures à :{0}
 redesign.routines.schedule.monthly: Le {0} de chaque mois à {1}
@@ -4618,6 +4615,9 @@ redesign.settingsPages.vault.credentialsDesc: Identifiants, cartes et adresses, 
 redesign.settingsPages.vault.managers: Gestionnaires de mots de passe
 redesign.settingsPages.vault.managersDesc: Déverrouillez-les une fois par session pour que l’agent puisse les utiliser.
 redesign.settingsPages.vault.offline: Hermes est hors ligne. Les identifiants enregistrés s’afficheront à la reconnexion.
+redesign.sshAgentTools.rowBadge: Outils de l'agent
+redesign.sshAgentTools.toggleDesc: Permet à votre agent d'exécuter les outils de terminal et de fichiers sur cette machine via SSH.
+redesign.sshAgentTools.toggleTitle: Autoriser les outils de l'agent
 redesign.usageStats.card.body: Aidez à améliorer votre expérience en partageant votre utilisation de Hermes.
 redesign.usageStats.card.decline: Non merci
 redesign.usageStats.card.details: Détails
