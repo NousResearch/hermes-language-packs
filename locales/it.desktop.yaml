@@ -47,6 +47,7 @@ assistant.thread.errorRetry: Riprova
 assistant.thread.errorRetryScheduledCancel: Annulla
 assistant.thread.errorSwitchProvider: Cambia provider
 assistant.thread.refresh: Aggiorna
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Ragionamento
 assistant.thread.thought: Ha pensato
 assistant.tool.actions.reading: Lettura
@@ -592,6 +593,7 @@ settings.appearance.redesign.toolViewTitle: Chiamate strumenti
 settings.appearance.themeTitle: Tema
 settings.appearance.translucencyModeClear: Cancella
 settings.backup.cancel: Annulla
+settings.backup.doneTitle: Copiato
 settings.backup.replaces.0: Memoria
 settings.backup.replaces.2: Skill
 settings.backup.retry: Riprova
@@ -816,6 +818,7 @@ sidebar.projects.menu: Azioni
 sidebar.projects.menuDelete: Elimina
 sidebar.projects.removeFolder: Rimuovi
 sidebar.projects.removeFromSidebar: Nascondi dalla barra laterale
+sidebar.projects.shareAgentsSave: Salva
 sidebar.row.archive: Archivia
 sidebar.row.deleteTitle: Eliminare la sessione?
 sidebar.row.deleted: Sessione eliminata

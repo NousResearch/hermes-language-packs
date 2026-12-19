@@ -10,6 +10,8 @@ from __future__ import annotations
 import re
 from collections import Counter
 
+from packs import CONDITION, POSITIONAL, case_arity, case_parts
+
 _NAMED = re.compile(r"\{[A-Za-z_][\w.]*(?:![rsa])?(?::[^{}]*)?\}")
 _POSITIONAL = re.compile(r"\{\d+\}")
 _CODE = re.compile(r"`([^`]+)`")
@@ -61,3 +63,22 @@ def check(english: str, translation: object) -> list[str]:
     if len(translation) > max(3 * len(english), len(english) + 40):
         errors.append(f"too long: {len(translation)} chars for {len(english)} in English")
     return errors
+
+
+def check_case(source: str, key: str, text: object) -> list[str]:
+    """Reasons a case line is unusable: an unknown condition, or an argument the function lacks."""
+    parts = case_parts(key)
+    if parts is None or not isinstance(text, str):
+        return ["not a case line"]
+    arity, case = case_arity(source), parts[1]
+    conditions = [] if case == "*" else case.split("&")
+    if not all(CONDITION.fullmatch(c) for c in conditions):
+        return [f"unknown case {case!r}: use *, i=n, i:<plural category> or i:none joined by &"]
+    if any(not POSITIONAL.fullmatch(token) for token in re.findall(r"\{\w+\}", text)):
+        return ["expected positional placeholders with ASCII digits"]
+    used = [int(CONDITION.fullmatch(c).group(1)) for c in conditions] + [int(i) for i in POSITIONAL.findall(text)]
+    if any(i >= arity for i in used):
+        return [f"argument out of range: the function takes {arity}"]
+    if not text.strip():
+        return ["empty"]
+    return []

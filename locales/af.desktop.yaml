@@ -48,6 +48,7 @@ assistant.thread.errorRetry: Probeer weer
 assistant.thread.errorRetryScheduledCancel: Kanselleer
 assistant.thread.errorSwitchProvider: Wissel verskaffer
 assistant.thread.refresh: Herlaai
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Dink
 assistant.thread.thought: Het gedink
 assistant.tool.actions.reading: Lees
@@ -596,6 +597,7 @@ settings.appearance.redesign.toolViewTitle: Gereedskapsoproepe
 settings.appearance.themeTitle: Tema
 settings.appearance.translucencyModeClear: Vee uit
 settings.backup.cancel: Kanselleer
+settings.backup.doneTitle: Gekopieer
 settings.backup.replaces.0: Geheue
 settings.backup.replaces.2: Vaardighede
 settings.backup.retry: Probeer weer
@@ -821,6 +823,7 @@ sidebar.projects.menu: Aksies
 sidebar.projects.menuDelete: Skrap
 sidebar.projects.removeFolder: Verwyder
 sidebar.projects.removeFromSidebar: Versteek van sybalk
+sidebar.projects.shareAgentsSave: Stoor
 sidebar.row.archive: Argiveer
 sidebar.row.deleteTitle: Skrap sessie?
 sidebar.row.deleted: Sessie geskrap

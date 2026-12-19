@@ -5,7 +5,7 @@ import yaml
 
 import regenerate_desktop
 import sync
-from packs import english_hash, load_pack, load_state, save_pack, save_state
+from packs import CASE_SOURCES, english_hash, load_pack, load_state, save_pack, save_state
 
 CONFIG = {"languages": {"de": {"name": "German"}}, "translator_model": "t", "judge_model": "j",
           "max_retries": 2, "batch_size": 40}
@@ -34,8 +34,8 @@ def env(tmp_path, monkeypatch):
     return pack, calls, replies
 
 
-def surfaces(core=None, tui=None):
-    return {"core": core or {}, "tui": tui or {}, "desktop": {}, "web": {}}
+def surfaces(core=None, tui=None, cases=None):
+    return {"core": core or {}, "tui": tui or {}, "desktop": {}, "web": {}, CASE_SOURCES: cases or {}}
 
 
 @pytest.mark.parametrize("preview", [True, False])
@@ -163,9 +163,9 @@ def test_desktop_export_fills_only_missing_keys_and_keeps_the_slot(env):
     save_pack(pack, "de", "desktop", {"agents.close": "Schließen"})
     head = {"agents.close": "Close", "sidebar.projects.branchOffBase": "branch off {0}", "statusStack.from": "from {0}"}
     exported = {"agents.close": "Zu", "sidebar.projects.branchOffBase": "abzweigen von {0}", "statusStack.from": "von"}
-    stats = regenerate_desktop.merge("de", exported, head)
+    stats = regenerate_desktop.merge("de", exported, head, {})
     assert load_pack(pack, "de", "desktop") == {"agents.close": "Schließen", "sidebar.projects.branchOffBase": "abzweigen von {0}"}
-    assert stats == {"exported": 3, "added": 1, "invalid": 1, "untracked": 0}
+    assert stats == {"exported": 3, "added": 1, "invalid": 1, "untracked": 0, "kept": 0}
 
 
 def test_imported_desktop_copy_new_to_the_english_is_not_retranslated(env):
@@ -183,3 +183,82 @@ def test_reference_languages_reach_the_prompt(env):
     replies["text"] = lambda item: seen.setdefault("refs", item.get("references")) or "x"
     run(pack, surfaces({"k": "Hello"}), surfaces(), references={"fr": {"core:k": "Bonjour"}})
     assert seen["refs"] == {"fr": "Bonjour"}
+
+
+COUNT = '{"arity": 1, "rows": ["0 jobs", "1 job", "2 jobs"]}'
+CASES = {"cron.count#0:one": "{0} Auftrag", "cron.count#*": "{0} Aufträge"}
+
+
+def test_case_lines_follow_their_function_english(env):
+    pack, calls, _ = env
+    save_pack(pack, "de", "desktop", dict(CASES))
+    same = surfaces(cases={"cron.count": COUNT})
+    run(pack, same, same)
+    assert load_pack(pack, "de", "desktop") == CASES and not calls["translate"]
+    # The English wording or conditions change: the cases go, so Desktop shows the new English.
+    changed = surfaces(cases={"cron.count": COUNT.replace("jobs", "tasks")})
+    result, _, _ = run(pack, changed, same)
+    assert load_pack(pack, "de", "desktop") == {} and sorted(result.deleted) == sorted(f"desktop:{k}" for k in CASES)
+    assert not calls["translate"]
+
+
+def test_case_lines_go_with_their_function_and_stay_when_marked_by_hand(env):
+    pack, _, _ = env
+    save_pack(pack, "de", "desktop", dict(CASES))
+    run(pack, surfaces(cases={"profiles.count": COUNT}), surfaces(cases={"cron.count": COUNT}))
+    assert load_pack(pack, "de", "desktop") == {}
+
+    new = COUNT.replace("jobs", "tasks")
+    save_pack(pack, "de", "desktop", dict(CASES))
+    save_state(pack, "de", {f"desktop:{k}": english_hash(new) for k in CASES})
+    run(pack, surfaces(cases={"cron.count": new}), surfaces(cases={"cron.count": COUNT}))
+    assert load_pack(pack, "de", "desktop") == CASES
+
+
+def test_desktop_export_adds_a_function_s_cases_whole_and_never_over_other_wording(env):
+    pack, _, _ = env
+    cases = {"cron.count": COUNT, "agents.toolsCount": COUNT, "profiles.count": COUNT, "zones.tabCount": COUNT}
+    save_pack(pack, "de", "desktop", {"agents.toolsCount": "{0} Werkzeuge", "profiles.count": "{0} Aufträge",
+                                      "zones.tabCount#*": "{0} Tabs"})
+    exported = {
+        **CASES,
+        "agents.toolsCount#0:one": "{0} Tool", "agents.toolsCount#*": "{0} Tools",  # the pack words it otherwise
+        "profiles.count#0:one": "{0} Profil", "profiles.count#*": "{0} Aufträge",   # same default as the pack
+        "zones.tabCount#0:one": "{0} Tab",                                           # the pack has its own cases
+        "unknown.count#*": "{0} x",                                                  # no such English
+        "skills.count#0:few": "{0} Skills",                                          # follows template English
+    }
+    stats = regenerate_desktop.merge("de", exported, {"skills.count": "{0} skills"}, cases)
+    after = load_pack(pack, "de", "desktop")
+    assert {k: after[k] for k in CASES} == CASES
+    assert after["agents.toolsCount"] == "{0} Werkzeuge" and "agents.toolsCount#*" not in after
+    assert after["profiles.count#0:one"] == "{0} Profil" and after["profiles.count"] == "{0} Aufträge"
+    assert "zones.tabCount#0:one" not in after and "unknown.count#*" not in after and "skills.count#0:few" in after
+    assert stats["kept"] == 3 and stats["untracked"] == 1
+
+
+def test_desktop_export_refuses_a_case_set_with_one_bad_line(env):
+    pack, _, _ = env
+    exported = {"cron.count#*": "{0} Aufträge", "cron.count#1:one": "{1} Auftrag"}  # the function takes one argument
+    stats = regenerate_desktop.merge("de", exported, {}, {"cron.count": COUNT})
+    assert load_pack(pack, "de", "desktop") == {} and stats["invalid"] == 2
+
+
+def test_case_lines_are_never_judged_without_fingerprints(env):
+    pack, _, _ = env
+    save_pack(pack, "de", "desktop", dict(CASES))
+    without = surfaces()
+    del without[CASE_SOURCES]
+    for head, base in ((surfaces(), surfaces(cases={"cron.count": COUNT})), (without, surfaces(cases={"cron.count": COUNT}))):
+        with pytest.raises(RuntimeError, match="fingerprints"):
+            run(pack, head, base)
+        assert load_pack(pack, "de", "desktop") == CASES
+
+
+def test_the_summary_names_functions_whose_cases_were_removed(env):
+    pack, _, _ = env
+    save_pack(pack, "de", "desktop", dict(CASES))
+    result, _, _ = run(pack, surfaces(cases={"cron.count": COUNT.replace("jobs", "tasks")}), surfaces(cases={"cron.count": COUNT}))
+    total = {k: len(getattr(result, k)) for k in ("translated", "reused", "skipped", "deleted")}
+    summary = sync._summary("a" * 40, "b" * 40, {"de": result}, total, 0.0)
+    assert "cases removed because their English changed (1 functions" in summary and "- `de` `cron.count`" in summary

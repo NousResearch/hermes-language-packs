@@ -48,6 +48,7 @@ assistant.thread.errorRetry: Újra
 assistant.thread.errorRetryScheduledCancel: Mégse
 assistant.thread.errorSwitchProvider: Szolgáltatóváltás
 assistant.thread.refresh: Frissítés
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Gondolkodás
 assistant.thread.thought: Gondolkodott
 assistant.tool.actions.reading: Olvasás
@@ -601,6 +602,7 @@ settings.appearance.redesign.toolViewTitle: Eszközhívások
 settings.appearance.themeTitle: Téma
 settings.appearance.translucencyModeClear: Törlés
 settings.backup.cancel: Mégse
+settings.backup.doneTitle: Másolva
 settings.backup.replaces.0: Memória
 settings.backup.replaces.2: Skillek
 settings.backup.retry: Újra
@@ -831,6 +833,7 @@ sidebar.projects.menu: Műveletek
 sidebar.projects.menuDelete: Törlés
 sidebar.projects.removeFolder: Eltávolítás
 sidebar.projects.removeFromSidebar: Elrejtés az oldalsávról
+sidebar.projects.shareAgentsSave: Mentés
 sidebar.row.archive: Archiválás
 sidebar.row.deleteTitle: Törli a munkamenetet?
 sidebar.row.deleted: Munkamenet törölve

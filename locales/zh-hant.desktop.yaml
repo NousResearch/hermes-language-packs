@@ -4,6 +4,7 @@ agents.ageHours: '{0} 小時前'
 agents.ageMinutes: '{0} 分鐘前'
 agents.ageNow: 剛才
 agents.ageSeconds: '{0} 秒前'
+agents.agentsCount#*: '{0} 個代理'
 agents.close: 關閉代理
 agents.delegation: 派發 {0}
 agents.done: 完成
@@ -30,6 +31,7 @@ agents.subtitle: 目前回合的子代理即時活動。
 agents.title: 派生樹
 agents.tokens: '{0} 詞元'
 agents.toolsCount: '{0} 個工具'
+agents.toolsCount#*: '{0} 個工具'
 agents.transcriptTruncated: 顯示最新 16 KiB
 agents.transcriptUnavailable: 即時記錄無法使用
 agents.updatedAgo: 更新於 {0}
@@ -219,9 +221,13 @@ assistant.thread.errorCodes.billing.body: 請新增額度，以繼續在 {0} 上
 assistant.thread.errorCodes.billing.title: '{0} 額度已用完'
 assistant.thread.errorCodes.content_policy_blocked.body: '{0} 的安全篩選器拒絕了它。請修改訊息後重新傳送。'
 assistant.thread.errorCodes.content_policy_blocked.title: '{0} 拒絕了這則訊息'
+assistant.thread.errorCodes.context_overflow.body#*: 對話已超出 {1} 的上下文視窗。請壓縮對話以繼續。
+assistant.thread.errorCodes.context_overflow.body#1:none: 對話已超出模型的上下文視窗。請壓縮對話以繼續。
 assistant.thread.errorCodes.context_overflow.title: 此聊天過長
 assistant.thread.errorCodes.cron_session_read_only.body: 它只會執行該工作，因此你的訊息未被執行。請開始新的聊天後再傳送。
 assistant.thread.errorCodes.cron_session_read_only.title: 此聊天屬於一個排程工作
+assistant.thread.errorCodes.data_policy_denied.body#*: 此聊天包含來自已連接應用程式的結果。{0} 上的 {1}可能會用你的資料進行訓練，因此 Hermes 沒有傳送。請選擇不訓練的模型，或開始新的聊天。
+assistant.thread.errorCodes.data_policy_denied.body#1:none: 此聊天包含來自已連接應用程式的結果。{0} 上的此模型可能會用你的資料進行訓練，因此 Hermes 沒有傳送。請選擇不訓練的模型，或開始新的聊天。
 assistant.thread.errorCodes.data_policy_denied.title: 此聊天需要不使用你的資料訓練的模型
 assistant.thread.errorCodes.disk_full.body: Hermes 無法儲存此對話。請釋放空間後重試。
 assistant.thread.errorCodes.disk_full.title: 你的磁碟已滿
@@ -252,6 +258,10 @@ assistant.thread.errorCodes.local_runtime_unavailable.bodyNoRetry: 本機模型�
 assistant.thread.errorCodes.local_runtime_unavailable.title: 無法連線到本機模型伺服器
 assistant.thread.errorCodes.loop_error.body: 處理回覆時發生問題。請重試；若再次發生，請從詳細資訊中傳送診斷資訊。
 assistant.thread.errorCodes.loop_error.title: Hermes 無法完成此步驟
+assistant.thread.errorCodes.model_not_found.body#*: '{0} 未在你的帳戶上提供 {1}。請選擇其他模型。'
+assistant.thread.errorCodes.model_not_found.body#1:none: '{0} 未在你的帳戶上提供此模型。請選擇其他模型。'
+assistant.thread.errorCodes.model_not_found.title#*: '{1}無法使用'
+assistant.thread.errorCodes.model_not_found.title#1:none: 此模型無法使用
 assistant.thread.errorCodes.no_reply.body: Hermes 已完成本輪，但回覆沒有送達此視窗。請重試以重新傳送。
 assistant.thread.errorCodes.no_reply.title: 未收到回覆
 assistant.thread.errorCodes.overloaded.body: '{0} 負載過高，無法處理此請求。請稍後重試。'
@@ -259,6 +269,8 @@ assistant.thread.errorCodes.overloaded.title: '{0} 目前忙碌中'
 assistant.thread.errorCodes.payload_too_large.body: 此請求（含附件）超出 {0} 的大小上限。請壓縮對話或移除附件。
 assistant.thread.errorCodes.payload_too_large.title: 此訊息過大
 assistant.thread.errorCodes.provider_policy_blocked.body: 你的 {0} 隱私設定排除了此模型的所有端點。請在 {0} 上變更設定，或選擇其他模型。
+assistant.thread.errorCodes.provider_policy_blocked.title#*: '{0} 設定封鎖了 {1}'
+assistant.thread.errorCodes.provider_policy_blocked.title#1:none: '{0} 設定封鎖了此模型'
 assistant.thread.errorCodes.rate_limit.body: 你已達到 {0} 的速率限制。請稍候片刻後重試。
 assistant.thread.errorCodes.rate_limit.title: '{0} 目前忙碌中'
 assistant.thread.errorCodes.server_error.body: '{0} 傳回了伺服器錯誤。請稍後重試。'
@@ -271,9 +283,15 @@ assistant.thread.errorCodes.stream_drop.body: 回覆完成前連線已中斷。�
 assistant.thread.errorCodes.stream_drop.title: 回覆被中斷
 assistant.thread.errorCodes.timeout.body: Hermes 無法連線到 {0}。請檢查網路連線後重試。
 assistant.thread.errorCodes.timeout.title: 無法連線到 {0}
+assistant.thread.errorCodes.truncated.body#*: '{1}的回覆在完成前中斷了。按「繼續」即可從中斷處接續。'
+assistant.thread.errorCodes.truncated.body#1:none: 模型的回覆在完成前中斷了。按「繼續」即可從中斷處接續。
 assistant.thread.errorCodes.truncated.title: 回覆被截斷
 assistant.thread.errorCodes.upstream_blocked.body: '{0} 前端的防火牆在請求送達模型前就拒絕了它。請切換服務商，或為其設定自訂 User-Agent。'
 assistant.thread.errorCodes.upstream_blocked.title: '{0} 封鎖了此請求'
+assistant.thread.errorCodes.upstream_rate_limit.body#*: '{1}在 {0} 的上游受到速率限制，並非你的帳戶問題。請稍後重試。'
+assistant.thread.errorCodes.upstream_rate_limit.body#1:none: 此模型在 {0} 的上游受到速率限制，並非你的帳戶問題。請稍後重試。
+assistant.thread.errorCodes.upstream_rate_limit.title#*: '{1}目前忙碌中'
+assistant.thread.errorCodes.upstream_rate_limit.title#1:none: 此模型目前忙碌中
 assistant.thread.errorCodes.usage_window.body: 你的方案包含的用量已用完，將在重設後恢復。在 /billing topup 中新增額度即可繼續。
 assistant.thread.errorCodes.usage_window.title: 包含用量已用完
 assistant.thread.errorCodes.workspace_unavailable.body: 此聊天使用的資料夾已被移動或刪除，因此你的訊息未被執行。請重新建立該資料夾，或使用「Move to project」為聊天指定其他資料夾，然後重試。
@@ -323,6 +341,8 @@ assistant.thread.errorStartNewChatLink: 開始新的聊天
 assistant.thread.errorStartNewSession: 開始新工作階段
 assistant.thread.errorSwitchModelFailed: 無法切換模型
 assistant.thread.errorSwitchProvider: 切換服務商
+assistant.thread.errorSwitchToModel#*: 切換到 {0}（{1}）
+assistant.thread.errorSwitchToModel#1:none: 切換到 {0}
 assistant.thread.errorUpgradePlan: 升級方案
 assistant.thread.errorUseCredits: 開啟用額度繼續
 assistant.thread.errorUseCreditsFailed: 無法開啟用額度繼續
@@ -330,6 +350,7 @@ assistant.thread.failedTurnRetry.action: 再次傳送
 assistant.thread.failedTurnRetry.after: ，如果你仍希望我執行它。
 assistant.thread.failedTurnRetry.before: 你的請求未被處理。
 assistant.thread.filesChanged: '{0} 個檔案已變更'
+assistant.thread.filesChanged#*: '{0} 個檔案已變更'
 assistant.thread.goForward: 前進
 assistant.thread.loadingResponse: Hermes 正在載入回覆
 assistant.thread.loadingSession: 正在載入工作階段
@@ -342,6 +363,7 @@ assistant.thread.readAloudFailed: 朗讀失敗
 assistant.thread.readAloudFullResponseHint: 按住 Shift 點擊：朗讀完整回覆
 assistant.thread.refresh: 重新整理
 assistant.thread.reply: 回覆
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.replyTargetUser: 你
 assistant.thread.replyingTo: 正在回覆 {0}
 assistant.thread.restoreBody: 此提示之後的所有訊息將從對話中移除，並從此處重新執行該提示。
@@ -351,6 +373,8 @@ assistant.thread.restoreFromHere: 還原檢查點 — 從此提示重新執行
 assistant.thread.restoreNext: 還原至下一個檢查點
 assistant.thread.restorePrevious: 還原至上一個檢查點
 assistant.thread.restoreTitle: 還原至此檢查點？
+assistant.thread.resumeWhenBackgroundDone#*: '{0} 個背景工作完成後將自動繼續'
+assistant.thread.resumeWhenBackgroundDone#0=1: 背景工作完成後將自動繼續
 assistant.thread.reviewChanges: 檢視
 assistant.thread.reviewGroup: '{0} 次自我改進回顧'
 assistant.thread.reviewingToolOutput: 正在檢視工具輸出
@@ -399,12 +423,14 @@ assistant.tool.copyQuery: 複製查詢
 assistant.tool.copyResults: 複製結果
 assistant.tool.copyUrl: 複製 URL
 assistant.tool.failedCalls: '{0} 次工具呼叫失敗'
+assistant.tool.failedCalls#*: '{0} 次工具呼叫失敗'
 assistant.tool.failedMany: '{0} 個步驟失敗'
 assistant.tool.failedOne: 1 個步驟失敗
 assistant.tool.loadFullOutputFailed: 無法載入完整輸出
 assistant.tool.loadingFullOutput: 載入中…
 assistant.tool.memoryWriteNoted: 已記下記憶寫入
 assistant.tool.notRecordedCalls: 另有 {0} 次工具呼叫未記錄
+assistant.tool.notRecordedCalls#*: 另有 {0} 次工具呼叫未記錄
 assistant.tool.outputAlt: 工具輸出
 assistant.tool.prefixes.browser: 瀏覽器
 assistant.tool.prefixes.web: 網頁
@@ -437,7 +463,9 @@ assistant.tool.titleTemplates.actionQuoted: '{0}「{1}」'
 assistant.tool.titleTemplates.actionTarget: '{0}{1}'
 assistant.tool.titleTemplates.prefixedDone: '{0}{1}'
 assistant.tool.titleTemplates.runningPrefixedTool: 正在執行{0}{1}
+assistant.tool.titleTemplates.runningPrefixedTool#*: 正在執行{0}{1}
 assistant.tool.titleTemplates.runningTool: 正在執行 {0}
+assistant.tool.titleTemplates.runningTool#*: 正在執行 {0}
 assistant.tool.titles.browser_click.done: 已點擊頁面元素
 assistant.tool.titles.browser_click.pending: 正在點擊頁面元素
 assistant.tool.titles.browser_click.pendingAction: 正在點擊
@@ -778,6 +806,8 @@ commandCenter.pets.noneAvailable: 尚無可用寵物——請在下方選擇一�
 commandCenter.pets.placeholder: 搜尋寵物…
 commandCenter.pets.staleBackend: 請重新啟動 Hermes 以使用寵物功能。
 commandCenter.pets.title: 寵物
+commandCenter.pets.toggleFailed#*: 無法開啟寵物顯示。
+commandCenter.pets.toggleFailed#0:none: 無法關閉寵物顯示。
 commandCenter.pets.turnOff: 關閉
 commandCenter.pets.turnOn: 開啟
 commandCenter.pinSession: 釘選工作階段
@@ -806,6 +836,7 @@ commandCenter.settingsFields: 設定欄位
 commandCenter.sharedGatewayRestartConfirm: 全部重新啟動
 commandCenter.sharedGatewayRestartDescription: 此裝置上的所有機器人都會重新連線：{0}
 commandCenter.sharedGatewayRestartTitle: 重新啟動共享閘道？
+commandCenter.sharedGatewayRestarted#*: 共享閘道已重新啟動（{0} 個機器人）
 commandCenter.startInBranch: 在 {0} 中開始新對話
 commandCenter.statApiCalls: API 呼叫
 commandCenter.statCost: 預估費用
@@ -871,6 +902,7 @@ composer.attachUrlDesc: Hermes 將擷取該頁面並作為此回合的脈絡。
 composer.attachUrlTitle: 附加 URL
 composer.attachmentOnly: 僅附件回合
 composer.attachments: '{0} 個附件'
+composer.attachments#*: '{0} 個附件'
 composer.browseAllSessions: 瀏覽所有工作階段…
 composer.cancelDictation: 取消聽寫
 composer.changeModel: 切換模型
@@ -1093,6 +1125,8 @@ composer.voiceAccessNextPinned: 下次通話：此選項下無法使用。請登
 composer.voiceAccessNextSubscription: 下次通話：你的 {0} 方案
 composer.voiceAccessNoSubscription: '{0} 沒有登入選項：它使用你的 {1} API 金鑰。'
 composer.voiceAccessNotSignedIn: '{0} 登入：未連線'
+composer.voiceAccessNous#*: Nous 額度：可用（付費 Nous 帳戶）
+composer.voiceAccessNous#0:none: Nous 額度：不可用（需要付費 Nous 帳戶）
 composer.voiceAccessNousOnly: 僅 Nous 額度
 composer.voiceAccessNousRefresh: Nous 額度：通話開始時會重新整理你的 Nous 登入
 composer.voiceAccessSignedIn: '{0} 登入：已連線'
@@ -1161,6 +1195,7 @@ connectorsPage.accounts.aliasTaken: 這個名稱已被使用。
 connectorsPage.accounts.heading: 帳號
 connectorsPage.accounts.remove: 移除
 connectorsPage.accounts.rename: 重新命名
+connectorsPage.accounts.renameLabel: '{0} 的新名稱'
 connectorsPage.accounts.status.inactive: 未啟用
 connectorsPage.accounts.status.pending: 等待登入
 connectorsPage.add.authNone: 無
@@ -1247,10 +1282,13 @@ cron.control.catchUpHint: Hermes 未執行期間錯過的執行如何處理。
 cron.control.catchUpLabel: 錯過的執行
 cron.control.failedStop: 無法停止執行
 cron.control.finishedFirst: 執行在停止前已結束
+cron.control.lastCancelled#*: '上次執行已取消: {0}'
+cron.control.lastCancelled#0:none: 上次執行已取消
 cron.control.nothingToStop: 沒有進行中的執行
 cron.control.stop: 停止
 cron.control.stopped: 執行已取消
 cron.control.stopping: 正在停止…
+cron.count#*: '{0} 個工作'
 cron.createAction: 建立排程工作
 cron.createDesc: 排程一個提示詞以自動執行。使用 cron 語法或類似「每 15 分鐘」的自然語言。
 cron.createTitle: 新排程工作
@@ -1393,6 +1431,8 @@ desktop.imageDownloadFailed: 圖片下載失敗
 desktop.imagePreviewFailed: 圖片預覽失敗
 desktop.imageSaved: 圖片已儲存
 desktop.imageWriteFailed: 無法將圖片寫入磁碟。
+desktop.machineUnreachable#*: 無法連線至 {0}
+desktop.machineUnreachable#0:none: 無法連線至機器
 desktop.modelSwitchConfirmBody: 此模型切換需要確認。
 desktop.modelSwitchConfirmLabel: 仍然切換
 desktop.modelSwitchConfirmTitle: 切換到 {0}？
@@ -1450,6 +1490,8 @@ desktop.unknownProfile: 未知設定檔
 desktop.warningLine: 警告：{0}
 desktop.yoloArmed: 此聊天已啟用 YOLO
 desktop.yoloOff: YOLO 已關閉
+desktop.yoloSystem#*: 此工作階段 YOLO 已開啟
+desktop.yoloSystem#0:none: 此工作階段 YOLO 已關閉
 desktop.yoloToggleFailed: 無法切換 YOLO
 desktop.zoomIn: 放大
 desktop.zoomOut: 縮小
@@ -1535,9 +1577,13 @@ firstRun.tours.full: 全部展示給我
 firstRun.tours.quick: 快速導覽
 firstRun.tours.skip: 略過，來做點東西
 firstRun.useName: 使用「{0}」
+freePlanLimit.body#*: 您的免費額度將於 {0} 重設。付費方案每月 20 美元起，內含適用於所有模型的使用額度，也能讓 Hermes 在雲端執行。即使您關閉電腦，Hermes 也會繼續工作。
+freePlanLimit.body#0:none: 付費方案每月 20 美元起，內含適用於所有模型的使用額度，也能讓 Hermes 在雲端執行。即使您關閉電腦，Hermes 也會繼續工作。
 freePlanLimit.sendPrompt: 傳送上一則訊息
 freePlanLimit.sendWhenResets: 額度重設後傳送
 freePlanLimit.sendsAt: 將於 {0} 傳送
+freePlanLimit.status#*: 免費額度已用盡 · {0} 重設
+freePlanLimit.status#0:none: 免費額度已用盡
 freePlanLimit.title: 您的免費額度已用盡
 freePlanLimit.viewPlans: 查看方案
 freePlanLimit.welcomeBack: 歡迎回來！要我傳送您上一則訊息嗎？
@@ -1618,6 +1664,7 @@ install.installLocalDesc: 下載 Hermes、建立 Python 環境，並在這台電
 install.installLocalTitle: 本機安裝 Hermes
 install.installTo: 將安裝至
 install.lines: '{0} 行'
+install.lines#*: '{0} 行'
 install.localStartUnavailable: 無法啟動本機安裝。請重新啟動 Hermes Desktop 後再試一次。
 install.noOutput: 暫無輸出。
 install.oneTimeTitle: Hermes 需要一次性安裝
@@ -1646,6 +1693,8 @@ install.stageStates.running: 安裝中
 install.stageStates.skipped: 已略過
 install.stageStates.succeeded: 完成
 install.testConnection: 測試連線
+install.testSucceeded#*: 已連線到 {0} ({1})。
+install.testSucceeded#1:none: 已連線到 {0}。
 install.tokenDesc: 貼上遠端閘道 .env 檔案中的工作階段權杖。
 install.tokenTitle: 工作階段權杖
 install.transcriptSaved: 完整記錄已儲存至
@@ -1925,6 +1974,7 @@ modelPicker.limitNames.month: 每月
 modelPicker.limitNames.top_tier: 每月大型模型
 modelPicker.limitNames.week: 每週
 modelPicker.limitReached: 已達{0}上限
+modelPicker.limitReached#*: 已達{0}上限
 modelPicker.limitThenCredits: 付費模型現在使用你的額度（按量付費）
 modelPicker.limitThenCreditsLarge: 大型模型現在使用你的額度（按量付費）
 modelPicker.limitThenWait: 在此之前僅可使用免費模型
@@ -1969,6 +2019,7 @@ notifications.backendOutOfDateMessage: 您的 Hermes 後端早於目前的桌面
 notifications.backendOutOfDateTitle: 後端版本過舊
 notifications.clearAll: 全部清除
 notifications.configIssues.message: Hermes 在 config.yaml 中發現 {0} 個問題。修正前這些設定可能會被忽略。
+notifications.configIssues.message#*: Hermes 在 config.yaml 中發現 {0} 個問題。修正前這些設定可能會被忽略。
 notifications.configIssues.title: config.yaml 有問題
 notifications.copyDetail: 複製詳情
 notifications.copyDetailFailed: 無法複製通知詳情
@@ -1981,6 +2032,8 @@ notifications.errors.diskFull: 磁碟已滿 — 請騰出一些空間後再試�
 notifications.errors.elevenLabsNeedsKey: ElevenLabs STT 需要 ELEVENLABS_API_KEY。
 notifications.errors.elevenLabsRejectedKey: ElevenLabs 拒絕了該 API 金鑰 (401)。
 notifications.errors.errorPage: 伺服器傳回了錯誤 ({0})。請再試一次。
+notifications.errors.errorPage#*: 伺服器傳回了錯誤 ({0})。請再試一次。
+notifications.errors.errorPage#0:none: 伺服器傳回了錯誤。請再試一次。
 notifications.errors.gatewayAuthFailed: 閘道認證失敗 — 請檢查你的 API_SERVER_KEY。
 notifications.errors.gatewayConnectionChanged: Hermes 在此操作進行期間重新連線了。請再試一次。
 notifications.errors.gatewayDisconnected: 與 Hermes 的連線已中斷。它會自動重新連線；請稍後再試。
@@ -2005,6 +2058,7 @@ notifications.mcp.needsAuthTitle: MCP 伺服器需要重新驗證
 notifications.mcp.signIn: 登入
 notifications.mcp.view: 檢視
 notifications.more: 另外 {0} 則通知
+notifications.more#*: 另外 {0} 則通知
 notifications.native.accessReadBody: 唯讀：{0}
 notifications.native.accessReadWriteBody: 讀寫：{0}
 notifications.native.accessTitle: 需要資料夾存取權
@@ -2032,6 +2086,7 @@ notifications.show: 顯示
 notifications.updateDesktopApp: 更新應用程式
 notifications.updateHermes: 更新 Hermes
 notifications.updateReadyMessage: 有 {0} 項新變更可用。
+notifications.updateReadyMessage#*: 有 {0} 項新變更可用。
 notifications.updateReadyMessageUnknown: 有新更新可用。
 notifications.updateReadyTitle: 有可用更新
 notifications.voice.ackCode: 正在處理。
@@ -2040,6 +2095,8 @@ notifications.voice.ackSteer: 好的，我加上。
 notifications.voice.ackWeb: 我這就查一下。
 notifications.voice.authFallbackQuota: 你的 {1} 語音額度已用完，因此這次 {0} 通話使用你的 {2} API 金鑰（按分鐘計費）。
 notifications.voice.authFallbackRefused: 你的 {1} 方案拒絕了 {0}，因此這次通話使用你的 {2} API 金鑰（按分鐘計費）。
+notifications.voice.authFallbackToNous#*: 你的 {2} API 金鑰無法接通這次 {0} 通話，因此改用你的 Nous 額度（按秒計費）。
+notifications.voice.authFallbackToNous#3:none: 你的 {1} 方案無法接通這次 {0} 通話，因此改用你的 Nous 額度（按秒計費）。
 notifications.voice.autoFallback: '{0} 無法使用你的 {1} 帳戶啟動，因此這次通話自動改用{2}。'
 notifications.voice.configureSpeechToText: 設定語音轉文字後即可使用語音模式。
 notifications.voice.couldNotStartSession: 無法啟動語音工作階段
@@ -2079,6 +2136,8 @@ notifications.voice.speechFailed: 無法朗讀回覆：{0} 發生錯誤。回覆
 notifications.voice.speechKeyRejected: 無法朗讀回覆：{0} 拒絕了金鑰。請在 設定 > 語音 中修復。
 notifications.voice.speechProviderUnknown: 語音服務商
 notifications.voice.speechUnavailable: 無法朗讀回覆：此代理程式未設定語音。回覆會保留在聊天中。
+notifications.voice.subscriptionRefused#*: '{0} 無法使用你的 {1} 方案啟動：語音額度已用完或方案不含語音。將 {0} 切換到你的 {2} API 金鑰即可繼續。'
+notifications.voice.subscriptionRefused#3:none: '{0} 無法使用你的 {1} 方案啟動：語音額度已用完或方案不含語音。新增 {2} API 金鑰即可繼續。'
 notifications.voice.transcriptionFailed: 語音轉寫失敗
 notifications.voice.transcriptionUnavailable: 語音轉寫暫不可用。
 notifications.voice.tryRecordingAgain: 請再錄製一次。
@@ -2204,6 +2263,7 @@ preview.console.selected: 已選取 {0} 個
 preview.console.sendEntry: 將此項目傳送至聊天
 preview.console.sendToChat: 傳送至聊天
 preview.console.sentMessage: 已將 {0} 條記錄新增至輸入框
+preview.console.sentMessage#*: 已將 {0} 條記錄新增至輸入框
 preview.console.sentTitle: 已傳送至聊天
 preview.console.title: 預覽主控台
 preview.diff: 差異
@@ -2219,6 +2279,8 @@ preview.linkHint: ⌘/Ctrl+點擊在預覽窗格開啟
 preview.loading: 正在載入預覽
 preview.missingBody: '{0} 已被刪除、移動，或其暫存位置已被清除。此分頁不會在下一次啟動時還原。'
 preview.missingTitle: 檔案已不存在
+preview.noInlineBody#*: '{0} 仍可作為脈絡附件。'
+preview.noInlineBody#0:none: 此檔案類型 仍可作為脈絡附件。
 preview.noInlineTitle: 沒有行內預覽
 preview.openInBrowser: 在瀏覽器中開啟
 preview.openInExternal: 在外部開啟
@@ -2235,6 +2297,7 @@ preview.reportExport.checking: 正在檢查這台電腦可以匯出的格式…
 preview.reportExport.doneMessage: '{0}，位於 {1}'
 preview.reportExport.doneTitle: 報告已匯出
 preview.reportExport.exportAction: 匯出 {0} 種格式
+preview.reportExport.exportAction#*: 匯出 {0} 種格式
 preview.reportExport.exporting: 正在匯出…
 preview.reportExport.failedTitle: 匯出失敗
 preview.reportExport.openCopy: 開啟副本
@@ -2274,10 +2337,15 @@ preview.web.failedToLoad: 預覽載入失敗
 preview.web.fallbackTitle: 預覽
 preview.web.fileChanged: 檔案已變更，正在重新載入預覽：{0}
 preview.web.filesChanged: '{0} 個檔案變更，正在重新載入預覽：{1}'
+preview.web.finishedRestarting#*: Hermes 已完成預覽伺服器重新啟動：{0}
+preview.web.finishedRestarting#0:none: Hermes 已完成預覽伺服器重新啟動
 preview.web.goBack: 上一頁
 preview.web.goForward: 下一頁
 preview.web.hideConsole: 隱藏預覽主控台
 preview.web.hideDevTools: 隱藏預覽 DevTools
+preview.web.loadFailedConsole#*: 載入失敗 ({0})：{1}
+preview.web.loadFailedConsole#0:none: 載入失敗：{1}
+preview.web.loadFailedConsole#0=0: 載入失敗：{1}
 preview.web.lookingRestart: Hermes 正在尋找要重新啟動的預覽伺服器 ({0})
 preview.web.moduleMimeDescription: 模組指令碼使用了錯誤的 MIME 類型。這通常表示靜態檔案伺服器正在服務 Vite/React 應用程式，而不是專案開發伺服器。
 preview.web.openDevTools: 開啟預覽 DevTools
@@ -2325,6 +2393,7 @@ profiles.color: 顏色…
 profiles.colorFor: 顏色
 profiles.copySetup: 複製安裝指令
 profiles.copying: 複製中…
+profiles.count#*: '{0} 個設定檔'
 profiles.createAction: 建立設定檔
 profiles.createDesc: 設定檔是獨立的 Hermes 環境：各自擁有獨立的設定、技能和 SOUL.md。
 profiles.created: 已建立
@@ -2424,6 +2493,7 @@ profiles.setColor: 設定顏色 {0}
 profiles.setupCopied: 安裝指令已複製
 profiles.showAllProfiles: 顯示全部設定檔
 profiles.skills: '{0} 個技能'
+profiles.skills#*: '{0} 個技能'
 profiles.skillsLabel: 技能
 profiles.soulDesc: 內建於此設定檔的系統提示詞與角色指令。
 profiles.soulMissing: 此設定檔尚無 SOUL.md 檔案。在下方輸入指令並儲存即可建立。config.yaml 中的人格預設需另外管理。
@@ -2460,6 +2530,8 @@ promptNotices.desktopCommands.importRemote: /import 會在閘道主機上安裝�
 promptNotices.desktopCommands.noDiff: 自該檢查點以來沒有變更。
 promptNotices.desktopCommands.processesHeader: 背景程序（{0}）：
 promptNotices.desktopCommands.reopenForRewind: 重新開啟此對話以查看回退後的內容。
+promptNotices.desktopCommands.restored#*: 已還原檢查點 {0}。
+promptNotices.desktopCommands.restored#0:none: 已還原檢查點。
 promptNotices.desktopCommands.rewound: 已從此對話中回退 {0} 則訊息。
 promptNotices.desktopCommands.rollbackFailed: 回溯失敗：{0}
 promptNotices.desktopCommands.rollbackUsage: 用法：/rollback [list] | diff <n|hash> | <n|hash> [file] [--all]
@@ -2500,6 +2572,8 @@ promptNotices.sessionCommands.steerQueued: 引導已排入佇列 — 將在下�
 promptNotices.sessionCommands.steerRejected: 引導遭拒 — 沒有進行中的回合，已排入下一回合
 promptNotices.sessionCommands.steerUsage: 用法：/steer <提示>
 promptNotices.sessionCommands.titleCleared: 已清除工作階段標題。
+promptNotices.sessionCommands.titleSet#*: 已設定工作階段標題：{0}（工作階段初始化後生效）
+promptNotices.sessionCommands.titleSet#1:none: 已設定工作階段標題：{0}
 promptNotices.sessionCommands.undidOne: 已復原 {0} 則訊息 — 被移除的訊息已放回輸入框
 promptNotices.sessionCommands.undidOther: 已復原 {0} 則訊息 — 被移除的訊息已放回輸入框
 promptNotices.sessionCommands.undoNothing: 沒有可復原的內容
@@ -2863,6 +2937,7 @@ redesign.appearanceTheme.sidebarViews.slim.1: 更窄的列，仍保留舒適的�
 redesign.capabilitiesPage.0: Hermes 能使用的一切：現有的、已允許的和已登入的。
 redesign.capabilitiesPage.1: 若要為某個智慧體開啟或關閉某項內容，請開啟
 redesign.capabilitiesPage.2: 。
+redesign.catalog.agents.agentsCount#*: '{0} 個智慧體'
 redesign.catalog.agents.close: 關閉智慧體
 redesign.catalog.agents.emptyDesc: 當某個回合派發任務時，子智慧體會在此即時顯示進度。
 redesign.catalog.agents.emptyTitle: 暫無活躍子智慧體
@@ -2964,6 +3039,7 @@ redesign.catalog.commandCenter.sectionEntries.system.detail: 機器狀態、記�
 redesign.catalog.commandCenter.sections.sessions: 對話
 redesign.catalog.commandCenter.sharedGatewayRestartDescription: 此裝置上的所有智慧體都會重新連線：{0}
 redesign.catalog.commandCenter.sharedGatewayRestartTitle: 為所有智慧體重新啟動 Hermes？
+redesign.catalog.commandCenter.sharedGatewayRestarted#*: 共用 Hermes 已重新啟動（{0} 個智慧體）
 redesign.catalog.commandCenter.statSessions: 對話
 redesign.catalog.commandCenter.unpinSession: 取消釘選對話
 redesign.catalog.common.bots: 智慧體
@@ -3007,6 +3083,7 @@ redesign.catalog.cron.actionsTitle: 例行任務動作
 redesign.catalog.cron.blueprints.dialogDesc: 填寫詳細資訊並設定執行時間。
 redesign.catalog.cron.blueprints.scheduled: 已從藍圖建立例行任務
 redesign.catalog.cron.close: 關閉例行任務
+redesign.catalog.cron.count#*: '{0} 個例行任務'
 redesign.catalog.cron.createAction: 建立例行任務
 redesign.catalog.cron.createDesc: 設定要自動執行的提示詞與時間。可使用 cron 語法或「每 15 分鐘」等自然語言。
 redesign.catalog.cron.createTitle: 新增例行任務
@@ -3055,6 +3132,8 @@ redesign.catalog.desktop.sessionUnavailable: 對話不可用
 redesign.catalog.desktop.setProfileFailed: 無法切換智慧體
 redesign.catalog.desktop.unknownProfile: 未知智慧體
 redesign.catalog.desktop.yoloArmed: 此對話已啟用 YOLO
+redesign.catalog.desktop.yoloSystem#*: 此對話 YOLO 已開啟
+redesign.catalog.desktop.yoloSystem#0:none: 此對話 YOLO 已關閉
 redesign.catalog.errors.boundaryDesc: 此檢視遇到意外錯誤。您的對話和設定是安全的。
 redesign.catalog.firstRun.guide.intro: 完成幾項可選的偏好設定後，即可開始正常對話。設定過程不會建立對話。
 redesign.catalog.firstRun.guide.upgradeRequired: 此機器上的 Hermes 需要更新才能進行無對話設定。請在該機器上執行 hermes update，重新啟動 Hermes，然後重試。你的對話保持不變。
@@ -3117,6 +3196,8 @@ redesign.catalog.preview.console.sentTitle: 已傳送至對話
 redesign.catalog.preview.saveScopeChanged: 請切換回原本的連線和智慧體以儲存此草稿。
 redesign.catalog.preview.web.askRestart: 請智慧體重新啟動伺服器
 redesign.catalog.preview.web.blankPageBody: 在上方輸入網址開始瀏覽，或請智慧體開啟頁面。
+redesign.catalog.preview.web.finishedRestarting#*: 智慧體已完成預覽伺服器重新啟動：{0}
+redesign.catalog.preview.web.finishedRestarting#0:none: 智慧體已完成預覽伺服器重新啟動
 redesign.catalog.preview.web.lookingRestart: 智慧體正在尋找要重新啟動的預覽伺服器 ({0})
 redesign.catalog.preview.web.remoteLoopback: 這個位址指向執行智慧體的那台機器，而不是本機。瀏覽器窗格會在本機載入頁面，因此遠端開發伺服器需要連接埠轉送或可連線的主機名稱。
 redesign.catalog.preview.web.restartFailedMessage: 智慧體無法重新啟動伺服器。
@@ -3128,6 +3209,7 @@ redesign.catalog.profiles.cloneFromDefault: 從預設智慧體複製設定
 redesign.catalog.profiles.cloneFromDefaultDesc: 從您的預設智慧體複製設定、技能和 SOUL.md。
 redesign.catalog.profiles.cloneFromDesc: 從選取的智慧體複製設定、技能和 SOUL.md。
 redesign.catalog.profiles.close: 關閉智慧體
+redesign.catalog.profiles.count#*: '{0} 個智慧體'
 redesign.catalog.profiles.createAction: 建立智慧體
 redesign.catalog.profiles.createDesc: 每個智慧體都有自己的指令、設定、技能和對話。
 redesign.catalog.profiles.created: 智慧體已建立
@@ -3190,6 +3272,8 @@ redesign.catalog.promptNotices.desktopCommands.subagentsHeader: 子智慧體（{
 redesign.catalog.promptNotices.sessionCommands.busy: 對話忙碌中 — 智慧體仍在回覆。請先停止目前回覆（Stop 按鈕，或在終端機中按 Ctrl+C），然後再執行 /{0}。
 redesign.catalog.promptNotices.sessionCommands.busyCompressing: 對話忙碌中 — 正在執行 /compress；完成後再執行 /{0}。
 redesign.catalog.promptNotices.sessionCommands.titleCleared: 已清除對話標題。
+redesign.catalog.promptNotices.sessionCommands.titleSet#*: 已設定對話標題：{0}（對話開始後生效）
+redesign.catalog.promptNotices.sessionCommands.titleSet#1:none: 已設定對話標題：{0}
 redesign.catalog.prompts.gatewayDisconnected: 機器未連線
 redesign.catalog.prompts.secretDesc: 智慧體需要一個憑證才能繼續。
 redesign.catalog.prompts.sudoCommandUnavailable: 此智慧體未提供指令。如果無法在對話中確認，請取消。
@@ -3231,6 +3315,9 @@ redesign.catalog.settings.appearance.textDirectionDesc: 設定對話訊息和輸
 redesign.catalog.settings.appearance.themeProfileNote: 已為智慧體「{0}」儲存——每個智慧體保留各自的主題。
 redesign.catalog.settings.appearance.tipsDesc: 偶爾顯示來自應用程式和你的智慧體的提示，每則提示只出現一次。開始使用滿30天後自動關閉，你可以重新開啟。
 redesign.catalog.settings.appearance.toursDesc: 讓智慧體逐步標示每個位置，帶你認識應用程式。開始使用滿30天後自動關閉，你可以重新開啟。
+redesign.catalog.settings.backup.pitchPoints.1: 行動 App 中無縫使用：在手機上與同樣的代理聊天，歷史紀錄一併保留。
+redesign.catalog.settings.backup.pitchPoints.2: 到處都是同一批代理：桌面版、網頁和行動裝置都連到同一個地方。
+redesign.catalog.settings.backup.pitchPoints.3: 你的電腦維持原樣：這只是複製你的代理，不會把它們移走。
 redesign.catalog.settings.backup.replaces.0: 記憶
 redesign.catalog.settings.backup.replaces.2: 技能
 redesign.catalog.settings.backup.replaces.4: 例行任務
@@ -3357,6 +3444,8 @@ redesign.catalog.settings.notifications.kinds.inbox.label: 例行任務結果
 redesign.catalog.settings.notifications.kinds.input.description: 智慧體提出了問題，或需要密碼或密鑰。
 redesign.catalog.settings.pluginPages.agentSettings: 智慧體設定
 redesign.catalog.settings.plugins.installModal.nextChat: 更多工具將在下一次對話中可用
+redesign.catalog.settings.plugins.installModal.partialInstall#*: 外掛只安裝了一部分：智慧體部分已安裝在提交 {0}，但由於儲存庫在你審閱後有變更，桌面部分未能隨之安裝。在「進階」中開啟強制重新安裝，可用顯示的版本取代兩部分；或取消，只保留智慧體部分。
+redesign.catalog.settings.plugins.installModal.partialInstall#0:none: 外掛只安裝了一部分：智慧體部分已安裝，但由於儲存庫在你審閱後有變更，桌面部分未能隨之安裝。在「進階」中開啟強制重新安裝，可用顯示的版本取代兩部分；或取消，只保留智慧體部分。
 redesign.catalog.settings.profileScope.editsProfile: 此頁面的變更將套用至智慧體「{0}」。
 redesign.catalog.settings.searchPlaceholder.gateway: 機器連線…
 redesign.catalog.settings.searchPlaceholder.sessions: 搜尋已封存對話…
@@ -3419,6 +3508,7 @@ redesign.catalog.shell.statusbar.gatewayTitle: 機器
 redesign.catalog.shell.statusbar.messagingStopped: 訊息服務已停止
 redesign.catalog.shell.statusbar.openAgents: 開啟智慧體
 redesign.catalog.shell.statusbar.openCron: 開啟例行任務
+redesign.catalog.shell.statusbar.subagents#*: '{0} 個子智慧體'
 redesign.catalog.sidebar.allPinned: 這裡的全部已釘選。取消釘選某個對話即可在最近中顯示。
 redesign.catalog.sidebar.cronJobs: 例行任務
 redesign.catalog.sidebar.filter.profile: 智慧體
@@ -3458,6 +3548,7 @@ redesign.catalog.sidebar.showPinnedDetails: 顯示智慧體與機器
 redesign.catalog.sidebar.showSessions: 顯示對話
 redesign.catalog.skillDeepLink.installDescription: 此技能將於新的對話中可用。請僅安裝可信來源的內容。
 redesign.catalog.skills.appliesToNewSessions: '{0} 將套用至新對話。'
+redesign.catalog.skills.bulkUpdated#*: 已為新對話更新 {0} 項。
 redesign.catalog.skills.changesApplyNewSessions: 變更將套用至新對話。
 redesign.catalog.skills.lockHint: 鎖定期間，智慧體無法變更此技能。你仍可自行編輯。
 redesign.catalog.skills.openAgentSettings: 智慧體設定
@@ -3475,6 +3566,7 @@ redesign.catalog.statusStack.control.continuationBusy: 目標已恢復 — 對�
 redesign.catalog.statusStack.control.controlUnavailable: '對話控制無法使用: {0}'
 redesign.catalog.statusStack.control.loopDeferredNotice: 目前由進行中的目標控制對話。
 redesign.catalog.statusStack.control.waitSession: 等待對話 {0}
+redesign.catalog.statusStack.subagents#*: '{0} 個子智慧體'
 redesign.catalog.tips.items.artifacts.text: 所有對話的圖片、檔案與連結，都彙整在你的資源庫中。
 redesign.catalog.tips.items.artifacts.title: 智慧體做過的一切
 redesign.catalog.tips.items.command-palette.text: 對話、設定、技能與指令都能從命令選單找到。
@@ -3486,6 +3578,7 @@ redesign.catalog.tips.items.profiles.text: 每個智慧體都有自己的指令�
 redesign.catalog.tips.items.profiles.title: 智慧體彼此獨立
 redesign.catalog.tips.items.skills.text: 技能是一組說明檔，智慧體會在需要時自行載入。
 redesign.catalog.titlebar.searchTitle: 搜尋對話、檢視和動作
+redesign.catalog.titlebar.unreadSessions#*: '{0} 個未讀對話'
 redesign.catalog.updates.applyStatus.noReturn: 後端未恢復連線。更新可能未完成——請檢查執行 Hermes 的機器。
 redesign.catalog.updates.bundleOutOfSyncDesc: Hermes 執行環境已更新,但桌面應用程式本身仍是舊建置——在應用程式更新之前,新的介面功能(如智慧體模式)不會顯示。請執行下方的更新以重新建置應用程式。如果此警告仍未消除,請從最新的桌面安裝程式重新安裝。
 redesign.catalog.updates.bundleSwapPendingDesc: 更新後的應用程式已安裝完成，只需重新啟動 Hermes 即可載入新版本。對話和設定不會受到影響。
@@ -4550,6 +4643,7 @@ settings.appearance.embedsAsk: 詢問
 settings.appearance.embedsDesc: 豐富預覽會從第三方網站（YouTube、X 等）載入。詢問會在你允許前顯示佔位符；一律會自動載入；關閉則保留純連結。
 settings.appearance.embedsOff: 關閉
 settings.appearance.embedsReset: 重設 {0} 個已允許的服務
+settings.appearance.embedsReset#*: 重設 {0} 個已允許的服務
 settings.appearance.embedsTitle: 內嵌預覽
 settings.appearance.fileBrowserDesc: 開啟工作區時，在聊天旁顯示檔案瀏覽器。標題列的切換按鈕也會變更此設定。
 settings.appearance.fileBrowserTitle: 檔案瀏覽器
@@ -4573,6 +4667,7 @@ settings.appearance.pet.adoptFailed: 無法領養 {0}
 settings.appearance.pet.chooseDesc: 選擇後會自動安裝（如需）並設為目前寵物。
 settings.appearance.pet.chooseTitle: 選擇寵物
 settings.appearance.pet.count: '{0} 個寵物。'
+settings.appearance.pet.count#*: '{0} 個寵物。'
 settings.appearance.pet.countCapped: 顯示 {1} 個中的 {0} 個——輸入關鍵字以縮小範圍。
 settings.appearance.pet.delete: 刪除 {0}
 settings.appearance.pet.deleteBody: 此操作會永久刪除寵物，且無法重新安裝。
@@ -4644,6 +4739,7 @@ settings.appearance.themeSearchPlaceholder: 搜尋本機主題或 VS Code Market
 settings.appearance.themeTitle: 主題
 settings.appearance.tipsDesc: 偶爾顯示來自應用程式和 Hermes 的提示，每則提示只出現一次。開始使用滿30天後自動關閉，你可以重新開啟。
 settings.appearance.tipsReset: 再次顯示 {0} 則提示
+settings.appearance.tipsReset#*: 再次顯示 {0} 則提示
 settings.appearance.tipsTitle: 應用程式內提示
 settings.appearance.title: 外觀
 settings.appearance.toolViewDesc: 產品模式會隱藏原始工具 payload；技術模式會顯示完整輸入/輸出。
@@ -4679,7 +4775,10 @@ settings.backup.backupSaved: 已儲存。
 settings.backup.cancel: 取消
 settings.backup.collision: '{0} 上已有名為 {1} 的代理。請為這個代理選一個新名稱。'
 settings.backup.copyAgents: 將 {0} 個代理複製到 {1}
+settings.backup.copyAgents#*: 將 {0} 個代理複製到 {1}
 settings.backup.doneAgents: '{0} 個代理現已在 {1} 上，與原有的代理並列。'
+settings.backup.doneAgents#*: '{0} 個代理現已在 {1} 上，與原有的代理並列。'
+settings.backup.doneTitle: 已複製
 settings.backup.down: 離線
 settings.backup.duplicateName: 這裡的另一個代理已經使用這個名稱。
 settings.backup.invalidName: 請使用小寫字母、數字、- 和 _（不能是「default」）。
@@ -4733,6 +4832,8 @@ settings.billing.buyCredits.openPortal: 開啟入口網站
 settings.billing.buyCredits.processing: 處理中…正在確認結算
 settings.billing.buyCredits.retry: 重試
 settings.billing.buyCredits.title: 立即購買額度
+settings.billing.charge.added#*: 已加入 ${0}。
+settings.billing.charge.added#0:none: 已加入額度。
 settings.billing.charge.authenticationRequired: 銀行要求驗證（3DS）。請在入口網站完成驗證以完成本次購買。
 settings.billing.charge.checkBody: 無法檢查扣款。
 settings.billing.charge.checkTitle: 無法檢查扣款
@@ -4766,6 +4867,8 @@ settings.billing.errors.noPaymentMethod.message: 💳 尚未儲存用於終端�
 settings.billing.errors.noPaymentMethod.title: 沒有已儲存的銀行卡
 settings.billing.errors.orgAccessDenied.message: 此權杖未綁定到你可管理的組織
 settings.billing.errors.orgAccessDenied.title: 組織存取遭拒
+settings.billing.errors.rateLimited.message#*: 🟡 目前扣款請求過多（請約 {0} 分鐘後重試）。這不是付款失敗。
+settings.billing.errors.rateLimited.message#0=0: 🟡 目前扣款請求過多。這不是付款失敗。
 settings.billing.errors.rateLimited.title: 目前扣款請求過多
 settings.billing.errors.remoteSpendingReconnect: '{0} 請從「設定 → 閘道」重新連線以重新授權此裝置。'
 settings.billing.errors.remoteSpendingRevoked.messageByAdmin: 管理員已停止此終端的遠端支出。
@@ -4775,6 +4878,8 @@ settings.billing.errors.roleRequired.message: 新增資金需要組織管理員�
 settings.billing.errors.roleRequired.title: 需要管理員權限
 settings.billing.errors.sessionRevoked.message: 你的工作階段已登出。請從「設定 → 閘道」重新登入。
 settings.billing.errors.sessionRevoked.title: 工作階段已登出
+settings.billing.errors.stripeUnavailable.message#*: Stripe 遇到問題，請約 {0} 分鐘後重試
+settings.billing.errors.stripeUnavailable.message#0=0: Stripe 遇到問題，請稍後重試
 settings.billing.errors.stripeUnavailable.title: Stripe 遇到問題
 settings.billing.errors.timeout.message: 帳單請求逾時。
 settings.billing.errors.timeout.title: 帳單請求逾時
@@ -4809,6 +4914,8 @@ settings.billing.plan.checkingChange: 正在檢查此變更…
 settings.billing.plan.confirmDowngrade: 確認降級
 settings.billing.plan.current: 目前方案
 settings.billing.plan.downgrade: 降級
+settings.billing.plan.effectScheduled#*: 變更為 {0}，於 {1} 生效。現在不扣款；在此之前保留目前方案。每月額度變化：{2}。
+settings.billing.plan.effectScheduled#2:none: 變更為 {0}，於 {1} 生效。現在不扣款；在此之前保留目前方案。
 settings.billing.plan.empty: 目前沒有可切換的方案。
 settings.billing.plan.notScheduleable: 無法在此排定該變更。
 settings.billing.plan.scheduled: 已排定
@@ -5193,6 +5300,8 @@ settings.gateway.authNeedsPassword: 此閘道使用帳號和密碼。請登入�
 settings.gateway.authSignedInOauth: 此閘道使用 OAuth。您已登入，工作階段會自動重新整理。
 settings.gateway.authSignedInPassword: 此閘道使用帳號和密碼。您已登入，工作階段會自動重新整理。
 settings.gateway.authTitle: 驗證
+settings.gateway.connectedTo#*: 已連線至 {0} · Hermes {1}
+settings.gateway.connectedTo#1:none: 已連線至 {0}
 settings.gateway.diagnostics: 診斷
 settings.gateway.diagnosticsDesc: 在檔案管理員中顯示 desktop.log，閘道啟動失敗時很有用。
 settings.gateway.enterUrlFirst: 請先輸入遠端 URL。
@@ -5464,7 +5573,12 @@ settings.managedUpdates.updating: 正在更新…
 settings.mcp.allServers: 所有伺服器
 settings.mcp.authenticate: 驗證
 settings.mcp.authenticatedMessage: '{0}：{1} 個工具'
+settings.mcp.authenticatedMessage#*: '{0}：{1} 個工具'
 settings.mcp.authenticatedTitle: 已驗證
+settings.mcp.capabilitySummary#*: 已啟用 {0} 個工具、{1} 個提示、{2} 個資源
+settings.mcp.capabilitySummary#1=0: 已啟用 {0} 個工具、{2} 個資源
+settings.mcp.capabilitySummary#1=0&2=0: 已啟用 {0} 個工具
+settings.mcp.capabilitySummary#2=0: 已啟用 {0} 個工具、{1} 個提示
 settings.mcp.costTokens: 每次呼叫約 {0} token
 settings.mcp.deepLinkConfirm: 新增伺服器
 settings.mcp.deepLinkDescription: 一個連結要求將此 MCP 伺服器加入 Hermes。請檢查下方的完整設定——它來自該連結，而非 Hermes。
@@ -5551,6 +5665,8 @@ settings.model.moaOpenProviders: 開啟提供方
 settings.model.moaPreset: 預設
 settings.model.moaReferenceHint: 默認每輪僅建議一次
 settings.model.moaReferenceTitle: 參考 {0}
+settings.model.moaReferenceToggle#*: 停用參考 {1}
+settings.model.moaReferenceToggle#0:none: 啟用參考 {1}
 settings.model.moaSetDefault: 設為預設
 settings.model.moaTitle: 混合代理（Mixture of Agents）
 settings.model.model: 模型
@@ -5570,6 +5686,7 @@ settings.model.speed: 速度
 settings.model.speedStandard: 標準
 settings.model.staleAuxAfter: " 執行，而非主要模型。"
 settings.model.staleAuxBefore: "{0} 個輔助任務（{1}）仍由 "
+settings.model.staleAuxBefore#*: "{0} 個輔助任務（{1}）仍由 "
 settings.model.staleAuxDismiss: 不再顯示
 settings.model.staleAuxOtherProviders: 其他提供方
 settings.model.subagents.catalogFailed: 模型目錄無法使用。請手動輸入提供方與模型，或重試。
@@ -5796,6 +5913,7 @@ settings.pluginPages.empty: 還沒有外掛程式提供設定。
 settings.pluginPages.manage: 管理外掛程式
 settings.pluginPages.missing: 這個外掛程式沒有設定頁面，可能已停用或解除安裝。
 settings.pluginPages.pageCount: '{0} 個頁面'
+settings.pluginPages.pageCount#*: '{0} 個頁面'
 settings.plugins.failed: 失敗
 settings.plugins.installModal.advanced: 進階
 settings.plugins.installModal.install: 安裝
@@ -5810,12 +5928,21 @@ settings.plugins.installModal.legacyBackendConfirm: 此後端比本應用程式�
 settings.plugins.installModal.missingEnvAction: 設定
 settings.plugins.installModal.nextChat: 更多工具將在下一次聊天中可用
 settings.plugins.installModal.nothingToInstall: 此套件在這裡沒有可安裝的內容。
+settings.plugins.installModal.partialInstall#*: 外掛只安裝了一部分：代理部分已安裝在提交 {0}，但由於儲存庫在你審閱後有變更，桌面部分未能隨之安裝。在「進階」中開啟強制重新安裝，可用顯示的版本取代兩部分；或取消，只保留代理部分。
+settings.plugins.installModal.partialInstall#0:none: 外掛只安裝了一部分：代理部分已安裝，但由於儲存庫在你審閱後有變更，桌面部分未能隨之安裝。在「進階」中開啟強制重新安裝，可用顯示的版本取代兩部分；或取消，只保留代理部分。
 settings.plugins.installModal.repoLabel: 程式碼儲存庫
 settings.plugins.installModal.reviewRepository: 檢查儲存庫
 settings.plugins.installModal.reviewedByNous: 已由 Nous 審核。
+settings.plugins.installModal.reviewedPin#*: 已審核的固定提交 {0}
+settings.plugins.installModal.reviewedPin#0:none: 已審核的固定提交
 settings.plugins.installModal.runInBackground: 在背景執行
+settings.plugins.installModal.serverNotConnected#*: MCP 伺服器 {0} 未連線：{1}
+settings.plugins.installModal.serverNotConnected#1:none: MCP 伺服器 {0} 未連線。
+settings.plugins.installModal.sourceMoved#*: 自你審閱後儲存庫已變更。請先審閱新版本（提交 {0}）再安裝。
+settings.plugins.installModal.sourceMoved#0:none: 自你審閱後儲存庫已變更。正在讀取新版本…
 settings.plugins.installModal.title: 安裝外掛
 settings.plugins.installModal.toolsConnected: 已連線 {0} 個工具
+settings.plugins.installModal.toolsConnected#*: 已連線 {0} 個工具
 settings.plugins.installModal.unverified: 未驗證
 settings.plugins.installModal.verified: 已驗證
 settings.plugins.installModal.versionLabel: 版本
@@ -5937,6 +6064,7 @@ settings.sessions.clearDirFailed: 無法清除預設目錄
 settings.sessions.defaultDirDesc: 新工作階段預設從此資料夾開始，除非您選擇其他目錄。留空則使用您的家目錄。
 settings.sessions.defaultDirTitle: 預設專案目錄
 settings.sessions.defaultDirUpdated: 預設專案目錄已更新
+settings.sessions.defaultDirUpdated#*: 預設專案目錄已更新
 settings.sessions.defaultsTo: 預設使用 {0}。
 settings.sessions.deleteConfirm: 永久刪除「{0}」？此操作無法復原。
 settings.sessions.deleteFailed: 刪除失敗
@@ -5946,6 +6074,7 @@ settings.sessions.emptyArchivedTitle: 暫無封存
 settings.sessions.failedLoad: 無法載入已封存工作階段
 settings.sessions.loading: 正在載入已封存工作階段…
 settings.sessions.messages: '{0} 則訊息'
+settings.sessions.messages#*: '{0} 則訊息'
 settings.sessions.notSet: 未設定
 settings.sessions.restored: 已還原
 settings.sessions.unarchive: 取消封存
@@ -6020,6 +6149,7 @@ settings.toolsets.browserRealProfile.prompt.title: 讓網站保持登入狀態
 settings.toolsets.browserRealProfile.reimportSignins: 重新匯入登入資訊
 settings.toolsets.browserRealProfile.signinsFailed: 無法將登入資訊匯入應用程式內瀏覽器
 settings.toolsets.browserRealProfile.signinsImported: 已使用瀏覽器設定檔中的 {0} 個 Cookie 登入應用程式內瀏覽器。
+settings.toolsets.browserRealProfile.signinsImported#*: 已使用瀏覽器設定檔中的 {0} 個 Cookie 登入應用程式內瀏覽器。
 settings.toolsets.browserRealProfile.signinsImportedTitle: 應用程式內瀏覽器登入
 settings.toolsets.browserRealProfile.signinsRemote: 此後端在另一台機器上執行，因此不會將其瀏覽器設定檔匯入應用程式內瀏覽器。
 settings.toolsets.browserRealProfile.unavailable: 無法使用：執行 Hermes 的機器沒有將 Chrome、Edge、Brave 或 Chromium 設為預設瀏覽器，因此沒有可複製的設定檔。雲端代理永遠不會有。
@@ -6274,6 +6404,8 @@ shell.modelMenu.favorites: 我的最愛
 shell.modelMenu.followDefault: 使用設定中的預設模型
 shell.modelMenu.free: 免費
 shell.modelMenu.limited: 已限額
+shell.modelMenu.limitedTip#*: '{0} 已達到用量上限，將於 {1} 重設；現在就可以先選好之後要用的模型。'
+shell.modelMenu.limitedTip#1:none: '{0} 已達到用量上限；現在就可以先選好重設後要用的模型。'
 shell.modelMenu.limitedUntil: 限額至 {0}
 shell.modelMenu.localSetup.action: 設定
 shell.modelMenu.localSetup.text: '{0} 適合這台電腦 · 下載 {1}'
@@ -6285,17 +6417,28 @@ shell.modelMenu.noModels: 找不到模型
 shell.modelMenu.pickDeferred: '{0} 將從你的下一則訊息開始生效'
 shell.modelMenu.poolAccount: 帳戶 {0}
 shell.modelMenu.poolAccounts: '{0} 個帳戶'
+shell.modelMenu.poolAccounts#*: '{0} 個帳戶'
 shell.modelMenu.poolLimited: '{0}/{1} 個帳戶已限額'
 shell.modelMenu.poolUnavailable: 請重新登入
 shell.modelMenu.poolUnknown: 用量暫時無法取得
+shell.modelMenu.priceTitle#*: 輸入 {0}/Mtok · 輸出 {1}/Mtok · 快取讀取 {2}/Mtok
+shell.modelMenu.priceTitle#2:none: 輸入 {0}/Mtok · 輸出 {1}/Mtok
 shell.modelMenu.refreshModels: 重新整理模型
 shell.modelMenu.removeFavorite: 從我的最愛移除
 shell.modelMenu.search: 搜尋模型
 shell.modelMenu.sessionExpired: 工作階段已過期
 shell.modelMenu.sessionExpiredDetail: 你的工作階段已過期。請重新連線以繼續。
+shell.modelMenu.signInExpired#*: '{0} 登入已過期'
+shell.modelMenu.signInExpired#0:none: 登入已過期
 shell.modelMenu.usageLastKnown: 剩餘 {0}%（{1}的資料）
+shell.modelMenu.usageLeft#*: 剩餘 {0}%
+shell.modelMenu.usageLeft#0:other: 剩餘 {0}% · {1} 重設
+shell.modelMenu.usageLeft#0:other&1:none: 剩餘 {0}%
 shell.modelMenu.usageTip: '{0} 即將達到用量上限。'
 shell.modelMenu.usageUnavailable: 暫時無法取得用量
+shell.modelMenu.usageWindow#*: '{0}：剩餘 {1}%'
+shell.modelMenu.usageWindow#1:other: '{0}：剩餘 {1}%，{2} 重設'
+shell.modelMenu.usageWindow#1:other&2:none: '{0}：剩餘 {1}%'
 shell.modelOptions.daybreakFailed: Daybreak 更新失敗
 shell.modelOptions.effort: 推理強度
 shell.modelOptions.extendedContext: '{0} 上下文'
@@ -6327,6 +6470,7 @@ shell.statusbar.closeAgents: 關閉代理
 shell.statusbar.closeCommandCenter: 關閉命令中心
 shell.statusbar.commit: 提交 {0}
 shell.statusbar.commitsBehind: 落後 {1} {0} 個提交
+shell.statusbar.commitsBehind#*: 落後 {1} {0} 個提交
 shell.statusbar.compressions: 壓縮次數：{0}
 shell.statusbar.connectionCloud: '雲端: {0}'
 shell.statusbar.connectionRemote: '遠端: {0}'
@@ -6394,6 +6538,7 @@ shell.statusbar.restart: 重新啟動
 shell.statusbar.running: '{0} 個執行中'
 shell.statusbar.showTerminal: 顯示終端機
 shell.statusbar.starmap: 記憶圖譜
+shell.statusbar.subagents#*: '{0} 個子代理'
 shell.statusbar.switchModel: 切換模型
 shell.statusbar.systemResources.gpuMemory: 顯示記憶體
 shell.statusbar.systemResources.gpuUtilization: GPU 使用率
@@ -6477,6 +6622,7 @@ sidebar.loading: 載入中…
 sidebar.logs: 記錄
 sidebar.markAllRead: 全部標示為已讀
 sidebar.messageCount: '{0} 條訊息'
+sidebar.messageCount#*: '{0} 條訊息'
 sidebar.nav.artifacts: 成品
 sidebar.nav.capabilities: 技能與工具
 sidebar.nav.cron: 排程工作
@@ -6611,9 +6757,13 @@ sidebar.row.openInTerminal: 在終端機中開啟
 sidebar.row.ownedByProfile: 設定檔：{0}
 sidebar.row.pin: 釘選
 sidebar.row.popoverDelegatingAdvanced: '{0} 個子代理執行中'
+sidebar.row.popoverDelegatingAdvanced#*: '{0} 個子代理執行中'
 sidebar.row.popoverDelegatingSimple: 正在收尾 · 剩餘 {0} 個任務
+sidebar.row.popoverDelegatingSimple#*: 正在收尾 · 剩餘 {0} 個任務
 sidebar.row.popoverWorkingAdvanced: 正在撰寫回覆 · {0} 個子代理執行中
+sidebar.row.popoverWorkingAdvanced#*: 正在撰寫回覆 · {0} 個子代理執行中
 sidebar.row.popoverWorkingSimple: 正在撰寫回覆 · {0} 個任務執行中
+sidebar.row.popoverWorkingSimple#*: 正在撰寫回覆 · {0} 個任務執行中
 sidebar.row.rename: 重新命名…
 sidebar.row.renameDesc: 留空則清除。
 sidebar.row.renameFailed: 重新命名失敗
@@ -6627,10 +6777,13 @@ sidebar.row.sessionRunning: 工作階段執行中
 sidebar.row.srAllTasksDoneAdvanced: 所有子代理已完成
 sidebar.row.srAllTasksDoneSimple: 所有任務已完成
 sidebar.row.srDelegatingAdvanced: 回覆已就緒，仍有 {0} 個子代理執行中
+sidebar.row.srDelegatingAdvanced#*: 回覆已就緒，仍有 {0} 個子代理執行中
 sidebar.row.srDelegatingSimple: 回覆已就緒，仍有 {0} 個任務執行中
+sidebar.row.srDelegatingSimple#*: 回覆已就緒，仍有 {0} 個任務執行中
 sidebar.row.statusBackgroundAdvanced: 背景工作
 sidebar.row.statusBackgroundSimple: 執行中
 sidebar.row.statusDelegatingAdvanced: '{0} 個子代理'
+sidebar.row.statusDelegatingAdvanced#*: '{0} 個子代理'
 sidebar.row.statusDelegatingSimple: '{0} 個執行中'
 sidebar.row.statusNeedsInput: 需要輸入
 sidebar.row.statusNeedsYou: 需要你
@@ -6655,8 +6808,10 @@ sidebar.statusDivider.done: 已完成
 sidebar.statusDivider.working: 進行中
 sidebar.terminal: 終端機
 sidebar.toolCallCount: '{0} 次工具調用'
+sidebar.toolCallCount#*: '{0} 次工具調用'
 simplifiedAgents.agents: 智慧體
 simplifiedAgents.chatCount: '{0} 個對話'
+simplifiedAgents.chatCount#*: '{0} 個對話'
 simplifiedAgents.chatCountAtLeast: '{0}+ 個對話'
 simplifiedAgents.chats: 對話
 simplifiedAgents.clearSearchToCollapse: 清除搜尋以收合對話
@@ -6696,6 +6851,7 @@ skills.all: 全部
 skills.appliesToNewSessions: '{0} 將套用至新工作階段。'
 skills.archive: 封存
 skills.bulkNoChange: 沒有需要變更的內容。
+skills.bulkUpdated#*: 已為新工作階段更新 {0} 項。
 skills.changesApplyNewSessions: 變更將套用至新工作階段。
 skills.configureToolset: 設定 {0}
 skills.configured: 已設定
@@ -6773,6 +6929,8 @@ skills.plugins.previewScriptRevoke: 撤銷對 {0} 的存取
 skills.plugins.previewScriptRevokeUnsaved: 無法儲存此變更，因此它僅在 Hermes 重新啟動前有效。目前 {0} 在 {1} 上被封鎖。
 skills.plugins.previewScriptRevoked: '{0} 不能再於 {1} 上執行指令碼。'
 skills.plugins.restartRequired: 需要重新啟動
+skills.plugins.restartRequiredBanner#*: '{0} 個外掛需要重新啟動 Hermes 才能生效：{1}。'
+skills.plugins.restartRequiredBanner#0=1: '{1} 需要重新啟動 Hermes 才能生效。'
 skills.plugins.restartRequiredTip: 重新啟動 Hermes 後此外掛才會生效。
 skills.plugins.restartRequiredToast: '{0} 已開啟。重新啟動 Hermes 後生效。'
 skills.plugins.serverStates.connected: 已連線
@@ -6781,10 +6939,15 @@ skills.plugins.settingsForm.required: 必填
 skills.plugins.uninstall: 解除安裝
 skills.plugins.uninstallFailed: 無法解除安裝 {0}
 skills.plugins.updateAll: 全部更新
+skills.plugins.updateAllDone#*: 已更新 {0} 個，{1} 個需要審查，{2} 個失敗
+skills.plugins.updateAllDone#1=0: 已更新 {0} 個，{2} 個失敗
+skills.plugins.updateAllDone#1=0&2=0: 已更新 {0} 個
+skills.plugins.updateAllDone#2=0: 已更新 {0} 個，{1} 個需要審查
 skills.plugins.updateAllFailed: 無法更新外掛
 skills.plugins.updateAllNone: 所有外掛皆已是最新
 skills.plugins.updateAllTip: 檢查所有已安裝的外掛，並套用無需審查的更新
 skills.plugins.updatesAvailable: 有 {0} 個外掛更新可用
+skills.plugins.updatesAvailable#*: 有 {0} 個外掛更新可用
 skills.plugins.updatesSection: 更新
 skills.plugins.updatingAll: 正在更新…
 skills.plugins.useDesktopHalfInApp: 在應用程式中使用 {0}
@@ -6809,6 +6972,8 @@ skills.sortMostUsedDesc: ↓ 最常用
 skills.tabPlugins: 外掛
 skills.tabSkills: 技能
 skills.tabToolsets: 工具集
+skills.toggleToolset#*: 開啟 {0} 工具集
+skills.toggleToolset#1:none: 關閉 {0} 工具集
 skills.toolSecretsHint: 此智慧體使用的 API 金鑰、端點和供應商。供應商登入憑證可能在智慧體之間共用；使用同一 Nous 帳戶的智慧體會共用託管連接器帳戶。
 skills.toolsetDisabled: 工具集已停用
 skills.toolsetEnabled: 工具集已啟用
@@ -6873,6 +7038,7 @@ statusStack.coding.scopeBranch: 分支
 statusStack.coding.scopeLastTurn: 上一輪
 statusStack.coding.scopeUncommitted: 未提交
 statusStack.coding.sessionBranches: '{0} 個分支'
+statusStack.coding.sessionBranches#*: '{0} 個分支'
 statusStack.coding.sessionBranchesTitle: 此對話正在處理的分支
 statusStack.coding.stage: 暫存
 statusStack.coding.stageAll: 全部暫存
@@ -6922,11 +7088,14 @@ statusStack.control.dueWaitingForIdle: 已到期 — 等待會話閒置
 statusStack.control.gateAttempts: 嘗試 {0}/{1}
 statusStack.control.gateCommand: 命令
 statusStack.control.gateLastExit: '結束代碼: {0}'
+statusStack.control.gateLastExit#*: '結束代碼: {0}'
+statusStack.control.gateLastExit#0:none: 擱置中
 statusStack.control.gateTimeout: 逾時 {0} 秒
 statusStack.control.goalActions: 目標操作
 statusStack.control.goalActiveTurns: 第 {0}/{1} 輪
 statusStack.control.goalDetailsTitle: 目標詳細資訊
 statusStack.control.goalDoneTurns: 共 {0} 輪
+statusStack.control.goalDoneTurns#*: 共 {0} 輪
 statusStack.control.goalIdleDays: 已閒置 {0} 天
 statusStack.control.goalIdleHours: 已閒置 {0} 小時
 statusStack.control.goalTurn: 第 {0} 輪
@@ -6936,6 +7105,7 @@ statusStack.control.heartbeatEveryHours: 每 {0} 小時
 statusStack.control.heartbeatEveryMinutes: 每 {0} 分鐘
 statusStack.control.heartbeatEverySeconds: 每 {0} 秒
 statusStack.control.heartbeatFiredCount: 已觸發 {0} 次
+statusStack.control.heartbeatFiredCount#*: 已觸發 {0} 次
 statusStack.control.heartbeatNext: 下次 {0}
 statusStack.control.heartbeatPaused: 活動訊號已暫停
 statusStack.control.loopActions: 循環操作
@@ -6953,6 +7123,7 @@ statusStack.control.loopPaused: 循環已暫停
 statusStack.control.loopPromptLabel: 提示詞
 statusStack.control.loopRunCount: 執行 {0}/{1}
 statusStack.control.loopRuns: 執行 {0} 次
+statusStack.control.loopRuns#*: 執行 {0} 次
 statusStack.control.loopSelfPaced: 自訂步調
 statusStack.control.loopUntilLabel: 截止條件
 statusStack.control.noCriteria: 無條件
@@ -6990,7 +7161,9 @@ statusStack.running: 執行中
 statusStack.showStack: 顯示狀態面板
 statusStack.stop: 停止
 statusStack.subagent: 子代理
+statusStack.subagents#*: '{0} 個子代理'
 statusStack.tasksRunning: '{0} 個任務執行中'
+statusStack.tasksRunning#*: '{0} 個任務執行中'
 statusStack.todos: 任務 {0}/{1}
 tips.close: 不再顯示這則提示
 tips.items.artifacts.text: 所有工作階段的圖片、檔案與連結，都彙整在這裡。
@@ -7026,6 +7199,7 @@ titlebar.showRightSidebar: 顯示右側邊欄
 titlebar.showSidebar: 顯示側邊欄
 titlebar.swapSidebarSides: 交換側邊欄位置
 titlebar.unmuteHaptics: 開啟觸感回饋
+titlebar.unreadSessions#*: '{0} 個未讀工作階段'
 ui.logs.bottom: 記錄底端
 ui.logs.search: 搜尋記錄…
 ui.logs.top: 記錄頂端
@@ -7037,6 +7211,8 @@ ui.pagination.previousAria: 前往上一頁
 ui.search.clear: 清除搜尋
 ui.sidebar.description: 顯示行動裝置側邊欄。
 ui.sidebar.title: 側邊欄
+ui.sidebar.toggle#*: 顯示側邊欄
+ui.sidebar.toggle#0:none: 隱藏側邊欄
 updates.allSetTitle: 已是最新版本
 updates.appName: Hermes
 updates.applyStatus.failed: 後端更新失敗。
@@ -7120,6 +7296,7 @@ updates.maybeLater: 稍後再說
 updates.minAgo: '{0} 分鐘前'
 updates.mixedBlockerBody: Hermes 可以關閉下方列出的本機預覽。其他處理程序必須手動關閉，更新才能繼續。
 updates.moreChanges: 另有 {0} 項變更。
+updates.moreChanges#*: 另有 {0} 項變更。
 updates.never: 從未
 updates.notAvailableTitle: 更新不可用
 updates.notNow: 暫不
@@ -7147,6 +7324,7 @@ updates.unsupportedMessage: 此版本的 Hermes 無法在應用程式內自行�
 updates.updateNow: 立即更新
 updates.updatePreparingBackground: 正在背景準備更新…
 updates.updateReady: 新更新已就緒（包含 {0} 項變更）。
+updates.updateReady#*: 新更新已就緒（包含 {0} 項變更）。
 updates.updateReadyUnknown: 新更新已就緒。
 updates.updateStagedReady: 更新已就緒 — 重新啟動即可套用
 updates.version: 版本 {0}
@@ -7164,6 +7342,7 @@ updates.wait.continueInBackground: 在背景繼續
 updates.wait.forceAction: 停止活躍工作並立即更新
 updates.wait.forceConfirmAction: 停止並立即更新
 updates.wait.forceConfirmBody: 這將中斷 {0} 項執行中的工作，讓後端立即重新啟動。
+updates.wait.forceConfirmBody#*: 這將中斷 {0} 項執行中的工作，讓後端立即重新啟動。
 updates.wait.forceConfirmTitle: 停止活躍工作並立即更新？
 updates.wait.forcing: 正在停止活躍工作…
 updates.wait.keepWaiting: 繼續等待
@@ -7173,10 +7352,14 @@ updates.wait.kindRoutine: 執行中的例行工作
 updates.wait.kindSubagent: 子代理
 updates.wait.kindWork: 活躍工作
 updates.wait.openChat: 開啟對話
+updates.wait.pillHint#*: 等待中 · {0}
+updates.wait.pillHint#0=0: 等待中
 updates.wait.pillTooltip: 後端更新正在等待 {0} 項活躍工作完成 — 點擊檢視
+updates.wait.pillTooltip#*: 後端更新正在等待 {0} 項活躍工作完成 — 點擊檢視
 updates.wait.preflightBody: 進行中的工作不會被自動中斷。現在開始更新會等待這些工作完成後再重新啟動。
 updates.wait.preflightErrorHeading: 無法檢查活躍工作
 updates.wait.preflightHeading: 目前有 {0} 項活躍工作正在執行
+updates.wait.preflightHeading#*: 目前有 {0} 項活躍工作正在執行
 updates.wait.retryCheck: 重新檢查
 updates.wait.updateWhenIdle: 閒置時更新
 updates.wait.waitingBody: 進行中的工作不會被中斷。這些工作完成後，更新會自動繼續。
@@ -7235,6 +7418,7 @@ zones.showStripTab: 顯示 {0}
 zones.showTabStrip: 顯示分頁
 zones.tabActions: '{0} 的動作'
 zones.tabCount: '{0} 個分頁'
+zones.tabCount#*: '{0} 個分頁'
 zones.templateColumns: 欄
 zones.templateGrid: 網格
 zones.templatePriority: 優先

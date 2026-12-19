@@ -48,6 +48,7 @@ assistant.thread.errorRetry: Bain triail eile as
 assistant.thread.errorRetryScheduledCancel: Cealaigh
 assistant.thread.errorSwitchProvider: Athraigh soláthraí
 assistant.thread.refresh: Athnuaigh
+assistant.thread.replyTargetAgent: Hermes
 assistant.thread.thinking: Ag smaoineamh
 assistant.thread.thought: Smaoinigh
 assistant.tool.actions.reading: ag léamh
@@ -599,6 +600,7 @@ settings.appearance.redesign.toolViewTitle: Glaonna uirlise
 settings.appearance.themeTitle: Téama
 settings.appearance.translucencyModeClear: Glan
 settings.backup.cancel: Cealaigh
+settings.backup.doneTitle: Cóipeáilte
 settings.backup.replaces.0: Cuimhne
 settings.backup.replaces.2: Scileanna
 settings.backup.retry: Bain triail eile as
@@ -823,6 +825,7 @@ sidebar.projects.menu: Gníomhartha
 sidebar.projects.menuDelete: Scrios
 sidebar.projects.removeFolder: Bain
 sidebar.projects.removeFromSidebar: Folaigh ón mbarra taoibh
+sidebar.projects.shareAgentsSave: Sábháil
 sidebar.row.archive: Cartlannaigh
 sidebar.row.deleteTitle: Scrios an seisiún?
 sidebar.row.deleted: Seisiún scriosta

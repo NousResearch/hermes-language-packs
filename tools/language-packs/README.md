@@ -45,7 +45,20 @@ cd <pack>/tools/language-packs && python scripts/regenerate_desktop.py --core ..
 
 Use a fresh export directory and the same clean Desktop revision for both steps. Only missing keys with a known English source and valid formatting are imported. Existing translations stay; remaining gaps can reuse translations of identical English. `.source-sha` does not move.
 
-A Desktop function is exported only as a pure `{0}`/`{1}` template. The exporter counts the rest by reason: `plural` (plural forms, conditionals), `typed` (needs its own argument type, such as `.toLowerCase()` or a lookup by id) and `structured` (returns an object or list, named on stderr). Copy that wraps a styled element in words is a plain slot string in Desktop, such as `sidebar.projects.branchOffBase: "branch off {0}"`, and is exported like any other string.
+A Desktop function that is a pure `{0}`/`{1}` template is exported as one. A function whose wording depends on its arguments (plural forms, an optional part) is exported as **cases**, `<key>#<case>` lines that Desktop's `messageFromCases` picks from at runtime:
+
+```yaml
+cron.count#0:one: "{0} Auftrag"
+cron.count#*: "{0} Aufträge"
+assistant.thread.errorSwitchToModel#1:none: "Zu {0} wechseln"
+assistant.thread.errorSwitchToModel#*: "Zu {0} wechseln ({1})"
+```
+
+A case is `*` or conditions joined by `&`: `i=n` (argument `i` is that number), `i:<category>` (a CLDR plural category of the language: `zero one two few many other`) or `i:none` (empty, missing or false). The case with the most conditions that hold wins, exact numbers first. A Hermes without case support ignores the lines and keeps the English of that function, which is why the exporter never writes such a function as a plain `<key>` string.
+
+`scripts/desktop_cases.mts` derives the cases from the former TypeScript function: the parameter types (read from `Translations` with the TypeScript checker) give every argument probe values, and a function is exported only when the core's own runtime renders every probe call exactly as the former function does. Before writing, the exporter registers each exported pack with Desktop's registry and compares both shells with the former language; an exported line that renders differently fails the run. Fractional numbers are not probed (call sites pass counts); `fractionalDiffers` counts functions where they would differ. What cannot be expressed stays English and is listed in `<dir>/unsupported.json` by reason: `typed` (an argument the copy transforms, such as `.toLowerCase()`, or a list), `condition` (number formatting such as `toLocaleString`, or a condition on no small set of numbers) and `structured` (returns an object or list, named on stderr). Copy that wraps a styled element in words is a plain slot string in Desktop, such as `sidebar.projects.branchOffBase: "branch off {0}"`, and is exported like any other string.
+
+`regenerate_desktop.py` adds a function's cases as a whole set or not at all, and never where the pack already words that function differently (its own cases, or a `<key>` template other than the exported `*`). The sync never translates cases. It keeps them while the English of their function renders the same (`extract_english.py` fingerprints each such function under `desktop_cases`) and removes them when it changes, unless a person marked them (`mark_human.py ... desktop:cron.count#0:one`). Removed cases are listed in the run summary by function. A sync whose English extraction returns no function fingerprints stops instead of judging any case line, so a broken extraction cannot drop them all.
 
 The sync reads the copy modules' English with `bun` from a `git archive` and no `node_modules`. Every third-party import is replaced by an inert stub. A copy module that needs a real package at import time fails the extraction, and the sync stops.
 
@@ -70,7 +83,7 @@ python -m pytest tests -q
 `scripts/seed.py` is the one-time import of a hermes-agent commit's bundled translations (already done).
 Needs `bun` (the TUI's English is TypeScript) and `pyyaml`.
 
-The default batch is capped at 8 model candidates per language; changed strings take precedence over backfill. Deferred strings remain in English. Use `--langs de ja` only with `--dry-run` so a partial sync cannot advance the shared checkpoint. Remove `--dry-run` only with a dedicated model key. Desktop plural/conditional wording, dashboard functions and arrays are not machine translated. Existing data outside the supported templates is retained. The pin step waits for the initial catalog entry and never merges a PR.
+The default batch is capped at 8 model candidates per language; changed strings take precedence over backfill. Deferred strings remain in English. Use `--langs de ja` only with `--dry-run` so a partial sync cannot advance the shared checkpoint. Remove `--dry-run` only with a dedicated model key. Desktop cases (plural/conditional wording), dashboard functions and arrays are not machine translated. Existing data outside the supported templates is retained. The pin step waits for the initial catalog entry and never merges a PR.
 
 ## Model choice
 
