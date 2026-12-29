@@ -18,7 +18,7 @@ Publishing translations here and approving a new bundled snapshot in the Hermes 
 
 ## Contributing translations
 
-The 16 language IDs are `af`, `ar`, `de`, `es`, `fr`, `ga`, `hu`, `it`, `ja`, `ko`, `pt`, `ru`, `tr`, `uk`, `zh`, and `zh-hant`. Desktop coverage is partial, especially for `af`, `ga`, `hu`, `it`, `ko`, `pt`, `tr`, and `uk`.
+The 17 language IDs are `af`, `ar`, `de`, `es`, `fr`, `ga`, `hu`, `it`, `ja`, `ko`, `pt`, `pt-br`, `ru`, `tr`, `uk`, `zh`, and `zh-hant`. `pt-br` is Brazilian Portuguese, separate from the older `pt` catalogs. Desktop coverage is partial, especially for `af`, `ga`, `hu`, `it`, `ko`, `pt`, `tr`, and `uk`.
 
 | Surface | Catalog |
 | --- | --- |
