@@ -18,6 +18,7 @@ languages:
   es: {name: Spanish}
   it: {name: Italian}
   pt: {name: Portuguese}
+  pt-br: {name: Brazilian Portuguese}
   ru: {name: Russian}
   uk: {name: Ukrainian}
   tr: {name: Turkish}
