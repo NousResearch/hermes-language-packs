@@ -1,0 +1,73 @@
+tone: >-
+  Use polite formal "Ви" (lowercase "ви" mid-sentence), matching the existing Ukrainian CLI/TUI/Web catalogs; never "ти".
+  Use concise, idiomatic Ukrainian UI phrasing with natural infinitive or imperative verbs on buttons and actions
+  ("Зберегти", "Скасувати", "Запустити", "Видалити", "Закрити", "Скопіювати", "Повторити", "Скинути").
+  Avoid Russianisms, surzhyk, and literal calques (e.g., use "налаштування" not "настройки", "помилка" not "ошибка",
+  "вільно" for free disk space not "безкоштовний", "працює"/"виконується" not "запущено" where unnatural,
+  "сеанс" consistently instead of mixing "сеанс" and "сесія", "дозволи"/"погодження" for approvals).
+  Use Ukrainian typographic punctuation: guillemets «» for quoted UI labels, em-dash —, proper apostrophe ',
+  and ellipsis … where the English uses them.
+  For plural/conditional Desktop case lines, follow CLDR Ukrainian plural rules:
+  i:one (1, 21, 31…), i:few (2–4, 22–24…), and * (0, 5–20, 25–30… / many & other),
+  agreeing grammatical case with the surrounding phrase (e.g., "1 хвилину тому", "2 хвилини тому", "5 хвилин тому").
+terms:
+  session: сеанс
+  chat: чат
+  agent: агент
+  subagent: субагент
+  gateway: шлюз
+  machine: комп'ютер
+  profile: профіль
+  skill: навичка
+  tool: інструмент
+  plugin: плагін
+  routine: автоматизація
+  cron: cron
+  cron job: завдання cron
+  artifact: артефакт
+  library: бібліотека
+  workspace: робоча область
+  worktree: робоче дерево
+  branch: гілка
+  approval: підтвердження
+  settings: налаштування
+  provider: провайдер
+  model: модель
+  prompt: промпт
+  system prompt: системний промпт
+  memory: пам'ять
+  checkpoint: контрольна точка
+  background task: фонове завдання
+  sandbox: пісочниця
+  webhook: вебхук
+  keybind: сполучення клавіш
+  shortcut: сполучення клавіш
+  connector: конектор
+  connection: підключення
+  sidebar: бічна панель
+  command palette: палітра команд
+  token: токен
+  context window: контекстне вікно
+  retry: повторити
+  cancel: скасувати
+  save: зберегти
+  delete: видалити
+  remove: прибрати
+  archive: архівувати
+  default: за замовчуванням
+  enabled: увімкнено
+  disabled: вимкнено
+  free disk space: вільно
+  free tier: безкоштовний тариф
+  run tree: дерево запусків
+  thread: гілка розмови
+  message: повідомлення
+  log: журнал
+  error: помилка
+  warning: попередження
+  update: оновлення
+  notification: сповіщення
+  inbox: вхідні
+  backup: резервна копія
+  restore: відновити
+  preview: попередній перегляд

@@ -30,16 +30,30 @@ approval:
   prompt_long: "      Вибір [o/s/a/D]: "
   prompt_short: "      Вибір [o/s/D]: "
   prompt_smart_deny: "      Вибір [o/D]: "
+  schedule_edit_header: ⏰  Змінити це завдання? {description}
+  schedule_header: ⏰  Запланувати це завдання? {description}
   smart_deny_deny_inputs: d,deny,в,відхилити
   smart_deny_once_inputs: o,once,р,раз
+  spend_header: 💳  Запустити це платне відео? {description}
   summary:
     blocked: У сеансі без нагляду запуск {noun} не дозволено — нічого не виконано.
     cancelled: Запит на схвалення було відкликано або він не дійшов до вас — запуск {noun} не відбувся.
     default: Запуск {noun} не відбувся.
     denied: Ви відхилили запуск {noun} — нічого не виконано.
     notify_failed: Не вдалося доставити запит на схвалення — запуск {noun} не відбувся.
+    preapproved: У цьому чаті виконуються лише заздалегідь погоджені дії — {noun} пропущено.
     timeout: Немає відповіді протягом {window} — запуск {noun} не відбувся.
   timeout: "      ⏱ Немає відповіді протягом {waited} — команду не виконано. Попросіть знову, щоб повторити, або збільште ліміт: hermes config set approvals.timeout {suggested}"
+  why:
+    chained: 'Збережене правило цього профілю `{rule}` не може збігатися з цією командою: збережені правила для команд ніколи не застосовуються до команд, з''єднаних операторами оболонки.'
+    manual: Запитано, оскільки для підтверджень установлено режим «Вручну» і жодне збережене підтвердження для цього чату чи профілю не охоплює цю дію. Підтвердження на сеанс діє лише в тому чаті, де його надано.
+    near_rule: Збережене правило цього профілю `{rule}` не збігається саме з цією командою.
+    one_run: Запитано, оскільки команди цього типу підтверджуються по одному запуску, тому збережені підтвердження ніколи на них не поширюються.
+    partial: Збережене підтвердження вже охоплює {covered}, але не {pending}.
+    scope_permanent: Постійне підтвердження, цей профіль
+    scope_session: підтвердження на сеанс, лише цей чат
+    smart_denied: Запитано, оскільки розумна перевірка визнала цю дію ризикованою, тому запропоновано лише одноразову відповідь.
+    smart_escalated: Запитано, оскільки розумна перевірка не змогла схвалити це самостійно і жодне збережене підтвердження для цього чату чи профілю не охоплює цю дію. Підтвердження на сеанс діє лише в тому чаті, де його надано.
   window:
     hour_one: '{count} година'
     hour_other: '{count} годин'
@@ -50,11 +64,24 @@ approval:
 cli:
   approval:
     bell_context: схвалення
+    jobs_none_kept: 'Жодного завдання не залишено: підтвердження зараз відхилить їх усі.'
+    jobs_toggle_hint: Натисніть 1–{last}, щоб залишити або прибрати завдання, а потім зробіть вибір.
     label: Схвалення
     outcome_always: додано до списку дозволених
     outcome_deny: відхилено
     outcome_once: дозволено один раз
     outcome_session: дозволено для сеансу
+    schedule_edit_outcome_deny: відхилено — завдання не змінено
+    schedule_edit_timeout: ⏱ Час очікування вичерпано — завдання не змінено.
+    schedule_label: Розклад
+    schedule_outcome_deny: відхилено — завдання не створено
+    schedule_outcome_deny_batch: відхилено — завдання не створено
+    schedule_timeout: ⏱ Час очікування вичерпано — завдання не створено.
+    schedule_timeout_batch: ⏱ Час очікування вичерпано — завдання не створено.
+    schedule_truncated_enlarge: … (збільште висоту термінала, щоб побачити завдання повністю)
+    spend_label: Платне відео
+    spend_outcome_deny: відхилено — відео не запущено
+    spend_timeout: ⏱ Час очікування вичерпано — відео не запущено.
     timed_out_no_response: час вийшов (без відповіді)
     timeout_denying: ⏱ Час вийшов — команду відхилено
   backtrack:
@@ -456,6 +483,7 @@ cli:
         /cron remove <job_id>'
       pause_failed: '(x_x) Не вдалося призупинити завдання: {error}'
       paused: '(^_^)b Завдання призупинено: {name} ({job_id})'
+      paused_tag: призупинено
       prompt: 'Запит: {prompt}'
       remove_failed: '(x_x) Не вдалося видалити завдання: {error}'
       removed: '(^_^)b Завдання видалено: {name} ({job_id})'
@@ -546,6 +574,7 @@ cli:
       usage_detail_1: Передає поточний сеанс у домашній канал цієї платформи.
       usage_detail_2: Сеанс CLI на цьому завершується; пізніше відновіть його через /resume.
       waiting: Очікування, поки шлюз її підхопить...
+      waiting_login: Очікування входу в {platform}…
     hatch:
       base_failed: '(x_x) Не вдалося згенерувати базовий вигляд: {error}'
       default_name: Улюбленець
@@ -566,6 +595,7 @@ cli:
       usage: 'Використання: /image <path>  напр. /image {example}'
     import:
       imported: ✓ Профіль '{name}' імпортовано до {path}
+      left_out: 'Не скопійовано зі спільного config.yaml (укажіть їх самостійно, якщо потрібно): {settings}'
       usage: 'Використання: /backup import <archive.tar.gz> [--name <name>]'
       use_it: 'Використання: hermes -p {name}'
       wrapper_created: 'Обгортку створено: {path}'
@@ -956,6 +986,15 @@ cli:
     paused_interrupted: ⏸ Цикл призупинено — хід пробудження було перервано. Використайте /loop resume, щоб продовжити, або /loop stop, щоб завершити.
     remaining: '↻ Цикл: {label}.'
     wakeup_firing: ↻ Спрацьовує пробудження /loop №{tick}…
+  mcp_sign_in:
+    all_still_in_use: 'Досі використовується попередній вхід: {names}.'
+    cancelled: вхід скасовано
+    how_to_sign_out: Щоб вийти, виконайте `{command}`.
+    question: Продовжувати використовувати попередній вхід до {name}?
+    sign_out_failed: 'Не вдалося вийти з {name}: {error}'
+    signed_out: Виконано вихід із {name}.
+    still_in_use: Ваш попередній вхід до {name} досі використовується.
+    still_saved: Ваш попередній вхід до {name} досі збережено.
   mcp_watch:
     cache_note: '⚠️  Примітка: /reload mcp перебудовує набір інструментів та інвалідує кеш промптів провайдера (наступне повідомлення повторно надішле всі вхідні токени).'
     changed_reload_skipped: 🔄 Конфігурацію MCP-серверів змінено — перезавантаження пропущено (автоперезавантаження вимкнено).
@@ -1123,7 +1162,7 @@ cli:
     event_model_changed: модель змінено
     event_process_finished: фоновий процес завершено
     event_resumed_interrupted: перерваний хід відновлено
-    kanban_owned: ⛔ Сесія {session_id} — це стенограма Kanban-воркера. Її відновлення тут створило б пишучого, якого Kanban-дошка не може спостерігати чи контролювати — замість цього повторіть спробу або розблокуйте картку на дошці, щоб dispatcher володів наступним запуском.
+    kanban_owned: ⛔ Сеанс {session_id} — це стенограма Kanban-воркера. Його відновлення тут створило б процес запису, який Kanban-дошка не може відстежувати чи контролювати — натомість повторіть спробу або розблокуйте картку на дошці, щоб наступним запуском керував диспетчер.
     label_assistant: '◆ {agent_name}:'
     label_you: '● Ви:'
     panel_title: Попередня розмова
@@ -1152,7 +1191,7 @@ cli:
   session:
     column_id: ID
     column_last_active: Остання активність
-    column_preview: Уривок
+    column_preview: Попередній перегляд
     column_title: Назва
     compress_busy: Стиснення контексту...
     compress_failed: '❌ Стиснення не вдалося: {error}'
@@ -1206,6 +1245,7 @@ cli:
     retrying: '(^_^)b Повторюю: "{preview}"'
     save_dir_failed: '(x_x) Не вдалося створити каталог для збереження {path}: {error}'
     save_failed: '(x_x) Не вдалося зберегти: {error}'
+    save_kept_existing: '{name} уже існує, тому залишено без змін (додайте `overwrite`, щоб замінити).'
     save_nothing: (;_;) Немає розмови для збереження.
     save_ok: '(^_^)v Розмову збережено в: {path} ({label})'
     save_resume_hint: 'Відновити активний сеанс: hermes --resume {session_id}'
@@ -1344,6 +1384,7 @@ cli:
     no_agent_queued: 'Агент не запущений; поставлено в чергу як наступний хід: {preview}'
     queued: '⏩ Скерування в черзі — надійде після наступного виклику інструмента: {preview}'
     rejected_empty: Скерування відхилено (порожній вміст).
+    unconfirmed: Не вдалося підтвердити доставку виправлення; повторно не надіслано, щоб уникнути дублювання. Натисніть стрілку вгору, щоб повернути текст, якщо потрібно.
     usage: 'Використання: /steer <prompt>'
   stream:
     aggregating: ◆ зведення
@@ -1545,12 +1586,21 @@ cli:
     activated_skills_label: 'Активовані навички:'
     approval_always: Додати до постійного списку дозволених
     approval_choose_full: … (виберіть {label})
-    approval_command_truncated: '… (команду скорочено — повний текст: /logs або /debug)'
+    approval_command_truncated: … (команду скорочено — повний текст наведено вище)
     approval_deny: Відхилити
+    approval_description_printed_above: … (опис скорочено — повний текст наведено вище)
     approval_description_truncated: … (опис скорочено)
     approval_once: Дозволити один раз
+    approval_schedule_always: Завжди дозволяти нові завдання
+    approval_schedule_once: Дозволити
+    approval_schedule_session: Дозволити для цього чату
+    approval_schedule_truncated: … (повний опис завдання наведено вище)
     approval_session: Дозволити для цього сеансу
     approval_title: ⚠️  Небезпечна команда
+    approval_title_schedule: ⏰  Запланувати це завдання?
+    approval_title_schedule_batch: ⏰  Запланувати ці завдання?
+    approval_title_schedule_edit: ⏰  Змінити це завдання?
+    approval_title_spend: 💳  Запустити це платне відео?
     approval_view: Показати команду повністю
     auto_attached_audio: '📎 Аудіо додано автоматично: {name} ({duration})'
     auto_attached_image: '📎 Автоматично прикріплено зображення: {name}'
@@ -1641,6 +1691,7 @@ cli:
     steered: '⏩ Скеровано: ''{preview}'''
     sudo_body: Введіть пароль нижче (приховано) або натисніть Enter, щоб пропустити
     sudo_title: 🔐 Потрібен пароль sudo
+    suspend_no_job_control: 'Ctrl+Z не може призупинити {agent_name} тут: запуск відбувся без оболонки з керуванням завданнями (tmux new-session, ssh -t), тож повернути процес командою `fg` неможливо. Запускайте з командного рядка оболонки, щоб користуватися Ctrl+Z.'
     suspend_unsupported: Призупинення (Ctrl+Z) не підтримується у Windows.
     suspended: '{agent_name} призупинено. Виконайте `fg`, щоб повернути {agent_name}.'
     vault_code_body: '{site} запитує одноразовий код (SMS, електронна пошта або застосунок-автентифікатор).
@@ -1928,6 +1979,11 @@ display:
     bounded: ітерація {n}/{max}
     unbounded: ітерація {n}
   notice:
+    jobs_left_out: 'Пропущено: {names}'
+    jobs_none_saved: 'Нічого не збережено: {names}'
+    jobs_not_saved: 'Не вдалося зберегти (перший запуск уже минув або запит відхилено): {names}'
+    jobs_saved: 'Збережено: {names}'
+    jobs_unregistered: 'Збережено, але планувальник іще не прийняв (призупиніть і відновіть, щоб повторити спробу): {names}'
     uncompressed_context_overflow: '⚠️ Контекст сеансу (~{tokens} токенів) перевищує контекстне вікно моделі (~{context_length} токенів), а стискання вимкнено (compression.enabled: false). Скористайтеся /compact, щоб стиснути історію, або увімкніть стискання в config.yaml.'
   preview:
     delegate_parallel_tasks: '{count} паралельних завдань'
@@ -2015,10 +2071,6 @@ explainer:
     rebuilt_restart_limit_exceeded: кожен провайдер у ланцюжку резервування раз за разом перемикався далі, тому хід зупинено замість нескінченних повторів. Надішліть `continue` або змініть провайдера.
     redirect_restart_limit_exceeded: запит скасовувався новим виправленням на кожній спробі, тому хід зупинено замість нескінченних повторів. Ваше останнє виправлення поставлено в чергу як наступне повідомлення.
     repeated_outer_errors: хід раз за разом завершувався повторюваними помилками і був зупинений завчасно замість нескінченних повторів. Перегляньте помилки вище, а потім надішліть `continue`, щоб повторити.
-  file_mutation:
-    entry: "  • `{path}` — [{tool}] {preview}"
-    failed: не вдалося
-    header: '⚠️ Перевірка змін файлів: {count} правок файлів НЕ ВДАЛОСЯ застосувати в цьому ході, попри будь-які формулювання вище, які можуть свідчити про інше. Виконайте `git status` або `read_file`, щоб перевірити, що насправді збереглося.'
   no_reply_prefix: "⚠️ Немає відповіді: "
   persistence:
     compression: хід зупинено, бо інший процес стискав цей сеанс. Ваше повідомлення вже має бути збережене — надішліть його ще раз після завершення стиснення.
@@ -2061,11 +2113,18 @@ gateway:
   approve:
     always_plural: ✅ Команди схвалено (шаблон схвалено назавжди) ({count} команд). Агент відновлює роботу…
     always_singular: ✅ Команду схвалено (шаблон схвалено назавжди). Агент відновлює роботу…
+    choose_card: 'Очікують одночасно підтвердження команди та пропозиція завдань, тому нічого не схвалено. Уточніть вибір: /approve command (або кнопки на картці команди) — для команди, /approve jobs або /approve jobs 1,3 — для завдань. /deny і далі відхиляє команду.'
+    choose_command: Нічого не схвалено, бо незрозуміло, який саме запит ви маєте на увазі. Скористайтеся його кнопками, якщо вони є, надішліть `{approve} {number}` із номером із цього списку або `{approve} all` для всіх одразу. `{deny}` і далі відхиляє найдавніший.
+    job_allowed: ✅ Дозволено. Агент відновлює роботу…
+    kept_jobs: 'Залишено всі завдання ({count}): {names}.'
+    kept_some_jobs: 'Залишено {kept} із {total} завдань: {names}.'
     no_pending: Немає команди на схвалення.
+    no_such_jobs: На цій картці немає завдання {numbers}; відповідь не надано.
     once_plural: ✅ Команди схвалено ({count} команд). Агент відновлює роботу…
     once_singular: ✅ Команду схвалено. Агент відновлює роботу…
     session_plural: ✅ Команди схвалено (шаблон схвалено для цього сеансу) ({count} команд). Агент відновлює роботу…
     session_singular: ✅ Команду схвалено (шаблон схвалено для цього сеансу). Агент відновлює роботу…
+    suggestion_waiting: 'Пропозиція завдань іще очікує: /approve jobs (або /approve jobs 1,3) зберігає завдання, /deny jobs відхиляє її.'
   background:
     complete_header: "✅ Фонове завдання виконано\nЗапит: «{preview}»\n\n"
     exit_code: код виходу {code}
@@ -2114,6 +2173,7 @@ gateway:
 
 
       Запускає запит в окремому сеансі. Можна продовжити спілкування — результат з''явиться тут після завершення.'
+    voice_prompt: 🎙️ голосове повідомлення
   blueprint:
     failed: 'Команда cron-шаблону не вдалася: {error}'
   branch:
@@ -2202,6 +2262,7 @@ gateway:
     behavior_steer_long: Повідомлення скеровуватимуться в поточний запуск (після наступного виклику інструмента).
     behavior_steer_short: скеровує в поточний запуск (після наступного виклику інструмента)
     compressing_head: ⏳ Стискаю контекст
+    compressing_history: ⏳ Історія розмови ще стискається. Це повідомлення не оброблено. Будь ласка, надішліть його повторно за мить.
     demoted_tail: " — ваше повідомлення в черзі й буде оброблене після завершення (щоб скасувати все, скористайтеся /stop)."
     drain_queued: ⏳ Шлюз {action} — повідомлення поставлено в чергу на перший хід після його повернення.
     drain_rejected: ⏳ Шлюз {action} і зараз не приймає ще один хід.
@@ -2219,6 +2280,7 @@ gateway:
     reject_loop: Агент працює — під час виконання використовуйте /loop status / pause / stop, або виконайте /stop, перш ніж задавати новий цикл.
     reject_moa: Агент працює — зачекайте або спочатку виконайте /stop, а потім запускайте /moa.
     reject_model: Агент працює — зачекайте або спочатку виконайте /stop, а потім змінюйте модель.
+    result_late: ⏳ Фоновий результат іще не надійшов. Ваше повідомлення виконується зараз.
     running_tool: 'виконується: {tool}'
     save_failed: Не вдалося зберегти режим введення під час зайнятості в конфігурацію. Режим не змінено.
     set: 'Режим введення під час зайнятості: **`{mode}`** (збережено).
@@ -2236,6 +2298,8 @@ gateway:
     steered_subagents_head: ⏩ Скеровано в поточний запуск і його активних субагентів
     steered_subagents_tail: . Ваше повідомлення надійде після їхнього наступного виклику інструмента.
     steered_tail: . Ваше повідомлення надійде після наступного виклику інструмента.
+    still_starting: ⏳ Hermes іще запускається. Ваше повідомлення очікує й виконається автоматично, щойно це стане можливо.
+    still_starting_retry: Hermes іще запускається. Спробуйте ще раз за мить.
     subagent_working_head: ⏳ Субагент працює
     unknown_mode: Невідомий режим `{arg}`. Використовуйте `/busy queue`, `/busy steer` або `/busy interrupt`.
   clarify:
@@ -2311,6 +2375,32 @@ gateway:
     cache_expired: 'Кеш промпту: сплив {ago} тому ({ttl}, {confidence}); наступне повідомлення заново обробить увесь промпт.'
     cache_learned: 'Вивчено: {rule}.'
     cache_maybe_warm: 'Кеш промпту: може бути ще активним до {until} (щонайбільше {remaining}; {ttl}, {confidence}).'
+    cache_miss_cause:
+      compaction: ущільнення
+      effort_changed: змінено рівень міркування
+      expired: термін дії кешу минув
+      history_changed: змінено попередні повідомлення
+      new_session: новий сеанс
+      route_change: перемикання моделі або маршруту
+      scope_changed: змінено область дії кешу
+      system_changed: змінено системний промпт
+      thinking_changed: змінено режим мислення
+      tools_changed: змінено список інструментів
+      unexplained: на боці Hermes змін не виявлено
+      upstream_changed: запит обробив інший upstream-сервер
+    cache_miss_children: 'Промахи кешу субагентів: очікуваних — {expected}, неочікуваних — {surprises}.'
+    cache_miss_confidence:
+      expected: очікувано
+      likely: імовірно
+      possible: можливо
+      unknown: причина невідома
+    cache_miss_counts: 'Промахи кешу: очікуваних — {expected}, неочікуваних — {surprises} (записано токенів за даними провайдера: {written}; повторно закешовано орієнтовно: ~{recached}).'
+    cache_miss_counts_writes_not_reported: 'Промахи кешу: очікуваних — {expected}, неочікуваних — {surprises} (без даних про запис; повторно закешовано орієнтовно: ~{recached}).'
+    cache_miss_counts_writes_unknown: 'Промахи кешу: очікуваних — {expected}, неочікуваних — {surprises} (записано токенів за даними провайдера: {written}; без даних про запис: {unknown}; повторно закешовано орієнтовно: ~{recached}).'
+    cache_miss_last: 'Останній промах кешу о {at}: {cause} ({confidence}).'
+    cache_miss_none: Промахів кешу ще не було.
+    cache_miss_reply_unreported: В останній відповіді немає даних про читання з кешу.
+    cache_miss_unreported: 'Промахи кешу: невідомо (цей провайдер не повідомляє про читання з кешу).'
     cache_tier_pending: 'Рівень: 5m, доки 5-хвилинний кеш уперше не спливе, потім 1h.'
     cache_unknown_moved: 'Кеш промпту: невідомо (маршрут, сесія або контекст змінилися після останнього кешованого запиту).'
     cache_unknown_route: 'Кеш промпту: невідомо (цей провайдер не публікує термін зберігання кешу).'
@@ -2380,6 +2470,8 @@ gateway:
     denied_reason_plural: '❌ Команди відхилено ({count} команд). Причину передано агентові: "{reason}"'
     denied_reason_singular: '❌ Команду відхилено. Причину передано агентові: "{reason}"'
     denied_singular: ❌ Команду відхилено.
+    job_declined: '❌ Відхилено: нічого не збережено.'
+    job_declined_reason: '❌ Відхилено: нічого не збережено. Причину передано агенту: «{reason}»'
     no_pending: Немає команди для відхилення.
     stale: ❌ Команду відхилено (схвалення застаріло).
   diff:
@@ -2387,7 +2479,7 @@ gateway:
     failed: '{error}'
     more_untracked: "\n... і ще {count}"
     no_changes: Змін немає.
-    not_enabled: "Контрольні точки не ввімкнено, тому базової лінії сесії немає.\nУвімкніть у config.yaml:\n```\ncheckpoints:\n  enabled: true\n```\nЗвичайний /diff все одно працює — він використовує git напряму."
+    not_enabled: "Контрольні точки не ввімкнено, тому базового стану сесії немає.\nУвімкніть у config.yaml:\n```\ncheckpoints:\n  enabled: true\n```\nЗвичайний /diff все одно працює — він використовує git напряму."
     truncated_note: "\n... (скорочено — всього {lines} рядків; використайте /diff --stat для зведення)"
     untracked_label: '**Невідстежувані:**'
   discard:
@@ -2400,7 +2492,9 @@ gateway:
     connection_interrupted: ⚠️ З'єднання із сервісом AI-моделі обірвалося посеред запиту — зазвичай це тимчасово. Скористайтеся /retry, щоб повторити; якщо повторюється, виконайте `hermes doctor` на хості.
     connection_unknown: ⚠️ Hermes не зміг з'єднатися із сервісом AI-моделі (SDK не надав подробиць). Скористайтеся /retry, щоб повторити; якщо проблема не зникає, виконайте `hermes doctor` на хості.
     context_overflow: ⚠️ Ця розмова стала надто довгою, щоб я міг прочитати її цілком. Скористайтеся /compress, щоб скоротити історію, або /new, щоб почати нову розмову.
+    cron_session_continued: ↪️ Продовження в новому чаті з перенесеним результатом цього завдання — ваше повідомлення виконується там.
     cron_session_read_only: ⚠️ Цей чат належить до запланованого завдання й виконує лише його, тому ваше повідомлення не було виконано. Почніть новий чат, щоб надіслати його.
+    empty_response_final: Модель {model} не надала остаточної відповіді навіть після повторних спроб. Надішліть `continue`, щоб спробувати ще раз, або змініть модель командою /model.
     empty_response_model_label: Модель
     generic_failed: ⚠️ Щось пішло не так, і я не зміг завершити цю відповідь. Скористайтеся /retry, щоб повторити, або /new, щоб почати нову розмову. Технічні подробиці — в журналі шлюзу (`hermes logs`).
     generic_failed_with_hint: '⚠️ Щось пішло не так, і я не зміг завершити цю відповідь.{hint}
@@ -2421,6 +2515,7 @@ gateway:
     previous_turn_cleanup: ⚠️ Ваше повідомлення не оброблено (попередній хід ще завершувався). Надішліть його ще раз.
     processing_incomplete: обробку не завершено
     provider_kept_failing: ⚠️ Сервіс AI-моделі раз за разом повертав помилку. Скористайтеся /retry, щоб повторити, або /model, щоб змінити модель. Подробиці — в журналі шлюзу (`hermes logs`).
+    public_run_failed: ⚠️ Це автоматизоване виконання перервалося через помилку. Власник цього бота може знайти причину в журналі шлюзу.
     rate_limited: ⏱️ Сервіс AI-моделі обмежує частоту запитів. Зачекайте трохи, а потім скористайтеся /retry.
     session_storage_unavailable: ⚠️ Сховище сеансів було тимчасово недоступне, тому цей хід зупинено, щоб захистити історію розмови. Ваше повідомлення вже мало б зберегтися — надішліть його ще раз за хвилину.
     session_storage_unavailable_disk: ⚠️ Сховище сеансів було тимчасово недоступне, тому цей хід зупинено, щоб захистити історію розмови. Перевірте вільне місце на диску, а потім надішліть повідомлення ще раз.
@@ -2435,14 +2530,48 @@ gateway:
     action_deny: Відхилити
     action_once: Дозволити один раз
     action_session: Дозволити на сеанс
+    audience_listed: 'Хто може відповісти: уповноважена особа зі списку або адміністратор.'
+    audience_requester: 'Хто може відповісти: {requester}, уповноважена особа зі списку або адміністратор.'
+    audience_reviewer: 'Хто може схвалити: уповноважена особа зі списку або адміністратор. Відхилити може будь-хто тут.'
     deadline: Якщо ви не відповісте протягом {window}, команду НЕ буде виконано.
     default_reason: небезпечна команда
     header: Hermes хоче виконати команду, яка потребує вашого дозволу
     not_requester: Відповісти на цей запит може лише {requester}.
     not_requester_admins_only: Відповісти на цей запит може лише адміністратор або вказаний затверджувач.
     reason_label: Чому позначено
+    schedule_action_always: Завжди дозволяти нові завдання
+    schedule_action_once: Дозволити
+    schedule_action_session: Дозволити для цього чату
+    schedule_batch_deadline: Якщо ви не відповісте протягом {window}, завдання НЕ буде створено.
+    schedule_batch_header: Hermes хоче запланувати ці завдання
+    schedule_batch_text_choice_once: Надішліть `{prefix}approve`, щоб створити їх
+    schedule_batch_timed_out_notice: ⌛ Час очікування підтвердження вичерпано через {window} — завдання не створено. Попросіть повторити спробу, якщо вони вам іще потрібні, або збільште approvals.timeout у config.yaml.
+    schedule_deadline: Якщо ви не відповісте протягом {window}, завдання НЕ буде створено.
+    schedule_edit_deadline: Якщо ви не відповісте протягом {window}, завдання НЕ буде змінено.
+    schedule_edit_header: Hermes хоче змінити заплановане завдання
+    schedule_edit_text_choice_once: Надішліть `{prefix}approve`, щоб змінити його
+    schedule_edit_timed_out_notice: ⌛ Час очікування підтвердження вичерпано через {window} — завдання не змінено. Попросіть повторити спробу, якщо це ще потрібно, або збільште approvals.timeout у config.yaml.
+    schedule_header: Hermes хоче запланувати завдання
+    schedule_text_body: "{heading}\n```\n{command}\n```\n\n"
+    schedule_text_choice_always: '`{prefix}approve always`, щоб завжди дозволяти нові завдання'
+    schedule_text_choice_once: Надішліть `{prefix}approve`, щоб створити його
+    schedule_text_choice_session: '`{prefix}approve session`, щоб дозволити нові завдання до кінця цього чату'
+    schedule_timed_out_card_body: '{notice}
+
+      ```
+
+      {command}
+
+      ```'
+    schedule_timed_out_notice: ⌛ Час очікування підтвердження вичерпано через {window} — завдання не створено. Попросіть повторити спробу, якщо воно вам іще потрібне, або збільште approvals.timeout у config.yaml.
+    schedule_truncated_deny_only: 'Попередній перегляд скорочено (усього символів: {total}), а повне завдання тут не вдалося показати, тому доступна лише дія «Відхилити». Перегляньте його в CLI або настільній програмі.'
+    schedule_truncated_full_above: 'Попередній перегляд скорочено: повне завдання (усього символів: {total}) наведено в повідомленні вище.'
     smart_deny_heading: ⚠️ **Smart DENY — перевизначення власника для однієї операції:**
     smart_deny_line: 'Smart DENY: перевизначення власника діє лише для цієї однієї операції.'
+    spend_deadline: Якщо ви не відповісте протягом {window}, відео НЕ буде запущено.
+    spend_header: Hermes хоче запустити платне відео
+    spend_text_choice_once: Надішліть `{prefix}approve`, щоб запустити його
+    spend_timed_out_notice: ⌛ Час очікування підтвердження вичерпано через {window} — відео не запущено, кошти не списано. Попросіть повторити спробу, якщо воно вам іще потрібне.
     text_body: "{heading}\n```\n{command}\n```\n{reason_label}: {reason}\n\n"
     text_choice_always: '`{prefix}approve always`, щоб дозволити назавжди'
     text_choice_deny: '`{prefix}deny`, щоб скасувати'
@@ -2558,6 +2687,7 @@ gateway:
       last_error: " (останній: {value})"
       limit_generic: ліміт часу
       limit_minutes: ліміт у {minutes} хвилин
+      missing_files: '⚠️ Не прикріплено, такого файлу немає в робочій області завдання: {files}'
       reason_suffix: ': {value}'
       review_requested: 👀 {head} готово до рев'ю — {title}{handoff}
       reviewer_suffix: " — рев'юер @{reviewer}"
@@ -2603,6 +2733,7 @@ gateway:
   loop:
     goal_defers_note: "\nПримітка: цим сеансом керує активна /goal — пробудження циклу відкладаються, доки ціль не завершиться, не буде призупинена або відкладена."
     no_session: Цикли недоступні (немає активного сеансу).
+    paused_chat_too_long: ⏸ Цикл призупинено — цей чат задовгий для його моделі. Перемкніться на модель із більшим контекстним вікном або спробуйте /compress, а потім виконайте /loop resume для продовження або /loop stop для завершення.
     unavailable: Цикли недоступні.
   memory:
     unknown_subcommand: 'Невідома підкоманда /memory. Використовуйте: pending, approve <id>, reject <id>, approval <on|off>.'
@@ -2616,7 +2747,7 @@ gateway:
     current_label: 'Поточна: `{model}` на {provider}'
     current_tag: " (поточна)"
     err_config_not_updated: config.yaml не оновлено ({error})
-    err_once_local: '`--once` is not available in this session; use `/model <name>` and switch back after the turn.'
+    err_once_local: '`--once` недоступний у цьому сеансі; скористайтеся `/model <name>` і перемкніться назад після ходу.'
     err_skew: 'Цей шлюз виконує код із {boot_rev}, але робоча копія на диску вже {disk_rev}. Перемикання моделі може призвести до збою через застарілі модулі — перезапустіть шлюз, щоб завантажити новий код: hermes gateway restart'
     err_stale_override: збережено в config.yaml, але застаріле перевизначення сеансу не вдалося скинути ({error})
     err_switch_failed: Не вдалося перемкнути модель на {model} ({error}); залишаємось на {current}.
@@ -2628,7 +2759,7 @@ gateway:
 
 
       _Текстова альтернатива: відповідайте `{prefix}approve`, щоб перемкнути, або `{prefix}cancel`, щоб залишити поточну модель._'
-    local_next_turn: Applies from your next message.
+    local_next_turn: Застосується з вашого наступного повідомлення.
     max_output_label: 'Макс. вихід: {tokens} токенів'
     more_models_suffix: " (+{count} ще)"
     next_turn_only: "    (лише на наступний хід — відновиться після однієї відповіді)"
@@ -2917,8 +3048,12 @@ gateway:
     list_preview_suffix: " — _{preview}_"
     matrix_blocked_no_origin: '⚠️ Matrix /resume заблоковано: для цього іменованого сеансу не записано кімнату походження, тому Hermes за замовчуванням не відновить його в поточній кімнаті. Використайте `/resume --cross-room {name}`, якщо ви навмисно хочете перейти межі кімнат.'
     matrix_blocked_other_room: '⚠️ Matrix /resume заблоковано: цей сеанс належить іншій кімнаті Matrix ({room}). Використайте `/resume --cross-room {name}`, якщо ви навмисно хочете відновити його тут.'
-    matrix_cross_room_success: '⚠️ Cross-room resume: resumed **{title}** inside Matrix room **{room}**. Future messages in this room will use that transcript until `/reset` or another `/resume`.{msg_part}'
-    matrix_no_named_sessions: No named sessions found for this Matrix room. Use `/title My Session` to name the current room session, `/resume --all` to list all Matrix sessions, or `/resume --cross-room <session name>` to explicitly cross room boundaries.
+    matrix_cross_room_success: '⚠️ Міжкімнатне відновлення: відновлено **{title}** у кімнаті Matrix **{room}**.
+
+      Подальші повідомлення в цій кімнаті використовуватимуть цю стенограму до `/reset` або іншого `/resume`.{msg_part}'
+    matrix_no_named_sessions: 'Для цієї кімнати Matrix не знайдено іменованих сеансів.
+
+      Скористайтеся `/title My Session`, щоб назвати поточний сеанс кімнати, `/resume --all`, щоб переглянути всі сеанси Matrix, або `/resume --cross-room <session name>`, щоб явно перейти за межі кімнати.'
     msg_count_one: " ({count} повідомлення)"
     msg_count_other: " ({count} повідомлень)"
     no_named_sessions: 'Іменованих сеансів не знайдено.
@@ -2930,7 +3065,9 @@ gateway:
     out_of_range: 'Індекс відновлення {index} поза межами діапазону.
 
       Використовуйте `/resume` без аргументів, щоб переглянути доступні сесії.'
-    parse_error: '⚠️ Could not parse `/resume` arguments: {error}. Use quotes around titles with spaces, for example: `/resume "Project A Plan"`.'
+    parse_error: '⚠️ Не вдалося розібрати аргументи `/resume`: {error}.
+
+      Беріть назви з пробілами в лапки, наприклад: `/resume "Project A Plan"`.'
     resumed_many: ↻ Сеанс **{title}** відновлено ({count} повідомлень). Розмову відновлено.
     resumed_no_count: ↻ Сеанс **{title}** відновлено. Розмову відновлено.
     resumed_one: ↻ Сеанс **{title}** відновлено ({count} повідомлення). Розмову відновлено.
@@ -3239,6 +3376,7 @@ gateway:
     starting: ☤ Запуск оновлення Hermes… Я транслюватиму прогрес сюди.
     timed_out: ❌ Час оновлення Hermes вичерпано через 30 хвилин.
   usage:
+    account_unknown: '📈 Використання облікового запису: невідомо (провайдер {provider} не передав дані про тариф, витрати або час скидання).'
     breakdown_cat_conversation: Розмова
     breakdown_cat_mcp: MCP
     breakdown_cat_memory: Пам'ять
@@ -3259,8 +3397,6 @@ gateway:
     label_cache_write: 'Токени запису кешу: {count}'
     label_compressions: 'Стиснень: {count}'
     label_context: 'Контекст: {used} / {total} ({pct}%)'
-    label_cost: 'Вартість: {prefix}${amount}'
-    label_cost_included: 'Вартість: включено'
     label_estimated_context: 'Орієнтовний контекст: ~{count} токенів'
     label_input_tokens: 'Вхідні токени: {count}'
     label_messages: 'Повідомлень: {count}'
@@ -3269,6 +3405,7 @@ gateway:
     label_prompt_cache: 'Кеш промпту: {state}'
     label_total: 'Усього: {count}'
     no_data: Дані про використання для цього сеансу відсутні.
+    private_only: 🔒 Дані про використання облікового запису (тариф, витрати та скидання) показуються лише власнику в приватному чаті. Надішліть мені {command} в особисті повідомлення, щоб переглянути їх.
     rate_limits: ⏱️ **Обмеження швидкості:** {state}
     reset_wrong_provider: Накопичені скидання лімітів доступні лише з провайдером openai-codex. Спочатку перемкніться через `/model`.
     unknown_subcommand: 'Невідома підкоманда /usage: `{args}`. Спробуйте `/usage` або `/usage reset [--force]`.'
@@ -3354,6 +3491,10 @@ gateway:
     disabled: ⚠️ Режим YOLO для цього сеансу **ВИМКНЕНО** — небезпечні команди потребуватимуть схвалення.
     enabled: ⚡ Режим YOLO для цього сеансу **УВІМКНЕНО** — усі команди схвалюються автоматично. Використовуйте з обережністю.
     shared_refused: Режим YOLO не можна увімкнути в спільному чаті чи гілці — його успадкують інші учасники. Використовуйте особисті повідомлення.
+local_models:
+  engine_in_use: Інший екземпляр Hermes на цьому комп'ютері використовує локальну модель, тому рушій зараз не можна оновити. Закрийте той Hermes (наприклад, у терміналі) і повторіть спробу.
+  restart_failed: Не вдалося повторно запустити локальний сервер. Увімкніть його в розділі «Локальні моделі».
+  stop_failed: Не вдалося зупинити локальний сервер. Завершіть процес llama-server і повторіть спробу.
 plan_usage:
   basis_line: 1× = ціна {model}
   level_free: Безкоштовно
@@ -3388,6 +3529,12 @@ platform:
       resolved_deny: Відхилено
       resolved_once: Схвалено один раз
       resolved_session: Схвалено для сеансу
+      schedule_batch_question: Дозволити Hermes створити ці заплановані завдання?
+      schedule_edit_question: Дозволити Hermes змінити це заплановане завдання?
+      schedule_question: Дозволити Hermes створити це заплановане завдання?
+      schedule_requested_command_label: 'Завдання:'
+      spend_question: Дозволити Hermes запустити це платне відео?
+      spend_requested_command_label: 'Ціна:'
     command:
       approve:
         arg_scope: 'Необов''язково: ''all'', ''session'', ''always'', ''all session'', ''all always'''
@@ -3651,9 +3798,6 @@ platform:
       interrupted: (перервано)
       no_reply: (без відповіді)
       thinking: Hermes думає…
-  irc:
-    quit_message: Hermes Agent завершує роботу
-    standalone_quit: доставлено
   line:
     pending:
       button_label: Отримати відповідь
@@ -3672,6 +3816,12 @@ platform:
       legend_intro: 'Також можна натиснути реакцію, щоб схвалити:'
       legend_once: ✅ = схвалити один раз
       legend_session: 🌀 = схвалити на цей сеанс
+      schedule_batch_typed_hint_once: Надішліть `!approve`, щоб створити їх, або `!deny`, щоб скасувати.
+      schedule_edit_typed_hint_once: Надішліть `!approve`, щоб змінити його, або `!deny`, щоб скасувати.
+      schedule_typed_hint_always: Надішліть `!approve session`, щоб дозволити нові завдання до кінця цього чату, `!approve always`, щоб завжди дозволяти нові завдання, `!approve`, щоб створити його, або `!deny`, щоб скасувати.
+      schedule_typed_hint_once: Надішліть `!approve`, щоб створити його, або `!deny`, щоб скасувати.
+      schedule_typed_hint_session: Надішліть `!approve session`, щоб дозволити нові завдання до кінця цього чату, `!approve`, щоб створити його, або `!deny`, щоб скасувати.
+      spend_typed_hint_once: Надішліть `!approve`, щоб запустити його, або `!deny`, щоб скасувати.
       typed_hint_always: Відповідьте `!approve session`, щоб схвалити цей шаблон на сеанс, `!approve always`, щоб схвалити назавжди, `!approve`, щоб виконати один раз, або `!deny`, щоб скасувати.
       typed_hint_once: Відповідьте `!approve`, щоб виконати один раз, або `!deny`, щоб скасувати.
       typed_hint_session: Відповідьте `!approve session`, щоб схвалити цей шаблон на сеанс, `!approve`, щоб виконати один раз, або `!deny`, щоб скасувати.
@@ -3716,7 +3866,7 @@ platform:
     truncated_suffix: "\n...(скорочено)"
     unknown: невідомо
     vault_code:
-      body: '{site} просить одноразовий код (SMS або email). Натисни кнопку й введи його у формі, що відкриється: код потрапить просто на сторінку й ніколи не з''явиться тут.'
+      body: '{site} запитує одноразовий код (SMS або email). Натисніть кнопку та введіть його у формі, що відкриється: код потрапить просто на сторінку й ніколи не з''явиться тут.'
       button: Ввести код
       ended: Цей запит коду завершено; нічого не введено.
       input_label: Одноразовий код
@@ -3736,6 +3886,10 @@ platform:
       resolved_deny: '❌ Відхилено: {user}'
       resolved_once: '✅ Схвалено один раз: {user}'
       resolved_session: '✅ Схвалено на сеанс: {user}'
+      schedule_batch_fallback_text: '⚠️ Hermes хоче запланувати ці завдання: {command}'
+      schedule_edit_fallback_text: '⚠️ Hermes хоче змінити заплановане завдання: {command}'
+      schedule_fallback_text: '⚠️ Hermes хоче запланувати завдання: {command}'
+      spend_fallback_text: '⚠️ Hermes хоче запустити платне відео: {command}'
     clarify:
       awaiting: ✏️ Очікуємо текстову відповідь від {user}…
       choice_n: вибір {n}
@@ -3825,6 +3979,9 @@ platform:
       resolved_generic: Опрацьовано
       resolved_once: ✅ Схвалено один раз
       resolved_session: ✅ Схвалено для сеансу
+      schedule_action_always: ✅ Завжди дозволяти нові завдання
+      schedule_action_once: ✅ Дозволити
+      schedule_action_session: ✅ Дозволити для цього чату
       toast_already_resolved: Це схвалення вже опрацьовано.
       toast_invalid_data: Недійсні дані схвалення.
     gmail_triage:
@@ -3995,9 +4152,11 @@ slash:
   folded:
     goal-add: Додати або керувати додатковими критеріями активної цілі
     help-pages: Переглянути всі команди та навички (посторінково)
+    memory approval: Показати або змінити підтвердження записів до пам'яті
     model-runtime: Перемкнути середовище codex app-server для моделей OpenAI/Codex
     reload-mcp: Перезавантажити MCP-сервери з конфігурації
     reload-skills: Повторно просканувати {home}/skills/ на наявність нових або видалених навичок
+    skills approval: Показати або змінити підтвердження записів до навичок
     status-egress: Показати стан вихідного проксі Docker
   footer:
     description: Перемкнути нижній колонтитул шлюзу з метаданими середовища у фінальних відповідях
@@ -4172,13 +4331,13 @@ tips:
   t017: /model --global назавжди змінює вашу модель за замовчуванням.
   t018: /personality pirate вмикає веселу особистість — 14 вбудованих варіантів від kawaii до shakespeare.
   t019: /skin змінює тему CLI — спробуйте ares, mono, slate, poseidon або charizard.
-  t020: /statusbar перемикає постійний рядок стану з моделлю, токенами, % заповнення контексту, вартістю та тривалістю.
+  t020: /statusbar перемикає постійний рядок стану з моделлю, токенами, % заповнення контексту та тривалістю.
   t021: /tools disable browser тимчасово вилучає інструменти браузера з поточного сеансу.
   t022: /browser connect під'єднує інструменти браузера до вашого запущеного браузера на основі Chromium через CDP.
   t023: /plugins показує встановлені плагіни та їхній стан.
   t024: /cron керує запланованими завданнями — налаштуйте повторювані запити з доставкою на будь-яку платформу.
   t025: /reload mcp перезавантажує конфігурацію MCP-серверів на льоту, без перезапуску.
-  t026: /usage показує використання токенів, розбивку вартості та тривалість сеансу.
+  t026: /usage показує використання токенів та тривалість сеансу.
   t027: /insights показує аналітику використання за останні 30 днів.
   t028: /paste перевіряє, чи є в буфері обміну зображення, і прикріплює його до вашого наступного повідомлення.
   t029: /profile показує, який профіль активний, і його домашній каталог.
@@ -4219,7 +4378,7 @@ tips:
   t064: hermes sessions browse відкриває інтерактивний вибір сеансів із пошуком.
   t065: hermes sessions stats показує кількість сеансів за платформами та розмір бази даних.
   t066: hermes sessions prune --older-than 30 очищає старі сеанси.
-  t067: hermes skills search react --source skills-sh шукає в публічному каталозі skills.sh.
+  t067: hermes skills search airbnb --source browse-sh шукає в публічному каталозі browse.sh.
   t068: hermes skills check перевіряє встановлені навички з хабу на наявність оновлень.
   t069: hermes skills tap add myorg/skills-repo додає власне джерело навичок на GitHub.
   t070: hermes skills snapshot export setup.json експортує вашу конфігурацію навичок для резервного копіювання або обміну.
@@ -4304,7 +4463,7 @@ tips:
   t149: Якщо відповідь cron починається з [SILENT], доставка пригнічується — зручно для завдань лише з моніторингом.
   t150: Cron підтримує відносні затримки (30m), інтервали (every 2h), cron-вирази та часові мітки ISO.
   t151: Cron-завдання виконуються в повністю нових сеансах агента — запити мають бути самодостатніми.
-  t152: Голосовий режим працює без жодного ключа API, якщо встановлено faster-whisper (безкоштовне локальне розпізнавання мовлення).
+  t152: 'Голосовий режим працює без жодного ключа API: розпізнавання мовлення виконується безкоштовно на цьому комп''ютері.'
   t153: 'Доступно п''ять TTS-провайдерів: Edge TTS (безкоштовно), ElevenLabs, OpenAI, NeuTTS (безкоштовно, локально), MiniMax.'
   t154: /voice on вмикає голосовий режим у CLI. Ctrl+B перемикає запис push-to-talk.
   t155: Потокове TTS озвучує речення в міру їх генерації — не потрібно чекати повної відповіді.
@@ -4390,7 +4549,7 @@ tips:
   t235: 'delegate_task з acp_command: ''claude'' запускає Claude Code як дочірнього агента з будь-якої платформи.'
   t236: Делегування має потік heartbeat — активність дочірнього агента передається батьківському, що запобігає тайм-аутам шлюзу.
   t237: Коли провайдер повертає HTTP 402 (payment required), допоміжний клієнт автоматично переходить до наступного.
-  t238: agent.tool_use_enforcement скеровує моделі, які описують дії замість викликати інструменти — автоматично для GPT/Codex.
+  t238: agent.tool_use_enforcement скеровує моделі, які описують дії замість виклику інструментів — автоматично для більшості основних сімейств моделей.
   t239: agent.restart_after_turn_timeout дає поточним ходам завершитися, перш ніж /restart перейде до stop(); restart_drain_timeout — лише бюджет примусового переривання після початку stop().
   t240: agent.api_max_retries (за замовчуванням 3) визначає, скільки разів агент повторює невдалий виклик API, перш ніж показати помилку — зменште для швидкого перемикання.
   t241: Шлюз кешує екземпляри AIAgent для кожного сеансу — знищення цього кешу ламає кешування промптів Anthropic.
